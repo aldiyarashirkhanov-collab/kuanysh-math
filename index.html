@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kuanysh-math — олимпиадная теория чисел</title>
+<meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f55d4'/%3E%3Ctext x='20' y='28' font-size='22' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%23fff'%3Ep%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Spectral:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>
+/* ====== НАСТРОЙКИ: проект Supabase kuanysh-math ====== */
+window.KM_CONFIG = {
+  SUPABASE_URL: "https://ovaqsoxzaoiadbabixuw.supabase.co",
+  SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92YXFzb3h6YW9pYWRiYWJpeHV3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTEzNTksImV4cCI6MjExMzM2NzM1OX0.FGWupnZSL3_0Ys5nwh6sk95e4Y6yW9kYKrHCuZnSOOg",
+  EMAIL_DOMAIN: "kuanysh-math.app"
+};
+</script>
+<style>
+/*
+IDEA: тетрадь олимпиадника — белый лист в клетку, синие чернила, формулы курсивом (Spectral), текст Golos Text
+LAYOUT: шапка с языком; телефон — нижнее меню, широкий экран — меню слева
+*/
+:root{color-scheme:light dark;
+--page:light-dark(#f5f6fb,#0f1220);--card:light-dark(#ffffff,#171b2e);--soft:light-dark(#eef1fa,#20253c);
+--ink:light-dark(#151a2d,#e9ecf7);--mute:light-dark(#5d6480,#98a0bd);--line:light-dark(#dfe3f0,#2a3050);
+--b:light-dark(#2f55d4,#7d9bff);--on-b:#fff;--grid:light-dark(#e8ecf7,#181d33);
+--ok:light-dark(#11865a,#4fd69c);--bad:light-dark(#c9372c,#ff8077);--fire:#ff7a2f;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{line-height:1.15;margin:0 0 .45em;font-weight:650}
+h1{font-size:clamp(26px,5vw,38px)}h2{font-size:22px}h3{font-size:17px}
+.serif{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500}
+a{color:var(--b)}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--b);color:var(--on-b);border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--b);border:1.5px solid var(--line)}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+input:focus,select:focus{outline:2px solid var(--b);outline-offset:1px;border-color:transparent}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.err{color:var(--bad);min-height:1.4em;margin-top:10px;font-size:15px}
+.mute{color:var(--mute)}
+/* auth */
+.auth{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.auth .box{width:min(420px,100%)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--b);color:#fff;font:italic 500 22px Spectral,Georgia,serif}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:11px;margin:16px 0 4px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+#lang{width:auto;padding:6px 8px;font-size:14px}
+/* app */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 18px;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .who{margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layout{display:grid;grid-template-columns:210px 1fr;max-width:1100px;margin:0 auto}
+nav{position:sticky;top:58px;align-self:start;display:flex;flex-direction:column;gap:4px;padding:18px 10px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600}
+nav a.on{background:var(--card);color:var(--b);border:1px solid var(--line)}
+nav a span{width:22px;text-align:center;font:italic 500 18px Spectral,Georgia,serif}
+main{padding:22px 18px 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.streak{display:flex;align-items:center;gap:14px}
+.streak b{font-size:40px;line-height:1;color:var(--fire)}
+.soon{border-style:dashed;text-align:center;padding:40px 18px}
+@media (max-width:760px){
+  .layout{display:block}
+  nav{position:fixed;inset:auto 0 0 0;top:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:6}
+  nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;border:0!important;background:none!important}
+  main{padding:16px 14px 96px}
+  header .brand span{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+const CFG = window.KM_CONFIG, DOMAIN = CFG.EMAIL_DOMAIN;
+const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let me = null;
+
+// ================== Языки ==================
+const LANGS = { ru: 'Рус', en: 'Eng', kk: 'Қаз' };
+const I18N = {
+  ru: {
+    tagline: 'Олимпиадная теория чисел: теоремы, задачи, стрик',
+    login: 'Вход', register: 'Регистрация', sign_in: 'Войти', create: 'Создать аккаунт',
+    username: 'Логин', display_name: 'Имя в рейтинге', grade: 'Класс', password: 'Пароль', grade_n: '{n} класс',
+    err_username: 'Логин: 3–20 символов, латинские буквы, цифры или _', err_pass: 'Пароль — минимум 6 символов',
+    err_taken: 'Этот логин уже занят', err_wrong: 'Неверный логин или пароль', err_name: 'Напиши имя',
+    err_confirm: 'Аккаунт создан, но вход не выполнен: в Supabase нужно выключить «Confirm email».',
+    nav_home: 'Главная', nav_theory: 'Теория', nav_tasks: 'Задачи', nav_rating: 'Рейтинг', nav_profile: 'Профиль',
+    hello: 'Привет, {name}!', streak: 'Стрик', days: 'дней подряд',
+    streak_rule: 'День засчитывается, если решена хотя бы 1 задача и таймер показал 60 минут.',
+    soon: 'Скоро здесь появится этот раздел.', soon_theory: 'Около 40 теорем теории чисел с объяснениями и примерами.',
+    soon_tasks: 'Задачи с matol.ru и daryn.kz по темам и классам 7–11.', soon_rating: 'Очки за задачи и часы занятий.',
+    logout: 'Выйти', save: 'Сохранить', saved: 'Сохранено', admin: 'Админ', language: 'Язык', error: 'Ошибка'
+  },
+  en: {
+    tagline: 'Olympiad number theory: theorems, problems, streak',
+    login: 'Log in', register: 'Sign up', sign_in: 'Sign in', create: 'Create account',
+    username: 'Username', display_name: 'Name in the rating', grade: 'Grade', password: 'Password', grade_n: 'Grade {n}',
+    err_username: 'Username: 3–20 characters, Latin letters, digits or _', err_pass: 'Password must be at least 6 characters',
+    err_taken: 'This username is taken', err_wrong: 'Wrong username or password', err_name: 'Enter your name',
+    err_confirm: 'Account created but not signed in: turn off “Confirm email” in Supabase.',
+    nav_home: 'Home', nav_theory: 'Theory', nav_tasks: 'Problems', nav_rating: 'Rating', nav_profile: 'Profile',
+    hello: 'Hi, {name}!', streak: 'Streak', days: 'days in a row',
+    streak_rule: 'A day counts if you solve at least 1 problem and the timer shows 60 minutes.',
+    soon: 'This section is coming soon.', soon_theory: 'About 40 number theory theorems with explanations and examples.',
+    soon_tasks: 'Problems from matol.ru and daryn.kz by topic and grade 7–11.', soon_rating: 'Points for problems and study hours.',
+    logout: 'Log out', save: 'Save', saved: 'Saved', admin: 'Admin', language: 'Language', error: 'Error'
+  },
+  kk: {
+    tagline: 'Олимпиадалық сандар теориясы: теоремалар, есептер, стрик',
+    login: 'Кіру', register: 'Тіркелу', sign_in: 'Кіру', create: 'Аккаунт ашу',
+    username: 'Логин', display_name: 'Рейтингтегі атың', grade: 'Сынып', password: 'Құпиясөз', grade_n: '{n}-сынып',
+    err_username: 'Логин: 3–20 таңба, латын әріптері, сандар немесе _', err_pass: 'Құпиясөз кемінде 6 таңба',
+    err_taken: 'Бұл логин бос емес', err_wrong: 'Логин немесе құпиясөз қате', err_name: 'Атыңды жаз',
+    err_confirm: 'Аккаунт ашылды, бірақ кіру орындалмады: Supabase-те «Confirm email» өшіру керек.',
+    nav_home: 'Басты бет', nav_theory: 'Теория', nav_tasks: 'Есептер', nav_rating: 'Рейтинг', nav_profile: 'Профиль',
+    hello: 'Сәлем, {name}!', streak: 'Стрик', days: 'күн қатарынан',
+    streak_rule: 'Кемінде 1 есеп шығарылып, таймер 60 минут көрсетсе, күн есептеледі.',
+    soon: 'Бұл бөлім жақында ашылады.', soon_theory: 'Сандар теориясының 40-қа жуық теоремасы түсіндірмелерімен және мысалдарымен.',
+    soon_tasks: 'matol.ru және daryn.kz есептері тақырыптар мен 7–11 сыныптар бойынша.', soon_rating: 'Есептер мен сабақ сағаттары үшін ұпайлар.',
+    logout: 'Шығу', save: 'Сақтау', saved: 'Сақталды', admin: 'Админ', language: 'Тіл', error: 'Қате'
+  }
+};
+let lang = (() => { try { const l = localStorage.getItem('km_lang'); return l in LANGS ? l : 'ru'; } catch { return 'ru'; } })();
+function t(key, vars) {
+  let s = I18N[lang]?.[key] ?? I18N.ru[key] ?? key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+  return s;
+}
+async function setLang(code) {
+  if (!(code in LANGS)) return;
+  lang = code; document.documentElement.lang = code;
+  try { localStorage.setItem('km_lang', code); } catch {}
+  if (me && me.lang !== code) { me.lang = code; await sb.from('profiles').update({ lang: code }).eq('id', me.id); }
+  me ? route() : authView(authMode);
+}
+const langSelect = () => `<select id="lang" aria-label="${esc(t('language'))}">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === lang ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
+const bindLang = () => { const s = $('#lang'); if (s) s.onchange = () => setLang(s.value); };
+function renderMath(el) {
+  if (window.renderMathInElement) window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+}
+
+// ================== Вход и регистрация ==================
+let authMode = 'login';
+function authView(mode = 'login') {
+  authMode = mode; const reg = mode === 'reg';
+  $('#app').innerHTML = `<div class="auth"><div class="box card">
+    <div class="top"><span class="brand"><i>p</i>kuanysh-math</span>${langSelect()}</div>
+    <p class="mute" style="margin:6px 0 0">${esc(t('tagline'))}</p>
+    <div class="seg"><button type="button" data-m="login" class="${reg ? '' : 'on'}">${esc(t('login'))}</button><button type="button" data-m="reg" class="${reg ? 'on' : ''}">${esc(t('register'))}</button></div>
+    <form id="af" novalidate>
+      <label for="u">${esc(t('username'))}</label><input id="u" autocapitalize="none" autocomplete="username" spellcheck="false">
+      ${reg ? `<label for="dn">${esc(t('display_name'))}</label><input id="dn" maxlength="40">
+      <label for="gr">${esc(t('grade'))}</label><select id="gr">${[7, 8, 9, 10, 11].map(n => `<option value="${n}">${esc(t('grade_n', { n }))}</option>`).join('')}</select>` : ''}
+      <label for="p">${esc(t('password'))}</label><input id="p" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}">
+      <button class="btn full" style="margin-top:18px" id="go">${esc(reg ? t('create') : t('sign_in'))}</button>
+      <div class="err" id="er" role="alert"></div></form></div></div>`;
+  bindLang();
+  $$('[data-m]').forEach(b => b.onclick = () => authView(b.dataset.m));
+  $('#af').onsubmit = async e => {
+    e.preventDefault();
+    const er = $('#er'); er.textContent = '';
+    const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) { er.textContent = t('err_username'); return; }
+    if (p.length < 6) { er.textContent = t('err_pass'); return; }
+    const btn = $('#go'); btn.disabled = true;
+    try {
+      if (reg) {
+        const dn = $('#dn').value.trim(), grade = Number($('#gr').value);
+        if (!dn) throw new Error(t('err_name'));
+        const { data: free, error: e1 } = await sb.rpc('username_available', { p_username: u });
+        if (e1) throw e1;
+        if (!free) throw new Error(t('err_taken'));
+        const { data, error } = await sb.auth.signUp({ email: `${u}@${DOMAIN}`, password: p, options: { data: { username: u, display_name: dn, grade, lang } } });
+        if (error) throw new Error(/already/i.test(error.message) ? t('err_taken') : error.message);
+        if (!data.session) throw new Error(t('err_confirm'));
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email: `${u}@${DOMAIN}`, password: p });
+        if (error) throw new Error(/invalid/i.test(error.message) ? t('err_wrong') : error.message);
+      }
+      await boot();
+    } catch (err) { er.textContent = err.message || t('error'); btn.disabled = false; }
+  };
+}
+
+// ================== Оболочка и разделы ==================
+const TABS = [['home', 'π'], ['theory', '∑'], ['tasks', 'ℤ'], ['rating', '★'], ['profile', '◎']];
+function shell(tab, html) {
+  $('#app').innerHTML = `<header><a class="brand" href="#home" aria-label="kuanysh-math"><i>p</i><span>kuanysh-math</span></a>
+    <span class="who">${esc(me.display_name)}${me.is_admin ? ` · <span class="mute">${esc(t('admin'))}</span>` : ''}</span>${langSelect()}</header>
+    <div class="layout"><nav>${TABS.map(([k, ic]) => `<a href="#${k}" class="${k === tab ? 'on' : ''}"><span>${ic}</span>${esc(t('nav_' + k))}</a>`).join('')}</nav>
+    <main data-view="${tab}">${html}</main></div>`;
+  bindLang();
+  const m = $('main'); renderMath(m); return m;
+}
+const soonCard = key => `<div class="card soon"><p class="serif" style="font-size:28px;margin:0 0 6px">a ≡ b (mod n)</p><p>${esc(t(key))}</p><p class="mute">${esc(t('soon'))}</p></div>`;
+const VIEWS = {
+  home: () => shell('home', `<h1>${esc(t('hello', { name: me.display_name }))}</h1>
+    <div class="grid">
+      <div class="card"><h3>${esc(t('streak'))}</h3><div class="streak"><b>0</b><span>${esc(t('days'))}</span></div><p class="mute" style="margin-bottom:0">${esc(t('streak_rule'))}</p></div>
+      <a class="card" href="#theory" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_theory'))}</h3><p class="mute">${esc(t('soon_theory'))}</p></a>
+      <a class="card" href="#tasks" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_tasks'))}</h3><p class="mute">${esc(t('soon_tasks'))}</p></a>
+    </div>`),
+  theory: () => shell('theory', `<h1>${esc(t('nav_theory'))}</h1>${soonCard('soon_theory')}`),
+  tasks: () => shell('tasks', `<h1>${esc(t('nav_tasks'))}</h1>${soonCard('soon_tasks')}`),
+  rating: () => shell('rating', `<h1>${esc(t('nav_rating'))}</h1>${soonCard('soon_rating')}`),
+  profile: () => {
+    const m = shell('profile', `<h1>${esc(t('nav_profile'))}</h1><div class="card" style="max-width:440px">
+      <p class="mute" style="margin-top:0">@${esc(me.username)}</p>
+      <label for="pdn">${esc(t('display_name'))}</label><input id="pdn" maxlength="40" value="${esc(me.display_name)}">
+      <label for="pgr">${esc(t('grade'))}</label><select id="pgr">${[7, 8, 9, 10, 11].map(n => `<option value="${n}"${me.grade === n ? ' selected' : ''}>${esc(t('grade_n', { n }))}</option>`).join('')}</select>
+      <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="psave">${esc(t('save'))}</button><button class="btn ghost" id="pout">${esc(t('logout'))}</button></div>
+      <div class="err" id="per"></div></div>`);
+    $('#psave', m).onclick = async () => {
+      const dn = $('#pdn').value.trim(), grade = Number($('#pgr').value), per = $('#per');
+      if (!dn) { per.textContent = t('err_name'); return; }
+      const { error } = await sb.from('profiles').update({ display_name: dn, grade }).eq('id', me.id);
+      if (error) { per.textContent = error.message; return; }
+      Object.assign(me, { display_name: dn, grade }); route();
+    };
+    $('#pout', m).onclick = async () => { await sb.auth.signOut(); me = null; location.hash = ''; authView('login'); };
+    return m;
+  }
+};
+function route() {
+  if (!me) return authView(authMode);
+  const tab = location.hash.slice(1).split('?')[0];
+  (VIEWS[tab] || VIEWS.home)();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { if (me) route(); });
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { me = null; return authView(authMode); }
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  if (error || !data) { await sb.auth.signOut(); me = null; return authView('login'); }
+  me = data;
+  if (me.lang in LANGS && me.lang !== lang) { lang = me.lang; try { localStorage.setItem('km_lang', lang); } catch {} }
+  document.documentElement.lang = lang;
+  route();
+}
+boot();
+</script>
+</body>
+</html>
