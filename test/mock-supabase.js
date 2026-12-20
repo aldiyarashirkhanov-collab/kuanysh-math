@@ -6,7 +6,7 @@
   let seq = 100;
   const rpcs = Object.assign({ username_available: (a, d) => !d.profiles.some(p => p.username === a.p_username) }, window.__RPC || {});
   function q(table) {
-    let filters = [], ord = null, op = 'select', payload = null, single = false, rng = null, cols = null;
+    let filters = [], ord = null, op = 'select', payload = null, single = false, rng = null, cols = null, conflict = ['id'];
     const b = {
       select(c) { if (op === 'select') cols = c; return b; },
       order(k, o) { if (!ord) ord = [k, o?.ascending !== false]; return b; },
@@ -15,7 +15,7 @@
       gte(k, v) { filters.push(r => r[k] >= v); return b; }, lt(k, v) { filters.push(r => r[k] < v); return b; },
       maybeSingle() { single = true; return b; }, single() { single = true; return b; },
       insert(v) { op = 'insert'; payload = v; return b; }, update(v) { op = 'update'; payload = v; return b; },
-      upsert(v) { op = 'upsert'; payload = v; return b; }, delete() { op = 'delete'; return b; },
+      upsert(v, o) { op = 'upsert'; payload = v; conflict = (o?.onConflict || 'id').split(',').map(x => x.trim()); return b; }, delete() { op = 'delete'; return b; },
       then(ok, no) { return Promise.resolve(run()).then(ok, no); }
     };
     function run() {
@@ -23,7 +23,7 @@
       if (!(table in db)) return { data: null, error: { code: 'PGRST205', message: `Could not find the table 'public.${table}'` } };
       const m = r => filters.every(f => f(r));
       if (op === 'insert' || op === 'upsert') {
-        const made = [].concat(payload).map(v => { const old = op === 'upsert' && v.id != null && db[table].find(r => r.id === v.id);
+        const made = [].concat(payload).map(v => { const old = op === 'upsert' && conflict.every(k => v[k] != null) && db[table].find(r => conflict.every(k => r[k] === v[k]));
           if (old) return Object.assign(old, v); const r = { id: ++seq, created_at: new Date().toISOString(), ...v }; db[table].push(r); return r; });
         return { data: single ? made[0] : made, error: null };
       }
