@@ -1,0 +1,6 @@
+{
+  "name": "kuanysh-math",
+  "private": true,
+  "scripts": { "test": "node test/content.test.js && node test/stage1.test.js && node test/stage2.test.js" },
+  "devDependencies": { "katex": "0.16.11" }
+}

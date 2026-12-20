@@ -1,0 +1,288 @@
+# Темы и теоремы 1–20 (делимость, простые, НОД, сравнения, Ферма/Эйлер)
+TOPICS = [
+  ('div',    ('Делимость', 'Divisibility', 'Бөлінгіштік')),
+  ('primes', ('Простые числа', 'Prime numbers', 'Жай сандар')),
+  ('gcd',    ('НОД и НОК', 'GCD and LCM', 'ЕҮОБ және ЕКОЕ')),
+  ('mod',    ('Сравнения по модулю', 'Congruences', 'Модуль бойынша салыстырулар')),
+  ('fermat', ('Ферма, Эйлер, Вильсон', 'Fermat, Euler, Wilson', 'Ферма, Эйлер, Вильсон')),
+  ('crt',    ('Китайская теорема об остатках', 'Chinese remainder theorem', 'Қалдықтар туралы қытай теоремасы')),
+  ('dioph',  ('Диофантовы уравнения', 'Diophantine equations', 'Диофант теңдеулері')),
+  ('val',    ('Степень вхождения простого', 'p-adic valuation', 'Жай санның дәреже көрсеткіші')),
+  ('qr',     ('Квадратичные вычеты', 'Quadratic residues', 'Квадраттық шегерімдер')),
+  ('misc',   ('Цифры, целая часть и другое', 'Digits, floor and more', 'Цифрлар, бүтін бөлік және басқалар')),
+]
+
+TH = []
+def T(id, topic, grade, title, stmt, expl, ex):
+    TH.append(dict(id=id, topic=topic, grade=grade,
+        title=dict(zip(('ru','en','kk'), title)), statement=dict(zip(('ru','en','kk'), stmt)),
+        explain=dict(zip(('ru','en','kk'), expl)), example=dict(zip(('ru','en','kk'), ex))))
+
+# ---------- Делимость ----------
+T('div-def', 'div', 7,
+  ('Делимость и её свойства', 'Divisibility and its properties', 'Бөлінгіштік және оның қасиеттері'),
+  (r'$a \mid b$, если $b = ak$ для целого $k$. Если $a \mid b$ и $a \mid c$, то $a \mid bx + cy$ для любых целых $x, y$.',
+   r'$a \mid b$ if $b = ak$ for an integer $k$. If $a \mid b$ and $a \mid c$, then $a \mid bx + cy$ for all integers $x, y$.',
+   r'$b = ak$ болатын бүтін $k$ табылса, $a \mid b$. Егер $a \mid b$ және $a \mid c$ болса, кез келген бүтін $x, y$ үшін $a \mid bx + cy$.'),
+  (r'Это главный инструмент: если число делит два выражения, оно делит и любую их «линейную комбинацию». Ещё полезно: если $a \mid b$ и $b \neq 0$, то $|a| \le |b|$; если $a \mid b$ и $b \mid c$, то $a \mid c$.',
+   r'This is the main tool: if a number divides two expressions, it divides any "linear combination" of them. Also useful: if $a \mid b$ and $b \neq 0$, then $|a| \le |b|$; if $a \mid b$ and $b \mid c$, then $a \mid c$.',
+   r'Бұл — негізгі құрал: егер сан екі өрнекті бөлсе, олардың кез келген «сызықтық комбинациясын» да бөледі. Пайдалы: егер $a \mid b$ және $b \neq 0$ болса, $|a| \le |b|$; егер $a \mid b$ және $b \mid c$ болса, $a \mid c$.'),
+  (r'Если $d \mid n+3$ и $d \mid n+5$, то $d \mid (n+5)-(n+3) = 2$, значит $d \in \{1, 2\}$.',
+   r'If $d \mid n+3$ and $d \mid n+5$, then $d \mid (n+5)-(n+3) = 2$, so $d \in \{1, 2\}$.',
+   r'Егер $d \mid n+3$ және $d \mid n+5$ болса, $d \mid (n+5)-(n+3) = 2$, демек $d \in \{1, 2\}$.'))
+
+T('div-rem', 'div', 7,
+  ('Деление с остатком', 'Division with remainder', 'Қалдықпен бөлу'),
+  (r'Для целого $a$ и натурального $b$ существуют единственные целые $q$ и $r$: $a = bq + r$, $0 \le r < b$.',
+   r'For an integer $a$ and a positive integer $b$ there are unique integers $q, r$ with $a = bq + r$, $0 \le r < b$.',
+   r'Бүтін $a$ және натурал $b$ үшін $a = bq + r$, $0 \le r < b$ болатын жалғыз бүтін $q$ және $r$ бар.'),
+  (r'Любое число при делении на $b$ даёт один из $b$ остатков $0, 1, \dots, b-1$. Поэтому часто удобно перебрать остатки: например, любое число имеет вид $3k$, $3k+1$ или $3k+2$.',
+   r'Every integer leaves one of the $b$ remainders $0, 1, \dots, b-1$ when divided by $b$. So it is often convenient to check all remainders: every number is $3k$, $3k+1$ or $3k+2$.',
+   r'Кез келген сан $b$-ға бөлгенде $0, 1, \dots, b-1$ қалдықтарының бірін береді. Сондықтан қалдықтарды сұрыптау ыңғайлы: мысалы, әр сан $3k$, $3k+1$ немесе $3k+2$ түрінде болады.'),
+  (r'$n^2$ при делении на 3 даёт остаток 0 или 1: $(3k)^2$, $(3k\pm1)^2 = 9k^2 \pm 6k + 1$.',
+   r'$n^2$ leaves remainder 0 or 1 mod 3: $(3k)^2$, $(3k\pm1)^2 = 9k^2 \pm 6k + 1$.',
+   r'$n^2$ санын 3-ке бөлгенде қалдық 0 не 1: $(3k)^2$, $(3k\pm1)^2 = 9k^2 \pm 6k + 1$.'))
+
+T('div-signs', 'div', 7,
+  ('Признаки делимости на 3, 9 и 11', 'Divisibility rules for 3, 9 and 11', '3, 9 және 11-ге бөлінгіштік белгілері'),
+  (r'Число $\overline{a_k \dots a_1 a_0}$ делится на 3 (на 9) тогда и только тогда, когда сумма цифр делится на 3 (на 9); на 11 — когда $a_0 - a_1 + a_2 - \dots$ делится на 11.',
+   r'A number $\overline{a_k \dots a_1 a_0}$ is divisible by 3 (by 9) iff its digit sum is; by 11 iff $a_0 - a_1 + a_2 - \dots$ is divisible by 11.',
+   r'$\overline{a_k \dots a_1 a_0}$ саны 3-ке (9-ға) цифрларының қосындысы 3-ке (9-ға) бөлінгенде ғана бөлінеді; 11-ге — $a_0 - a_1 + a_2 - \dots$ 11-ге бөлінгенде ғана.'),
+  (r'Причина: $10 \equiv 1 \pmod 9$, поэтому число и сумма его цифр дают одинаковый остаток при делении на 9 (и на 3). А $10 \equiv -1 \pmod{11}$, отсюда знакочередующаяся сумма.',
+   r'Reason: $10 \equiv 1 \pmod 9$, so a number and its digit sum have the same remainder mod 9 (and mod 3). And $10 \equiv -1 \pmod{11}$, which gives the alternating sum.',
+   r'Себебі: $10 \equiv 1 \pmod 9$, сондықтан сан мен оның цифрлар қосындысы 9-ға (және 3-ке) бөлгенде бірдей қалдық береді. Ал $10 \equiv -1 \pmod{11}$, осыдан таңбасы ауысатын қосынды шығады.'),
+  (r'$918082$: $2-8+0-8+1-9 = -22$, делится на 11, значит и число делится на 11.',
+   r'$918082$: $2-8+0-8+1-9 = -22$ is divisible by 11, so the number is too.',
+   r'$918082$: $2-8+0-8+1-9 = -22$ саны 11-ге бөлінеді, демек сан да 11-ге бөлінеді.'))
+
+T('div-parity', 'div', 7,
+  ('Чётность и разложение на множители', 'Parity and factoring', 'Жұп-тақтық және көбейткіштерге жіктеу'),
+  (r'$a^n - b^n$ делится на $a - b$; при нечётном $n$ число $a^n + b^n$ делится на $a + b$.',
+   r'$a^n - b^n$ is divisible by $a - b$; for odd $n$, $a^n + b^n$ is divisible by $a + b$.',
+   r'$a^n - b^n$ саны $a - b$-ға бөлінеді; $n$ тақ болса, $a^n + b^n$ саны $a + b$-ға бөлінеді.'),
+  (r'Следует из формулы $a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \dots + b^{n-1})$. Вместе с соображениями чётности это быстро решает много задач: произведение двух соседних чисел чётно, трёх соседних — делится на 6.',
+   r'It follows from $a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \dots + b^{n-1})$. Together with parity this quickly solves many problems: a product of two consecutive numbers is even, of three is divisible by 6.',
+   r'Бұл $a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \dots + b^{n-1})$ формуласынан шығады. Жұп-тақтықпен бірге көп есепті тез шешеді: көршілес екі санның көбейтіндісі жұп, үшеуінікі 6-ға бөлінеді.'),
+  (r'$2^{10} - 1 = 1023$ делится на $2^5 - 1 = 31$ и на $2^2 - 1 = 3$: $1023 = 3 \cdot 11 \cdot 31$.',
+   r'$2^{10} - 1 = 1023$ is divisible by $2^5 - 1 = 31$ and by $2^2 - 1 = 3$: $1023 = 3 \cdot 11 \cdot 31$.',
+   r'$2^{10} - 1 = 1023$ саны $2^5 - 1 = 31$-ге және $2^2 - 1 = 3$-ке бөлінеді: $1023 = 3 \cdot 11 \cdot 31$.'))
+
+# ---------- Простые ----------
+T('fta', 'primes', 7,
+  ('Основная теорема арифметики', 'Fundamental theorem of arithmetic', 'Арифметиканың негізгі теоремасы'),
+  (r'Каждое натуральное $n > 1$ раскладывается в произведение простых $n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$, и это разложение единственно с точностью до порядка множителей.',
+   r'Every integer $n > 1$ factors into primes $n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$, uniquely up to the order of the factors.',
+   r'Әрбір $n > 1$ натурал саны жай сандардың көбейтіндісіне $n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$ жіктеледі, бұл жіктеу көбейткіштердің ретіне дейін жалғыз.'),
+  (r'Единственность — ключ к задачам: делители, квадраты, кубы, НОД и НОК удобно описывать через показатели $a_i$. Например, $n$ — точный квадрат тогда и только тогда, когда все $a_i$ чётны.',
+   r'Uniqueness is the key: divisors, squares, cubes, GCD and LCM are described through the exponents $a_i$. For example, $n$ is a perfect square iff all $a_i$ are even.',
+   r'Жалғыздық — есептердің кілті: бөлгіштер, квадраттар, кубтар, ЕҮОБ пен ЕКОЕ $a_i$ көрсеткіштері арқылы сипатталады. Мысалы, $n$ толық квадрат болуы үшін барлық $a_i$ жұп болуы керек.'),
+  (r'$360 = 2^3 \cdot 3^2 \cdot 5$. Чтобы получить точный квадрат, достаточно умножить на $2 \cdot 5 = 10$: $3600 = 60^2$.',
+   r'$360 = 2^3 \cdot 3^2 \cdot 5$. To get a perfect square multiply by $2 \cdot 5 = 10$: $3600 = 60^2$.',
+   r'$360 = 2^3 \cdot 3^2 \cdot 5$. Толық квадрат алу үшін $2 \cdot 5 = 10$-ға көбейту жеткілікті: $3600 = 60^2$.'))
+
+T('euclid-inf', 'primes', 7,
+  ('Простых чисел бесконечно много', 'There are infinitely many primes', 'Жай сандар шексіз көп'),
+  (r'Множество простых чисел бесконечно.',
+   r'The set of primes is infinite.',
+   r'Жай сандар жиыны шексіз.'),
+  (r'Доказательство Евклида: если $p_1, \dots, p_k$ — все простые, то $N = p_1 p_2 \cdots p_k + 1$ не делится ни на одно из них, но у $N$ есть простой делитель — противоречие. Та же идея доказывает, что простых вида $4k+3$ бесконечно много (возьмите $N = 4p_1\cdots p_k - 1$).',
+   r"Euclid's proof: if $p_1, \dots, p_k$ were all the primes, then $N = p_1 p_2 \cdots p_k + 1$ is divisible by none of them, yet $N$ has a prime divisor — contradiction. The same idea shows there are infinitely many primes of the form $4k+3$ (take $N = 4p_1\cdots p_k - 1$).",
+   r'Евклид дәлелдеуі: егер $p_1, \dots, p_k$ — барлық жай сандар болса, $N = p_1 p_2 \cdots p_k + 1$ олардың ешқайсысына бөлінбейді, бірақ $N$-нің жай бөлгіші бар — қайшылық. Осы идея $4k+3$ түріндегі жай сандардың да шексіз екенін дәлелдейді ($N = 4p_1\cdots p_k - 1$ алыңыз).'),
+  (r'$2\cdot3\cdot5\cdot7\cdot11\cdot13 + 1 = 30031 = 59 \cdot 509$ — не простое, но его простые делители новые.',
+   r'$2\cdot3\cdot5\cdot7\cdot11\cdot13 + 1 = 30031 = 59 \cdot 509$ is not prime, but its prime divisors are new.',
+   r'$2\cdot3\cdot5\cdot7\cdot11\cdot13 + 1 = 30031 = 59 \cdot 509$ — жай емес, бірақ оның жай бөлгіштері жаңа.'))
+
+T('tau', 'primes', 8,
+  ('Количество делителей', 'Number of divisors', 'Бөлгіштер саны'),
+  (r'Если $n = p_1^{a_1} \cdots p_k^{a_k}$, то число натуральных делителей $\tau(n) = (a_1+1)(a_2+1)\cdots(a_k+1)$.',
+   r'If $n = p_1^{a_1} \cdots p_k^{a_k}$, the number of positive divisors is $\tau(n) = (a_1+1)(a_2+1)\cdots(a_k+1)$.',
+   r'Егер $n = p_1^{a_1} \cdots p_k^{a_k}$ болса, натурал бөлгіштер саны $\tau(n) = (a_1+1)(a_2+1)\cdots(a_k+1)$.'),
+  (r'Делитель имеет вид $p_1^{b_1}\cdots p_k^{b_k}$, где каждое $b_i$ выбирается из $0, 1, \dots, a_i$ — это $a_i + 1$ вариантов. Делители разбиваются на пары $d$ и $n/d$, поэтому $\tau(n)$ нечётно тогда и только тогда, когда $n$ — точный квадрат.',
+   r'A divisor is $p_1^{b_1}\cdots p_k^{b_k}$ with each $b_i$ chosen from $0, 1, \dots, a_i$ — that is $a_i + 1$ options. Divisors pair up as $d$ and $n/d$, so $\tau(n)$ is odd iff $n$ is a perfect square.',
+   r'Бөлгіш $p_1^{b_1}\cdots p_k^{b_k}$ түрінде, мұнда әр $b_i$ саны $0, 1, \dots, a_i$ ішінен таңдалады — бұл $a_i + 1$ нұсқа. Бөлгіштер $d$ және $n/d$ жұптарына бөлінеді, сондықтан $\tau(n)$ тақ болуы үшін $n$ толық квадрат болуы керек.'),
+  (r'$\tau(72) = \tau(2^3 \cdot 3^2) = 4 \cdot 3 = 12$.',
+   r'$\tau(72) = \tau(2^3 \cdot 3^2) = 4 \cdot 3 = 12$.',
+   r'$\tau(72) = \tau(2^3 \cdot 3^2) = 4 \cdot 3 = 12$.'))
+
+T('sigma', 'primes', 9,
+  ('Сумма делителей', 'Sum of divisors', 'Бөлгіштер қосындысы'),
+  (r'$\sigma(n) = \prod_{i} \dfrac{p_i^{a_i+1} - 1}{p_i - 1}$ для $n = p_1^{a_1} \cdots p_k^{a_k}$; если $\gcd(m, n) = 1$, то $\sigma(mn) = \sigma(m)\sigma(n)$.',
+   r'$\sigma(n) = \prod_{i} \dfrac{p_i^{a_i+1} - 1}{p_i - 1}$ for $n = p_1^{a_1} \cdots p_k^{a_k}$; if $\gcd(m, n) = 1$, then $\sigma(mn) = \sigma(m)\sigma(n)$.',
+   r'$n = p_1^{a_1} \cdots p_k^{a_k}$ үшін $\sigma(n) = \prod_{i} \dfrac{p_i^{a_i+1} - 1}{p_i - 1}$; егер $\gcd(m, n) = 1$ болса, $\sigma(mn) = \sigma(m)\sigma(n)$.'),
+  (r'Раскройте скобки в $(1 + p_1 + \dots + p_1^{a_1})\cdots(1 + p_k + \dots + p_k^{a_k})$ — получится сумма всех делителей ровно по одному разу. Каждая скобка — геометрическая прогрессия.',
+   r'Expand $(1 + p_1 + \dots + p_1^{a_1})\cdots(1 + p_k + \dots + p_k^{a_k})$ — you get every divisor exactly once. Each bracket is a geometric progression.',
+   r'$(1 + p_1 + \dots + p_1^{a_1})\cdots(1 + p_k + \dots + p_k^{a_k})$ жақшаларын ашыңыз — әр бөлгіш дәл бір рет шығады. Әр жақша — геометриялық прогрессия.'),
+  (r'$\sigma(28) = (1+2+4)(1+7) = 56 = 2 \cdot 28$, поэтому 28 — совершенное число.',
+   r'$\sigma(28) = (1+2+4)(1+7) = 56 = 2 \cdot 28$, so 28 is a perfect number.',
+   r'$\sigma(28) = (1+2+4)(1+7) = 56 = 2 \cdot 28$, сондықтан 28 — кемел сан.'))
+
+# ---------- НОД ----------
+T('gcd-euclid', 'gcd', 7,
+  ('Алгоритм Евклида', 'Euclidean algorithm', 'Евклид алгоритмі'),
+  (r'$\gcd(a, b) = \gcd(b, a - b) = \gcd(b, a \bmod b)$.',
+   r'$\gcd(a, b) = \gcd(b, a - b) = \gcd(b, a \bmod b)$.',
+   r'$\gcd(a, b) = \gcd(b, a - b) = \gcd(b, a \bmod b)$.'),
+  (r'Общие делители пар $(a, b)$ и $(b, a - kb)$ совпадают (свойство линейной комбинации). Повторяя замену большего числа остатком, дойдём до пары $(d, 0)$, где $d$ — НОД. Очень полезно для выражений: $\gcd(n^2+1, n+1) = \gcd(2, n+1)$.',
+   r'The pairs $(a, b)$ and $(b, a - kb)$ have the same common divisors (linear combination property). Replacing the larger number by the remainder repeatedly reaches $(d, 0)$ where $d$ is the GCD. Very useful for expressions: $\gcd(n^2+1, n+1) = \gcd(2, n+1)$.',
+   r'$(a, b)$ және $(b, a - kb)$ жұптарының ортақ бөлгіштері бірдей (сызықтық комбинация қасиеті). Үлкен санды қалдықпен қайта-қайта алмастырып, $(d, 0)$ жұбына жетеміз, мұнда $d$ — ЕҮОБ. Өрнектер үшін өте пайдалы: $\gcd(n^2+1, n+1) = \gcd(2, n+1)$.'),
+  (r'$\gcd(252, 198) = \gcd(198, 54) = \gcd(54, 36) = \gcd(36, 18) = 18$.',
+   r'$\gcd(252, 198) = \gcd(198, 54) = \gcd(54, 36) = \gcd(36, 18) = 18$.',
+   r'$\gcd(252, 198) = \gcd(198, 54) = \gcd(54, 36) = \gcd(36, 18) = 18$.'))
+
+T('bezout', 'gcd', 8,
+  ('Соотношение Безу', "Bézout's identity", 'Безу қатынасы'),
+  (r'Для любых целых $a, b$ найдутся целые $x, y$ такие, что $ax + by = \gcd(a, b)$. В частности, $\gcd(a,b) = 1$ $\iff$ $ax + by = 1$ для некоторых $x, y$.',
+   r'For any integers $a, b$ there are integers $x, y$ with $ax + by = \gcd(a, b)$. In particular, $\gcd(a,b) = 1$ $\iff$ $ax + by = 1$ for some $x, y$.',
+   r'Кез келген бүтін $a, b$ үшін $ax + by = \gcd(a, b)$ болатын бүтін $x, y$ табылады. Атап айтқанда, $\gcd(a,b) = 1$ $\iff$ қандай да бір $x, y$ үшін $ax + by = 1$.'),
+  (r'Коэффициенты находятся «обратным ходом» алгоритма Евклида. Наименьшее натуральное число вида $ax + by$ — это ровно $\gcd(a, b)$.',
+   r'The coefficients come from running the Euclidean algorithm backwards. The smallest positive number of the form $ax + by$ is exactly $\gcd(a, b)$.',
+   r'Коэффициенттер Евклид алгоритмін «кері жүргізу» арқылы табылады. $ax + by$ түріндегі ең кіші натурал сан — дәл $\gcd(a, b)$.'),
+  (r'$\gcd(17, 5) = 1$: $17 \cdot 3 + 5 \cdot (-10) = 1$.',
+   r'$\gcd(17, 5) = 1$: $17 \cdot 3 + 5 \cdot (-10) = 1$.',
+   r'$\gcd(17, 5) = 1$: $17 \cdot 3 + 5 \cdot (-10) = 1$.'))
+
+T('euclid-lemma', 'gcd', 8,
+  ('Лемма Евклида', "Euclid's lemma", 'Евклид леммасы'),
+  (r'Если $p$ простое и $p \mid ab$, то $p \mid a$ или $p \mid b$. Более общо: если $n \mid ab$ и $\gcd(n, a) = 1$, то $n \mid b$.',
+   r'If $p$ is prime and $p \mid ab$, then $p \mid a$ or $p \mid b$. More generally: if $n \mid ab$ and $\gcd(n, a) = 1$, then $n \mid b$.',
+   r'Егер $p$ жай және $p \mid ab$ болса, онда $p \mid a$ немесе $p \mid b$. Жалпы: егер $n \mid ab$ және $\gcd(n, a) = 1$ болса, $n \mid b$.'),
+  (r'Из Безу: $ax + ny = 1$, умножим на $b$: $abx + nby = b$, оба слагаемых делятся на $n$. Отсюда же: если $a \mid n$, $b \mid n$ и $\gcd(a,b)=1$, то $ab \mid n$.',
+   r'From Bézout: $ax + ny = 1$; multiply by $b$: $abx + nby = b$, both terms are divisible by $n$. Hence also: if $a \mid n$, $b \mid n$ and $\gcd(a,b)=1$, then $ab \mid n$.',
+   r'Безу бойынша: $ax + ny = 1$, $b$-ға көбейтеміз: $abx + nby = b$, екі қосылғыш та $n$-ге бөлінеді. Осыдан: егер $a \mid n$, $b \mid n$ және $\gcd(a,b)=1$ болса, $ab \mid n$.'),
+  (r'Если $7 \mid 3x$, то $7 \mid x$, так как $\gcd(7, 3) = 1$.',
+   r'If $7 \mid 3x$, then $7 \mid x$ because $\gcd(7, 3) = 1$.',
+   r'Егер $7 \mid 3x$ болса, $7 \mid x$, себебі $\gcd(7, 3) = 1$.'))
+
+T('gcd-lcm', 'gcd', 7,
+  ('НОД × НОК', 'GCD × LCM', 'ЕҮОБ × ЕКОЕ'),
+  (r'$\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$ для натуральных $a, b$.',
+   r'$\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$ for positive integers $a, b$.',
+   r'Натурал $a, b$ үшін $\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$.'),
+  (r'По основной теореме: в НОД каждое простое входит в степени $\min(a_i, b_i)$, в НОК — $\max(a_i, b_i)$, а $\min + \max = a_i + b_i$. Стандартный приём: $a = dx$, $b = dy$, где $d = \gcd(a,b)$ и $\gcd(x, y) = 1$.',
+   r'By the fundamental theorem, each prime appears in the GCD with exponent $\min(a_i, b_i)$ and in the LCM with $\max(a_i, b_i)$, and $\min + \max = a_i + b_i$. Standard trick: $a = dx$, $b = dy$ with $d = \gcd(a,b)$ and $\gcd(x, y) = 1$.',
+   r'Негізгі теорема бойынша әр жай сан ЕҮОБ-қа $\min(a_i, b_i)$, ЕКОЕ-ге $\max(a_i, b_i)$ дәрежесімен кіреді, ал $\min + \max = a_i + b_i$. Стандарт тәсіл: $a = dx$, $b = dy$, мұнда $d = \gcd(a,b)$ және $\gcd(x, y) = 1$.'),
+  (r'$\gcd(12, 18) = 6$, $\operatorname{lcm}(12, 18) = 36$, $6 \cdot 36 = 216 = 12 \cdot 18$.',
+   r'$\gcd(12, 18) = 6$, $\operatorname{lcm}(12, 18) = 36$, $6 \cdot 36 = 216 = 12 \cdot 18$.',
+   r'$\gcd(12, 18) = 6$, $\operatorname{lcm}(12, 18) = 36$, $6 \cdot 36 = 216 = 12 \cdot 18$.'))
+
+T('gcd-pow', 'gcd', 10,
+  ('НОД чисел вида aⁿ − 1', 'GCD of numbers aⁿ − 1', 'aⁿ − 1 сандарының ЕҮОБ-ы'),
+  (r'$\gcd(a^m - 1, a^n - 1) = a^{\gcd(m, n)} - 1$ для натурального $a > 1$.',
+   r'$\gcd(a^m - 1, a^n - 1) = a^{\gcd(m, n)} - 1$ for an integer $a > 1$.',
+   r'Натурал $a > 1$ үшін $\gcd(a^m - 1, a^n - 1) = a^{\gcd(m, n)} - 1$.'),
+  (r'Алгоритм Евклида для показателей: $a^m - 1 - a^{m-n}(a^n - 1) = a^{m-n} - 1$, то есть пара $(m, n)$ заменяется на $(m-n, n)$ — ровно как в алгоритме Евклида.',
+   r'The Euclidean algorithm on exponents: $a^m - 1 - a^{m-n}(a^n - 1) = a^{m-n} - 1$, so the pair $(m, n)$ becomes $(m-n, n)$ — exactly as in the Euclidean algorithm.',
+   r'Көрсеткіштер үшін Евклид алгоритмі: $a^m - 1 - a^{m-n}(a^n - 1) = a^{m-n} - 1$, яғни $(m, n)$ жұбы $(m-n, n)$-ге ауысады — дәл Евклид алгоритміндегідей.'),
+  (r'$\gcd(2^{12} - 1, 2^{18} - 1) = 2^6 - 1 = 63$.',
+   r'$\gcd(2^{12} - 1, 2^{18} - 1) = 2^6 - 1 = 63$.',
+   r'$\gcd(2^{12} - 1, 2^{18} - 1) = 2^6 - 1 = 63$.'))
+
+# ---------- Сравнения ----------
+T('mod-def', 'mod', 8,
+  ('Сравнения и их свойства', 'Congruences and their properties', 'Салыстырулар және олардың қасиеттері'),
+  (r'$a \equiv b \pmod n$, если $n \mid a - b$. Сравнения можно складывать, вычитать, перемножать и возводить в степень: из $a \equiv b$, $c \equiv d$ следует $a + c \equiv b + d$, $ac \equiv bd$, $a^k \equiv b^k \pmod n$.',
+   r'$a \equiv b \pmod n$ if $n \mid a - b$. Congruences can be added, subtracted, multiplied and raised to powers: from $a \equiv b$, $c \equiv d$ we get $a + c \equiv b + d$, $ac \equiv bd$, $a^k \equiv b^k \pmod n$.',
+   r'Егер $n \mid a - b$ болса, $a \equiv b \pmod n$. Салыстыруларды қосуға, азайтуға, көбейтуге және дәрежеге шығаруға болады: $a \equiv b$, $c \equiv d$-дан $a + c \equiv b + d$, $ac \equiv bd$, $a^k \equiv b^k \pmod n$ шығады.'),
+  (r'Сравнение — это равенство остатков. Сокращать можно только на число, взаимно простое с модулем: из $ka \equiv kb \pmod n$ и $\gcd(k,n)=1$ следует $a \equiv b$. В общем случае $ka \equiv kb \pmod n \Rightarrow a \equiv b \pmod{n/\gcd(k,n)}$.',
+   r'A congruence is an equality of remainders. You may cancel only a factor coprime to the modulus: $ka \equiv kb \pmod n$ with $\gcd(k,n)=1$ gives $a \equiv b$. In general $ka \equiv kb \pmod n \Rightarrow a \equiv b \pmod{n/\gcd(k,n)}$.',
+   r'Салыстыру — қалдықтардың теңдігі. Тек модульмен өзара жай санға қысқартуға болады: $ka \equiv kb \pmod n$ және $\gcd(k,n)=1$-ден $a \equiv b$ шығады. Жалпы жағдайда $ka \equiv kb \pmod n \Rightarrow a \equiv b \pmod{n/\gcd(k,n)}$.'),
+  (r'$2^{100} \bmod 7$: $2^3 = 8 \equiv 1$, значит $2^{100} = (2^3)^{33} \cdot 2 \equiv 2 \pmod 7$.',
+   r'$2^{100} \bmod 7$: $2^3 = 8 \equiv 1$, so $2^{100} = (2^3)^{33} \cdot 2 \equiv 2 \pmod 7$.',
+   r'$2^{100} \bmod 7$: $2^3 = 8 \equiv 1$, демек $2^{100} = (2^3)^{33} \cdot 2 \equiv 2 \pmod 7$.'))
+
+T('mod-inverse', 'mod', 8,
+  ('Обратный элемент и линейные сравнения', 'Inverses and linear congruences', 'Кері элемент және сызықтық салыстырулар'),
+  (r'Если $\gcd(a, n) = 1$, существует $a^{-1}$: $a \cdot a^{-1} \equiv 1 \pmod n$. Сравнение $ax \equiv b \pmod n$ разрешимо $\iff$ $\gcd(a, n) \mid b$, и тогда имеет $\gcd(a,n)$ решений по модулю $n$.',
+   r'If $\gcd(a, n) = 1$, there is $a^{-1}$ with $a \cdot a^{-1} \equiv 1 \pmod n$. The congruence $ax \equiv b \pmod n$ is solvable $\iff$ $\gcd(a, n) \mid b$, and then it has $\gcd(a,n)$ solutions modulo $n$.',
+   r'Егер $\gcd(a, n) = 1$ болса, $a \cdot a^{-1} \equiv 1 \pmod n$ болатын $a^{-1}$ бар. $ax \equiv b \pmod n$ салыстыруының шешімі бар $\iff$ $\gcd(a, n) \mid b$, сонда ол $n$ модулі бойынша $\gcd(a,n)$ шешімге ие.'),
+  (r'Обратный находится через Безу: $ax + ny = 1 \Rightarrow ax \equiv 1$. Важное следствие: если $\gcd(a,n)=1$, то $a, 2a, \dots, na$ дают все остатки по модулю $n$ ровно по разу.',
+   r'The inverse comes from Bézout: $ax + ny = 1 \Rightarrow ax \equiv 1$. Key corollary: if $\gcd(a,n)=1$, then $a, 2a, \dots, na$ hit every remainder mod $n$ exactly once.',
+   r'Кері элемент Безу арқылы табылады: $ax + ny = 1 \Rightarrow ax \equiv 1$. Маңызды салдар: егер $\gcd(a,n)=1$ болса, $a, 2a, \dots, na$ сандары $n$ модулі бойынша барлық қалдықтарды дәл бір реттен береді.'),
+  (r'$3x \equiv 4 \pmod 7$: $3^{-1} \equiv 5$, так как $15 \equiv 1$; $x \equiv 20 \equiv 6 \pmod 7$.',
+   r'$3x \equiv 4 \pmod 7$: $3^{-1} \equiv 5$ since $15 \equiv 1$; $x \equiv 20 \equiv 6 \pmod 7$.',
+   r'$3x \equiv 4 \pmod 7$: $15 \equiv 1$ болғандықтан $3^{-1} \equiv 5$; $x \equiv 20 \equiv 6 \pmod 7$.'))
+
+T('mod-squares', 'mod', 8,
+  ('Остатки квадратов и кубов', 'Remainders of squares and cubes', 'Квадраттар мен кубтардың қалдықтары'),
+  (r'$n^2 \bmod 3 \in \{0, 1\}$, $n^2 \bmod 4 \in \{0, 1\}$, $n^2 \bmod 8 \in \{0, 1, 4\}$ (нечётный квадрат $\equiv 1 \pmod 8$), $n^3 \bmod 9 \in \{0, 1, 8\}$, $n^4 \bmod 16 \in \{0, 1\}$.',
+   r'$n^2 \bmod 3 \in \{0, 1\}$, $n^2 \bmod 4 \in \{0, 1\}$, $n^2 \bmod 8 \in \{0, 1, 4\}$ (an odd square is $\equiv 1 \pmod 8$), $n^3 \bmod 9 \in \{0, 1, 8\}$, $n^4 \bmod 16 \in \{0, 1\}$.',
+   r'$n^2 \bmod 3 \in \{0, 1\}$, $n^2 \bmod 4 \in \{0, 1\}$, $n^2 \bmod 8 \in \{0, 1, 4\}$ (тақ квадрат $\equiv 1 \pmod 8$), $n^3 \bmod 9 \in \{0, 1, 8\}$, $n^4 \bmod 16 \in \{0, 1\}$.'),
+  (r'Проверяется перебором остатков. Это стандартный способ доказать, что уравнение не имеет решений: посмотрите на обе части по удачно выбранному модулю.',
+   r'Checked by going through the remainders. This is the standard way to show an equation has no solutions: look at both sides modulo a well-chosen number.',
+   r'Қалдықтарды сұрыптау арқылы тексеріледі. Теңдеудің шешімі жоқ екенін дәлелдеудің стандарт тәсілі: екі жағын ыңғайлы модуль бойынша қарастырыңыз.'),
+  (r'$x^2 + y^2 = 2023$ не имеет решений: $2023 \equiv 3 \pmod 4$, а сумма двух квадратов даёт 0, 1 или 2.',
+   r'$x^2 + y^2 = 2023$ has no solutions: $2023 \equiv 3 \pmod 4$, while a sum of two squares is 0, 1 or 2.',
+   r'$x^2 + y^2 = 2023$ шешімсіз: $2023 \equiv 3 \pmod 4$, ал екі квадраттың қосындысы 0, 1 не 2 береді.'))
+
+# ---------- Ферма / Эйлер / Вильсон ----------
+T('flt', 'fermat', 9,
+  ('Малая теорема Ферма', "Fermat's little theorem", 'Ферманың кіші теоремасы'),
+  (r'Если $p$ простое и $p \nmid a$, то $a^{p-1} \equiv 1 \pmod p$. Для любого целого $a$: $a^p \equiv a \pmod p$.',
+   r'If $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$. For every integer $a$: $a^p \equiv a \pmod p$.',
+   r'Егер $p$ жай және $p \nmid a$ болса, $a^{p-1} \equiv 1 \pmod p$. Кез келген бүтін $a$ үшін: $a^p \equiv a \pmod p$.'),
+  (r'Числа $a, 2a, \dots, (p-1)a$ — перестановка остатков $1, \dots, p-1$; перемножив, получаем $a^{p-1}(p-1)! \equiv (p-1)!$ и сокращаем. Позволяет понижать огромные степени: показатель можно брать по модулю $p-1$.',
+   r'The numbers $a, 2a, \dots, (p-1)a$ are a permutation of the remainders $1, \dots, p-1$; multiplying gives $a^{p-1}(p-1)! \equiv (p-1)!$, then cancel. It reduces huge powers: the exponent can be taken modulo $p-1$.',
+   r'$a, 2a, \dots, (p-1)a$ сандары $1, \dots, p-1$ қалдықтарының алмастыруы; көбейтсек $a^{p-1}(p-1)! \equiv (p-1)!$, сосын қысқартамыз. Үлкен дәрежелерді төмендетеді: көрсеткішті $p-1$ модулі бойынша алуға болады.'),
+  (r'$3^{2024} \bmod 13$: $3^{12} \equiv 1$, $2024 = 12 \cdot 168 + 8$, $3^8 = 6561 \equiv 9 \pmod{13}$.',
+   r'$3^{2024} \bmod 13$: $3^{12} \equiv 1$, $2024 = 12 \cdot 168 + 8$, $3^8 = 6561 \equiv 9 \pmod{13}$.',
+   r'$3^{2024} \bmod 13$: $3^{12} \equiv 1$, $2024 = 12 \cdot 168 + 8$, $3^8 = 6561 \equiv 9 \pmod{13}$.'))
+
+T('phi', 'fermat', 9,
+  ('Функция Эйлера', "Euler's totient function", 'Эйлер функциясы'),
+  (r'$\varphi(n)$ — количество чисел от 1 до $n$, взаимно простых с $n$. $\varphi(n) = n \prod_{p \mid n}\left(1 - \frac{1}{p}\right)$; $\varphi(mn) = \varphi(m)\varphi(n)$ при $\gcd(m, n) = 1$.',
+   r'$\varphi(n)$ is the number of integers from 1 to $n$ coprime to $n$. $\varphi(n) = n \prod_{p \mid n}\left(1 - \frac{1}{p}\right)$; $\varphi(mn) = \varphi(m)\varphi(n)$ when $\gcd(m, n) = 1$.',
+   r'$\varphi(n)$ — 1-ден $n$-ге дейінгі $n$-мен өзара жай сандар саны. $\varphi(n) = n \prod_{p \mid n}\left(1 - \frac{1}{p}\right)$; $\gcd(m, n) = 1$ болса, $\varphi(mn) = \varphi(m)\varphi(n)$.'),
+  (r'Для степени простого: $\varphi(p^k) = p^k - p^{k-1}$ (вычеркнули кратные $p$). Мультипликативность следует из китайской теоремы об остатках. Ещё полезно: $\sum_{d \mid n} \varphi(d) = n$.',
+   r'For a prime power: $\varphi(p^k) = p^k - p^{k-1}$ (remove multiples of $p$). Multiplicativity follows from the Chinese remainder theorem. Also useful: $\sum_{d \mid n} \varphi(d) = n$.',
+   r'Жай санның дәрежесі үшін: $\varphi(p^k) = p^k - p^{k-1}$ ($p$-ға еселілерін сызып тастадық). Мультипликативтілік қытай теоремасынан шығады. Пайдалы: $\sum_{d \mid n} \varphi(d) = n$.'),
+  (r'$\varphi(100) = 100 \cdot \frac12 \cdot \frac45 = 40$.',
+   r'$\varphi(100) = 100 \cdot \frac12 \cdot \frac45 = 40$.',
+   r'$\varphi(100) = 100 \cdot \frac12 \cdot \frac45 = 40$.'))
+
+T('euler', 'fermat', 9,
+  ('Теорема Эйлера', "Euler's theorem", 'Эйлер теоремасы'),
+  (r'Если $\gcd(a, n) = 1$, то $a^{\varphi(n)} \equiv 1 \pmod n$.',
+   r'If $\gcd(a, n) = 1$, then $a^{\varphi(n)} \equiv 1 \pmod n$.',
+   r'Егер $\gcd(a, n) = 1$ болса, $a^{\varphi(n)} \equiv 1 \pmod n$.'),
+  (r'Обобщение малой теоремы Ферма на составной модуль; доказывается тем же способом — умножением приведённой системы вычетов на $a$. Удобно для последних цифр: модуль 10, 100, 1000.',
+   r"Generalizes Fermat's little theorem to composite moduli, with the same proof — multiply the reduced residue system by $a$. Handy for last digits: modulus 10, 100, 1000.",
+   r'Ферманың кіші теоремасын құрама модульге жалпылайды; дәлелдеуі де сондай — келтірілген шегерімдер жүйесін $a$-ға көбейту. Соңғы цифрлар үшін ыңғайлы: 10, 100, 1000 модульдері.'),
+  (r'Последние две цифры $7^{2024}$: $\varphi(100) = 40$, $2024 \equiv 24 \pmod{40}$, $7^4 = 2401 \equiv 1$, значит $7^{24} \equiv 1$ — ответ 01.',
+   r'Last two digits of $7^{2024}$: $\varphi(100) = 40$, $2024 \equiv 24 \pmod{40}$, $7^4 = 2401 \equiv 1$, so $7^{24} \equiv 1$ — the answer is 01.',
+   r'$7^{2024}$ санының соңғы екі цифры: $\varphi(100) = 40$, $2024 \equiv 24 \pmod{40}$, $7^4 = 2401 \equiv 1$, демек $7^{24} \equiv 1$ — жауабы 01.'))
+
+T('wilson', 'fermat', 9,
+  ('Теорема Вильсона', "Wilson's theorem", 'Вильсон теоремасы'),
+  (r'$p$ простое $\iff$ $(p-1)! \equiv -1 \pmod p$.',
+   r'$p$ is prime $\iff$ $(p-1)! \equiv -1 \pmod p$.',
+   r'$p$ жай $\iff$ $(p-1)! \equiv -1 \pmod p$.'),
+  (r'Числа $2, \dots, p-2$ разбиваются на пары взаимно обратных по модулю $p$ (обратны сами себе только $1$ и $p-1$), поэтому их произведение $\equiv 1$, и $(p-1)! \equiv 1 \cdot (p-1) \equiv -1$. Для составного $n > 4$: $(n-1)! \equiv 0 \pmod n$.',
+   r'The numbers $2, \dots, p-2$ split into pairs of mutual inverses mod $p$ (only $1$ and $p-1$ are their own inverses), so their product is $\equiv 1$, and $(p-1)! \equiv 1 \cdot (p-1) \equiv -1$. For composite $n > 4$: $(n-1)! \equiv 0 \pmod n$.',
+   r'$2, \dots, p-2$ сандары $p$ модулі бойынша өзара кері жұптарға бөлінеді (тек $1$ мен $p-1$ өзіне-өзі кері), сондықтан олардың көбейтіндісі $\equiv 1$, ал $(p-1)! \equiv 1 \cdot (p-1) \equiv -1$. Құрама $n > 4$ үшін: $(n-1)! \equiv 0 \pmod n$.'),
+  (r'$6! = 720 = 7 \cdot 103 - 1$, то есть $6! \equiv -1 \pmod 7$.',
+   r'$6! = 720 = 7 \cdot 103 - 1$, i.e. $6! \equiv -1 \pmod 7$.',
+   r'$6! = 720 = 7 \cdot 103 - 1$, яғни $6! \equiv -1 \pmod 7$.'))
+
+T('order', 'fermat', 10,
+  ('Порядок числа по модулю', 'Multiplicative order', 'Модуль бойынша реті'),
+  (r'Порядок $\operatorname{ord}_n(a)$ — наименьшее $k \ge 1$ с $a^k \equiv 1 \pmod n$ (при $\gcd(a,n)=1$). Тогда $a^m \equiv 1 \pmod n \iff \operatorname{ord}_n(a) \mid m$; в частности, $\operatorname{ord}_n(a) \mid \varphi(n)$.',
+   r'The order $\operatorname{ord}_n(a)$ is the least $k \ge 1$ with $a^k \equiv 1 \pmod n$ (for $\gcd(a,n)=1$). Then $a^m \equiv 1 \pmod n \iff \operatorname{ord}_n(a) \mid m$; in particular $\operatorname{ord}_n(a) \mid \varphi(n)$.',
+   r'$\operatorname{ord}_n(a)$ реті — $a^k \equiv 1 \pmod n$ болатын ең кіші $k \ge 1$ ($\gcd(a,n)=1$ кезде). Сонда $a^m \equiv 1 \pmod n \iff \operatorname{ord}_n(a) \mid m$; атап айтқанда, $\operatorname{ord}_n(a) \mid \varphi(n)$.'),
+  (r'Разделите $m$ на порядок с остатком: $m = qk + r$, тогда $a^r \equiv 1$, и минимальность даёт $r = 0$. Классика: если простое $p \mid a^{2^n} + 1$, то порядок $a$ равен $2^{n+1}$, а значит $p \equiv 1 \pmod{2^{n+1}}$.',
+   r'Divide $m$ by the order: $m = qk + r$; then $a^r \equiv 1$, and minimality forces $r = 0$. Classic: if a prime $p \mid a^{2^n} + 1$, the order of $a$ is $2^{n+1}$, hence $p \equiv 1 \pmod{2^{n+1}}$.',
+   r'$m$-ді ретке қалдықпен бөліңіз: $m = qk + r$, сонда $a^r \equiv 1$, ал минималдылық $r = 0$ береді. Классика: егер жай $p \mid a^{2^n} + 1$ болса, $a$-ның реті $2^{n+1}$, демек $p \equiv 1 \pmod{2^{n+1}}$.'),
+  (r'$\operatorname{ord}_7(2) = 3$: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \equiv 1$. Поэтому $7 \mid 2^m - 1 \iff 3 \mid m$.',
+   r'$\operatorname{ord}_7(2) = 3$: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \equiv 1$. Hence $7 \mid 2^m - 1 \iff 3 \mid m$.',
+   r'$\operatorname{ord}_7(2) = 3$: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \equiv 1$. Сондықтан $7 \mid 2^m - 1 \iff 3 \mid m$.'))
+
+T('primroot', 'fermat', 11,
+  ('Первообразный корень', 'Primitive roots', 'Алғашқы түбір'),
+  (r'Для простого $p$ существует $g$ порядка $p - 1$: степени $g, g^2, \dots, g^{p-1}$ дают все ненулевые остатки по модулю $p$.',
+   r'For a prime $p$ there is $g$ of order $p - 1$: the powers $g, g^2, \dots, g^{p-1}$ run through all nonzero remainders mod $p$.',
+   r'Жай $p$ үшін реті $p - 1$ болатын $g$ бар: $g, g^2, \dots, g^{p-1}$ дәрежелері $p$ модулі бойынша барлық нөлдік емес қалдықтарды береді.'),
+  (r'Позволяет «логарифмировать»: каждое $a \not\equiv 0$ равно $g^k$, и умножение превращается в сложение показателей по модулю $p-1$. Например, $x^d \equiv 1 \pmod p$ имеет ровно $\gcd(d, p-1)$ решений.',
+   r'It lets you take "logarithms": each $a \not\equiv 0$ equals $g^k$, and multiplication becomes addition of exponents mod $p-1$. For instance, $x^d \equiv 1 \pmod p$ has exactly $\gcd(d, p-1)$ solutions.',
+   r'«Логарифмдеуге» мүмкіндік береді: әр $a \not\equiv 0$ саны $g^k$-ға тең, ал көбейту $p-1$ модулі бойынша көрсеткіштерді қосуға айналады. Мысалы, $x^d \equiv 1 \pmod p$ теңдеуінің дәл $\gcd(d, p-1)$ шешімі бар.'),
+  (r'3 — первообразный корень по модулю 7: $3, 2, 6, 4, 5, 1$.',
+   r'3 is a primitive root mod 7: $3, 2, 6, 4, 5, 1$.',
+   r'3 — 7 модулі бойынша алғашқы түбір: $3, 2, 6, 4, 5, 1$.'))

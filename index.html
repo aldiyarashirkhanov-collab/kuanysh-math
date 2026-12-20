@@ -67,6 +67,22 @@ main{padding:22px 18px 90px}
 .streak{display:flex;align-items:center;gap:14px}
 .streak b{font-size:40px;line-height:1;color:var(--fire)}
 .soon{border-style:dashed;text-align:center;padding:40px 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.filters select{width:auto}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;text-decoration:none;color:inherit}
+.item .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.item.solved .mk{background:var(--ok);border-color:var(--ok);color:#fff}.item.failed .mk{border-color:var(--bad)}
+.item .tx{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin:0 6px 4px 0}
+.lv{color:var(--fire);letter-spacing:1px}
+h2.topic{margin:22px 0 10px}
+.block{margin:0 0 14px}.block h3{color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.stmt{font-size:18px;border-left:4px solid var(--b);padding:12px 16px;background:var(--soft);border-radius:0 10px 10px 0}
+.ansrow{display:flex;gap:8px;margin-top:8px}.ansrow input{flex:1}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.task-text{font-size:17px;white-space:pre-line}
+.sol{white-space:pre-line}
 @media (max-width:760px){
   .layout{display:block}
   nav{position:fixed;inset:auto 0 0 0;top:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:6}
@@ -103,7 +119,12 @@ const I18N = {
     streak_rule: 'День засчитывается, если решена хотя бы 1 задача и таймер показал 60 минут.',
     soon: 'Скоро здесь появится этот раздел.', soon_theory: 'Около 40 теорем теории чисел с объяснениями и примерами.',
     soon_tasks: 'Задачи с matol.ru и daryn.kz по темам и классам 7–11.', soon_rating: 'Очки за задачи и часы занятий.',
-    logout: 'Выйти', save: 'Сохранить', saved: 'Сохранено', admin: 'Админ', language: 'Язык', error: 'Ошибка'
+    logout: 'Выйти', save: 'Сохранить', saved: 'Сохранено', admin: 'Админ', language: 'Язык', error: 'Ошибка',
+    all_topics: 'Все темы', up_to_grade: 'до {n} класса', load_err: 'Не удалось загрузить материалы. Проверь интернет и обнови страницу.',
+    statement: 'Формулировка', explanation: 'Объяснение', example: 'Пример', related: 'Задачи по этой теореме', uses: 'Пригодится',
+    source: 'Источник', your_answer: 'Твой ответ', check: 'Проверить', right: 'Верно! +{n} очков', right0: 'Верно!', wrong: 'Неверно, попробуй ещё',
+    show_sol: 'Показать решение', solution: 'Решение', self_ok: 'Решил сам', self_no: 'Не решил', marked_ok: 'Отмечено: решено',
+    marked_no: 'Отмечено: не решено', level: 'Сложность', back: 'Назад', not_found: 'Не найдено', none: 'Ничего не найдено', solved_n: 'Решено: {n} из {m}'
   },
   en: {
     tagline: 'Olympiad number theory: theorems, problems, streak',
@@ -117,7 +138,12 @@ const I18N = {
     streak_rule: 'A day counts if you solve at least 1 problem and the timer shows 60 minutes.',
     soon: 'This section is coming soon.', soon_theory: 'About 40 number theory theorems with explanations and examples.',
     soon_tasks: 'Problems from matol.ru and daryn.kz by topic and grade 7–11.', soon_rating: 'Points for problems and study hours.',
-    logout: 'Log out', save: 'Save', saved: 'Saved', admin: 'Admin', language: 'Language', error: 'Error'
+    logout: 'Log out', save: 'Save', saved: 'Saved', admin: 'Admin', language: 'Language', error: 'Error',
+    all_topics: 'All topics', up_to_grade: 'up to grade {n}', load_err: 'Could not load the materials. Check your connection and reload.',
+    statement: 'Statement', explanation: 'Explanation', example: 'Example', related: 'Problems on this theorem', uses: 'Useful',
+    source: 'Source', your_answer: 'Your answer', check: 'Check', right: 'Correct! +{n} points', right0: 'Correct!', wrong: 'Wrong, try again',
+    show_sol: 'Show solution', solution: 'Solution', self_ok: 'Solved it', self_no: "Didn't solve", marked_ok: 'Marked: solved',
+    marked_no: 'Marked: not solved', level: 'Difficulty', back: 'Back', not_found: 'Not found', none: 'Nothing found', solved_n: 'Solved: {n} of {m}'
   },
   kk: {
     tagline: 'Олимпиадалық сандар теориясы: теоремалар, есептер, стрик',
@@ -131,7 +157,12 @@ const I18N = {
     streak_rule: 'Кемінде 1 есеп шығарылып, таймер 60 минут көрсетсе, күн есептеледі.',
     soon: 'Бұл бөлім жақында ашылады.', soon_theory: 'Сандар теориясының 40-қа жуық теоремасы түсіндірмелерімен және мысалдарымен.',
     soon_tasks: 'matol.ru және daryn.kz есептері тақырыптар мен 7–11 сыныптар бойынша.', soon_rating: 'Есептер мен сабақ сағаттары үшін ұпайлар.',
-    logout: 'Шығу', save: 'Сақтау', saved: 'Сақталды', admin: 'Админ', language: 'Тіл', error: 'Қате'
+    logout: 'Шығу', save: 'Сақтау', saved: 'Сақталды', admin: 'Админ', language: 'Тіл', error: 'Қате',
+    all_topics: 'Барлық тақырып', up_to_grade: '{n}-сыныпқа дейін', load_err: 'Материалдар жүктелмеді. Интернетті тексеріп, бетті жаңарт.',
+    statement: 'Тұжырым', explanation: 'Түсіндірме', example: 'Мысал', related: 'Осы теорема бойынша есептер', uses: 'Керек болады',
+    source: 'Дереккөз', your_answer: 'Жауабың', check: 'Тексеру', right: 'Дұрыс! +{n} ұпай', right0: 'Дұрыс!', wrong: 'Қате, тағы көр',
+    show_sol: 'Шешімін көрсету', solution: 'Шешімі', self_ok: 'Өзім шығардым', self_no: 'Шығара алмадым', marked_ok: 'Белгіленді: шығарылды',
+    marked_no: 'Белгіленді: шығарылмады', level: 'Күрделілігі', back: 'Артқа', not_found: 'Табылмады', none: 'Ештеңе табылмады', solved_n: 'Шығарылды: {m}-нің {n}'
   }
 };
 let lang = (() => { try { const l = localStorage.getItem('km_lang'); return l in LANGS ? l : 'ru'; } catch { return 'ru'; } })();
@@ -214,8 +245,8 @@ const VIEWS = {
       <a class="card" href="#theory" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_theory'))}</h3><p class="mute">${esc(t('soon_theory'))}</p></a>
       <a class="card" href="#tasks" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_tasks'))}</h3><p class="mute">${esc(t('soon_tasks'))}</p></a>
     </div>`),
-  theory: () => shell('theory', `<h1>${esc(t('nav_theory'))}</h1>${soonCard('soon_theory')}`),
-  tasks: () => shell('tasks', `<h1>${esc(t('nav_tasks'))}</h1>${soonCard('soon_tasks')}`),
+  theory: () => contentView('theory'),
+  tasks: () => contentView('tasks'),
   rating: () => shell('rating', `<h1>${esc(t('nav_rating'))}</h1>${soonCard('soon_rating')}`),
   profile: () => {
     const m = shell('profile', `<h1>${esc(t('nav_profile'))}</h1><div class="card" style="max-width:440px">
@@ -235,6 +266,116 @@ const VIEWS = {
     return m;
   }
 };
+// ================== Теория и задачи ==================
+let CONTENT = null, mySolves = null;
+async function loadContent() {
+  if (CONTENT) return CONTENT;
+  const get = async f => { const r = await fetch('content/' + f, { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
+  const [topics, theorems, problems] = await Promise.all(['topics.json', 'theorems.json', 'problems.json'].map(get));
+  return CONTENT = { topics, theorems, problems };
+}
+async function loadSolves() {
+  if (mySolves) return mySolves;
+  const { data, error } = await sb.from('solves').select('problem_id,status,via,points').eq('user_id', me.id);
+  if (error) throw error;
+  return mySolves = Object.fromEntries((data || []).map(r => [r.problem_id, r]));
+}
+const tx = o => (o == null ? '' : typeof o === 'string' ? o : o[lang] || o.ru || '');
+const norm = s => String(s ?? '').toLowerCase().replace(/[\s\u00a0\u2009\u202f]+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+function checkAnswer(input, answer) {
+  const a = norm(input); if (!a) return false;
+  return String(answer).split('|').some(v => { const b = norm(v); if (a === b) return true;
+    const x = Number(a), y = Number(b); return a !== '' && b !== '' && Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) < 1e-9; });
+}
+async function markSolve(pid, status, via) {
+  const old = mySolves[pid], p = CONTENT.problems.find(x => x.id === pid);
+  if (old?.status === 'solved') return old;
+  const row = { user_id: me.id, problem_id: pid, status, via, points: status === 'solved' ? 10 * (p?.level || 1) : 0, updated_at: new Date().toISOString() };
+  const { error } = await sb.from('solves').upsert(row, { onConflict: 'user_id,problem_id' });
+  if (error) throw error;
+  return mySolves[pid] = row;
+}
+const getFilter = () => { try { return JSON.parse(localStorage.getItem('km_filter')) || {}; } catch { return {}; } };
+const setFilter = f => { try { localStorage.setItem('km_filter', JSON.stringify(f)); } catch {} };
+const params = () => new URLSearchParams(location.hash.split('?')[1] || '');
+const topicName = id => tx(CONTENT.topics.find(x => x.id === id)?.title) || id;
+const lvl = n => `<span class="lv" title="${esc(t('level'))}">${'●'.repeat(n || 1)}${'○'.repeat(3 - (n || 1))}</span>`;
+function filtersHtml(f) {
+  return `<div class="filters"><select id="ftopic"><option value="">${esc(t('all_topics'))}</option>${CONTENT.topics.map(x => `<option value="${x.id}"${f.topic === x.id ? ' selected' : ''}>${esc(tx(x.title))}</option>`).join('')}</select>
+    <select id="fgrade">${[7, 8, 9, 10, 11].map(n => `<option value="${n}"${f.grade === n ? ' selected' : ''}>${esc(t('up_to_grade', { n }))}</option>`).join('')}</select></div>`;
+}
+function bindFilters(f) {
+  $('#ftopic').onchange = e => { f.topic = e.target.value; setFilter(f); route(); };
+  $('#fgrade').onchange = e => { f.grade = Number(e.target.value); setFilter(f); route(); };
+}
+const problemItem = p => { const s = mySolves[p.id]?.status || '';
+  return `<a class="card item ${s}" data-pid="${esc(p.id)}" href="#tasks?id=${encodeURIComponent(p.id)}"><span class="mk">${s === 'solved' ? '✓' : ''}</span>
+    <span style="flex:1"><span class="tag">${esc(topicName(p.topic))}</span><span class="tag">${esc(t('grade_n', { n: p.grade }))}</span>${lvl(p.level)}<span class="tx">${esc(tx(p.text))}</span></span></a>`; };
+async function contentView(tab) {
+  const m = shell(tab, `<h1>${esc(t('nav_' + tab))}</h1><p class="mute">…</p>`);
+  try { await Promise.all([loadContent(), loadSolves()]); }
+  catch (e) { m.innerHTML = `<h1>${esc(t('nav_' + tab))}</h1><div class="card"><p class="no">${esc(t('load_err'))}</p><p class="mute">${esc(e.message)}</p></div>`; return; }
+  const id = params().get('id');
+  if (id) return tab === 'theory' ? theoremPage(m, id) : problemPage(m, id);
+  const f = Object.assign({ topic: '', grade: me.grade || 11 }, getFilter());
+  const fit = x => x.grade <= f.grade && (!f.topic || x.topic === f.topic);
+  let body = '';
+  if (tab === 'theory') {
+    for (const tp of CONTENT.topics) {
+      const th = CONTENT.theorems.filter(x => x.topic === tp.id && fit(x));
+      if (th.length) body += `<h2 class="topic">${esc(tx(tp.title))}</h2><div class="list">${th.map(x => `<a class="card item" href="#theory?id=${encodeURIComponent(x.id)}"><span style="flex:1"><b>${esc(tx(x.title))}</b><br><span class="tag">${esc(t('grade_n', { n: x.grade }))}</span><span class="mute">${esc(tx(x.statement))}</span></span></a>`).join('')}</div>`;
+    }
+  } else {
+    const ps = CONTENT.problems.filter(fit), done = ps.filter(p => mySolves[p.id]?.status === 'solved').length;
+    body = ps.length ? `<p class="mute">${esc(t('solved_n', { n: done, m: ps.length }))}</p><div class="list">${ps.map(problemItem).join('')}</div>` : '';
+  }
+  m.innerHTML = `<h1>${esc(t('nav_' + tab))}</h1>${filtersHtml(f)}${body || `<p class="mute">${esc(t('none'))}</p>`}`;
+  bindFilters(f); renderMath(m);
+}
+function theoremPage(m, id) {
+  const th = CONTENT.theorems.find(x => x.id === id);
+  if (!th) { m.innerHTML = `<p>${esc(t('not_found'))}</p>`; return; }
+  const rel = CONTENT.problems.filter(p => (p.theorems || []).includes(id));
+  m.innerHTML = `<a href="#theory">← ${esc(t('back'))}</a><h1 style="margin-top:10px">${esc(tx(th.title))}</h1>
+    <p><span class="tag">${esc(topicName(th.topic))}</span><span class="tag">${esc(t('grade_n', { n: th.grade }))}</span></p>
+    <div class="block"><h3>${esc(t('statement'))}</h3><div class="stmt">${esc(tx(th.statement))}</div></div>
+    <div class="block card"><h3>${esc(t('explanation'))}</h3><div class="sol">${esc(tx(th.explain))}</div></div>
+    ${th.example ? `<div class="block card"><h3>${esc(t('example'))}</h3><div class="sol">${esc(tx(th.example))}</div></div>` : ''}
+    ${rel.length ? `<h2 class="topic">${esc(t('related'))}</h2><div class="list">${rel.map(problemItem).join('')}</div>` : ''}`;
+  renderMath(m);
+}
+function problemPage(m, id) {
+  const p = CONTENT.problems.find(x => x.id === id);
+  if (!p) { m.innerHTML = `<p>${esc(t('not_found'))}</p>`; return; }
+  const ths = (p.theorems || []).map(x => CONTENT.theorems.find(y => y.id === x)).filter(Boolean);
+  const hasAns = p.answer != null && p.answer !== '';
+  m.innerHTML = `<a href="#tasks">← ${esc(t('back'))}</a>
+    <p style="margin-top:10px"><span class="tag">${esc(topicName(p.topic))}</span><span class="tag">${esc(t('grade_n', { n: p.grade }))}</span>${lvl(p.level)}</p>
+    <div class="card block"><div class="task-text">${esc(tx(p.text))}</div>
+      <p class="mute" style="margin-bottom:0;font-size:14px">${esc(t('source'))}: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a></p></div>
+    ${hasAns ? `<div class="card block"><label for="ans" style="margin-top:0">${esc(t('your_answer'))}</label><div class="ansrow"><input id="ans" inputmode="decimal" autocomplete="off"><button class="btn" id="check">${esc(t('check'))}</button></div><div id="verdict" class="err" style="color:inherit"></div></div>` : ''}
+    <div class="row block"><button class="btn ghost" id="show">${esc(t('show_sol'))}</button>
+      ${hasAns ? '' : `<button class="btn" id="self-ok">${esc(t('self_ok'))}</button><button class="btn ghost" id="self-no">${esc(t('self_no'))}</button>`}<span id="mark" class="mute"></span></div>
+    <div class="card block" id="sol" hidden><h3>${esc(t('solution'))}</h3><div class="sol">${esc(tx(p.solution))}</div></div>
+    ${ths.length ? `<div class="block"><h3 class="mute">${esc(t('uses'))}</h3>${ths.map(x => `<a class="tag" href="#theory?id=${encodeURIComponent(x.id)}">${esc(tx(x.title))}</a>`).join('')}</div>` : ''}`;
+  const status = () => { const s = mySolves[id]; $('#mark').textContent = s ? t(s.status === 'solved' ? 'marked_ok' : 'marked_no') : ''; };
+  status();
+  $('#show').onclick = () => { $('#sol').hidden = false; renderMath($('#sol')); };
+  if (hasAns) $('#check').onclick = async () => {
+    const v = $('#verdict');
+    if (!checkAnswer($('#ans').value, p.answer)) { v.innerHTML = `<span class="no">${esc(t('wrong'))}</span>`; return; }
+    const was = mySolves[id]?.status === 'solved';
+    try { const r = await markSolve(id, 'solved', 'answer'); v.innerHTML = `<span class="ok">${esc(was ? t('right0') : t('right', { n: r.points }))}</span>`; status(); }
+    catch (e) { v.textContent = e.message; }
+  };
+  else {
+    $('#self-ok').onclick = () => markSolve(id, 'solved', 'self').then(status, e => { $('#mark').textContent = e.message; });
+    $('#self-no').onclick = () => markSolve(id, 'failed', 'self').then(status, e => { $('#mark').textContent = e.message; });
+  }
+  $('#ans')?.addEventListener('keydown', e => { if (e.key === 'Enter') $('#check').click(); });
+  renderMath(m);
+}
+
 function route() {
   if (!me) return authView(authMode);
   const tab = location.hash.slice(1).split('?')[0];
