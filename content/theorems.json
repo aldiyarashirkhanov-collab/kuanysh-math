@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "div-def",
+  "topic": "div",
+  "grade": 7,
+  "title": {
+   "ru": "Делимость и её свойства",
+   "en": "Divisibility and its properties",
+   "kk": "Бөлінгіштік және оның қасиеттері"
+  },
+  "statement": {
+   "ru": "$a \\mid b$, если $b = ak$ для целого $k$. Если $a \\mid b$ и $a \\mid c$, то $a \\mid bx + cy$ для любых целых $x, y$.",
+   "en": "$a \\mid b$ if $b = ak$ for an integer $k$. If $a \\mid b$ and $a \\mid c$, then $a \\mid bx + cy$ for all integers $x, y$.",
+   "kk": "$b = ak$ болатын бүтін $k$ табылса, $a \\mid b$. Егер $a \\mid b$ және $a \\mid c$ болса, кез келген бүтін $x, y$ үшін $a \\mid bx + cy$."
+  },
+  "explain": {
+   "ru": "Это главный инструмент: если число делит два выражения, оно делит и любую их «линейную комбинацию». Ещё полезно: если $a \\mid b$ и $b \\neq 0$, то $|a| \\le |b|$; если $a \\mid b$ и $b \\mid c$, то $a \\mid c$.",
+   "en": "This is the main tool: if a number divides two expressions, it divides any \"linear combination\" of them. Also useful: if $a \\mid b$ and $b \\neq 0$, then $|a| \\le |b|$; if $a \\mid b$ and $b \\mid c$, then $a \\mid c$.",
+   "kk": "Бұл — негізгі құрал: егер сан екі өрнекті бөлсе, олардың кез келген «сызықтық комбинациясын» да бөледі. Пайдалы: егер $a \\mid b$ және $b \\neq 0$ болса, $|a| \\le |b|$; егер $a \\mid b$ және $b \\mid c$ болса, $a \\mid c$."
+  },
+  "example": {
+   "ru": "Если $d \\mid n+3$ и $d \\mid n+5$, то $d \\mid (n+5)-(n+3) = 2$, значит $d \\in \\{1, 2\\}$.",
+   "en": "If $d \\mid n+3$ and $d \\mid n+5$, then $d \\mid (n+5)-(n+3) = 2$, so $d \\in \\{1, 2\\}$.",
+   "kk": "Егер $d \\mid n+3$ және $d \\mid n+5$ болса, $d \\mid (n+5)-(n+3) = 2$, демек $d \\in \\{1, 2\\}$."
+  }
+ },
+ {
+  "id": "div-rem",
+  "topic": "div",
+  "grade": 7,
+  "title": {
+   "ru": "Деление с остатком",
+   "en": "Division with remainder",
+   "kk": "Қалдықпен бөлу"
+  },
+  "statement": {
+   "ru": "Для целого $a$ и натурального $b$ существуют единственные целые $q$ и $r$: $a = bq + r$, $0 \\le r < b$.",
+   "en": "For an integer $a$ and a positive integer $b$ there are unique integers $q, r$ with $a = bq + r$, $0 \\le r < b$.",
+   "kk": "Бүтін $a$ және натурал $b$ үшін $a = bq + r$, $0 \\le r < b$ болатын жалғыз бүтін $q$ және $r$ бар."
+  },
+  "explain": {
+   "ru": "Любое число при делении на $b$ даёт один из $b$ остатков $0, 1, \\dots, b-1$. Поэтому часто удобно перебрать остатки: например, любое число имеет вид $3k$, $3k+1$ или $3k+2$.",
+   "en": "Every integer leaves one of the $b$ remainders $0, 1, \\dots, b-1$ when divided by $b$. So it is often convenient to check all remainders: every number is $3k$, $3k+1$ or $3k+2$.",
+   "kk": "Кез келген сан $b$-ға бөлгенде $0, 1, \\dots, b-1$ қалдықтарының бірін береді. Сондықтан қалдықтарды сұрыптау ыңғайлы: мысалы, әр сан $3k$, $3k+1$ немесе $3k+2$ түрінде болады."
+  },
+  "example": {
+   "ru": "$n^2$ при делении на 3 даёт остаток 0 или 1: $(3k)^2$, $(3k\\pm1)^2 = 9k^2 \\pm 6k + 1$.",
+   "en": "$n^2$ leaves remainder 0 or 1 mod 3: $(3k)^2$, $(3k\\pm1)^2 = 9k^2 \\pm 6k + 1$.",
+   "kk": "$n^2$ санын 3-ке бөлгенде қалдық 0 не 1: $(3k)^2$, $(3k\\pm1)^2 = 9k^2 \\pm 6k + 1$."
+  }
+ },
+ {
+  "id": "div-signs",
+  "topic": "div",
+  "grade": 7,
+  "title": {
+   "ru": "Признаки делимости на 3, 9 и 11",
+   "en": "Divisibility rules for 3, 9 and 11",
+   "kk": "3, 9 және 11-ге бөлінгіштік белгілері"
+  },
+  "statement": {
+   "ru": "Число $\\overline{a_k \\dots a_1 a_0}$ делится на 3 (на 9) тогда и только тогда, когда сумма цифр делится на 3 (на 9); на 11 — когда $a_0 - a_1 + a_2 - \\dots$ делится на 11.",
+   "en": "A number $\\overline{a_k \\dots a_1 a_0}$ is divisible by 3 (by 9) iff its digit sum is; by 11 iff $a_0 - a_1 + a_2 - \\dots$ is divisible by 11.",
+   "kk": "$\\overline{a_k \\dots a_1 a_0}$ саны 3-ке (9-ға) цифрларының қосындысы 3-ке (9-ға) бөлінгенде ғана бөлінеді; 11-ге — $a_0 - a_1 + a_2 - \\dots$ 11-ге бөлінгенде ғана."
+  },
+  "explain": {
+   "ru": "Причина: $10 \\equiv 1 \\pmod 9$, поэтому число и сумма его цифр дают одинаковый остаток при делении на 9 (и на 3). А $10 \\equiv -1 \\pmod{11}$, отсюда знакочередующаяся сумма.",
+   "en": "Reason: $10 \\equiv 1 \\pmod 9$, so a number and its digit sum have the same remainder mod 9 (and mod 3). And $10 \\equiv -1 \\pmod{11}$, which gives the alternating sum.",
+   "kk": "Себебі: $10 \\equiv 1 \\pmod 9$, сондықтан сан мен оның цифрлар қосындысы 9-ға (және 3-ке) бөлгенде бірдей қалдық береді. Ал $10 \\equiv -1 \\pmod{11}$, осыдан таңбасы ауысатын қосынды шығады."
+  },
+  "example": {
+   "ru": "$918082$: $2-8+0-8+1-9 = -22$, делится на 11, значит и число делится на 11.",
+   "en": "$918082$: $2-8+0-8+1-9 = -22$ is divisible by 11, so the number is too.",
+   "kk": "$918082$: $2-8+0-8+1-9 = -22$ саны 11-ге бөлінеді, демек сан да 11-ге бөлінеді."
+  }
+ },
+ {
+  "id": "div-parity",
+  "topic": "div",
+  "grade": 7,
+  "title": {
+   "ru": "Чётность и разложение на множители",
+   "en": "Parity and factoring",
+   "kk": "Жұп-тақтық және көбейткіштерге жіктеу"
+  },
+  "statement": {
+   "ru": "$a^n - b^n$ делится на $a - b$; при нечётном $n$ число $a^n + b^n$ делится на $a + b$.",
+   "en": "$a^n - b^n$ is divisible by $a - b$; for odd $n$, $a^n + b^n$ is divisible by $a + b$.",
+   "kk": "$a^n - b^n$ саны $a - b$-ға бөлінеді; $n$ тақ болса, $a^n + b^n$ саны $a + b$-ға бөлінеді."
+  },
+  "explain": {
+   "ru": "Следует из формулы $a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \\dots + b^{n-1})$. Вместе с соображениями чётности это быстро решает много задач: произведение двух соседних чисел чётно, трёх соседних — делится на 6.",
+   "en": "It follows from $a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \\dots + b^{n-1})$. Together with parity this quickly solves many problems: a product of two consecutive numbers is even, of three is divisible by 6.",
+   "kk": "Бұл $a^n - b^n = (a-b)(a^{n-1} + a^{n-2}b + \\dots + b^{n-1})$ формуласынан шығады. Жұп-тақтықпен бірге көп есепті тез шешеді: көршілес екі санның көбейтіндісі жұп, үшеуінікі 6-ға бөлінеді."
+  },
+  "example": {
+   "ru": "$2^{10} - 1 = 1023$ делится на $2^5 - 1 = 31$ и на $2^2 - 1 = 3$: $1023 = 3 \\cdot 11 \\cdot 31$.",
+   "en": "$2^{10} - 1 = 1023$ is divisible by $2^5 - 1 = 31$ and by $2^2 - 1 = 3$: $1023 = 3 \\cdot 11 \\cdot 31$.",
+   "kk": "$2^{10} - 1 = 1023$ саны $2^5 - 1 = 31$-ге және $2^2 - 1 = 3$-ке бөлінеді: $1023 = 3 \\cdot 11 \\cdot 31$."
+  }
+ },
+ {
+  "id": "fta",
+  "topic": "primes",
+  "grade": 7,
+  "title": {
+   "ru": "Основная теорема арифметики",
+   "en": "Fundamental theorem of arithmetic",
+   "kk": "Арифметиканың негізгі теоремасы"
+  },
+  "statement": {
+   "ru": "Каждое натуральное $n > 1$ раскладывается в произведение простых $n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$, и это разложение единственно с точностью до порядка множителей.",
+   "en": "Every integer $n > 1$ factors into primes $n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$, uniquely up to the order of the factors.",
+   "kk": "Әрбір $n > 1$ натурал саны жай сандардың көбейтіндісіне $n = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$ жіктеледі, бұл жіктеу көбейткіштердің ретіне дейін жалғыз."
+  },
+  "explain": {
+   "ru": "Единственность — ключ к задачам: делители, квадраты, кубы, НОД и НОК удобно описывать через показатели $a_i$. Например, $n$ — точный квадрат тогда и только тогда, когда все $a_i$ чётны.",
+   "en": "Uniqueness is the key: divisors, squares, cubes, GCD and LCM are described through the exponents $a_i$. For example, $n$ is a perfect square iff all $a_i$ are even.",
+   "kk": "Жалғыздық — есептердің кілті: бөлгіштер, квадраттар, кубтар, ЕҮОБ пен ЕКОЕ $a_i$ көрсеткіштері арқылы сипатталады. Мысалы, $n$ толық квадрат болуы үшін барлық $a_i$ жұп болуы керек."
+  },
+  "example": {
+   "ru": "$360 = 2^3 \\cdot 3^2 \\cdot 5$. Чтобы получить точный квадрат, достаточно умножить на $2 \\cdot 5 = 10$: $3600 = 60^2$.",
+   "en": "$360 = 2^3 \\cdot 3^2 \\cdot 5$. To get a perfect square multiply by $2 \\cdot 5 = 10$: $3600 = 60^2$.",
+   "kk": "$360 = 2^3 \\cdot 3^2 \\cdot 5$. Толық квадрат алу үшін $2 \\cdot 5 = 10$-ға көбейту жеткілікті: $3600 = 60^2$."
+  }
+ },
+ {
+  "id": "euclid-inf",
+  "topic": "primes",
+  "grade": 7,
+  "title": {
+   "ru": "Простых чисел бесконечно много",
+   "en": "There are infinitely many primes",
+   "kk": "Жай сандар шексіз көп"
+  },
+  "statement": {
+   "ru": "Множество простых чисел бесконечно.",
+   "en": "The set of primes is infinite.",
+   "kk": "Жай сандар жиыны шексіз."
+  },
+  "explain": {
+   "ru": "Доказательство Евклида: если $p_1, \\dots, p_k$ — все простые, то $N = p_1 p_2 \\cdots p_k + 1$ не делится ни на одно из них, но у $N$ есть простой делитель — противоречие. Та же идея доказывает, что простых вида $4k+3$ бесконечно много (возьмите $N = 4p_1\\cdots p_k - 1$).",
+   "en": "Euclid's proof: if $p_1, \\dots, p_k$ were all the primes, then $N = p_1 p_2 \\cdots p_k + 1$ is divisible by none of them, yet $N$ has a prime divisor — contradiction. The same idea shows there are infinitely many primes of the form $4k+3$ (take $N = 4p_1\\cdots p_k - 1$).",
+   "kk": "Евклид дәлелдеуі: егер $p_1, \\dots, p_k$ — барлық жай сандар болса, $N = p_1 p_2 \\cdots p_k + 1$ олардың ешқайсысына бөлінбейді, бірақ $N$-нің жай бөлгіші бар — қайшылық. Осы идея $4k+3$ түріндегі жай сандардың да шексіз екенін дәлелдейді ($N = 4p_1\\cdots p_k - 1$ алыңыз)."
+  },
+  "example": {
+   "ru": "$2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13 + 1 = 30031 = 59 \\cdot 509$ — не простое, но его простые делители новые.",
+   "en": "$2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13 + 1 = 30031 = 59 \\cdot 509$ is not prime, but its prime divisors are new.",
+   "kk": "$2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13 + 1 = 30031 = 59 \\cdot 509$ — жай емес, бірақ оның жай бөлгіштері жаңа."
+  }
+ },
+ {
+  "id": "tau",
+  "topic": "primes",
+  "grade": 8,
+  "title": {
+   "ru": "Количество делителей",
+   "en": "Number of divisors",
+   "kk": "Бөлгіштер саны"
+  },
+  "statement": {
+   "ru": "Если $n = p_1^{a_1} \\cdots p_k^{a_k}$, то число натуральных делителей $\\tau(n) = (a_1+1)(a_2+1)\\cdots(a_k+1)$.",
+   "en": "If $n = p_1^{a_1} \\cdots p_k^{a_k}$, the number of positive divisors is $\\tau(n) = (a_1+1)(a_2+1)\\cdots(a_k+1)$.",
+   "kk": "Егер $n = p_1^{a_1} \\cdots p_k^{a_k}$ болса, натурал бөлгіштер саны $\\tau(n) = (a_1+1)(a_2+1)\\cdots(a_k+1)$."
+  },
+  "explain": {
+   "ru": "Делитель имеет вид $p_1^{b_1}\\cdots p_k^{b_k}$, где каждое $b_i$ выбирается из $0, 1, \\dots, a_i$ — это $a_i + 1$ вариантов. Делители разбиваются на пары $d$ и $n/d$, поэтому $\\tau(n)$ нечётно тогда и только тогда, когда $n$ — точный квадрат.",
+   "en": "A divisor is $p_1^{b_1}\\cdots p_k^{b_k}$ with each $b_i$ chosen from $0, 1, \\dots, a_i$ — that is $a_i + 1$ options. Divisors pair up as $d$ and $n/d$, so $\\tau(n)$ is odd iff $n$ is a perfect square.",
+   "kk": "Бөлгіш $p_1^{b_1}\\cdots p_k^{b_k}$ түрінде, мұнда әр $b_i$ саны $0, 1, \\dots, a_i$ ішінен таңдалады — бұл $a_i + 1$ нұсқа. Бөлгіштер $d$ және $n/d$ жұптарына бөлінеді, сондықтан $\\tau(n)$ тақ болуы үшін $n$ толық квадрат болуы керек."
+  },
+  "example": {
+   "ru": "$\\tau(72) = \\tau(2^3 \\cdot 3^2) = 4 \\cdot 3 = 12$.",
+   "en": "$\\tau(72) = \\tau(2^3 \\cdot 3^2) = 4 \\cdot 3 = 12$.",
+   "kk": "$\\tau(72) = \\tau(2^3 \\cdot 3^2) = 4 \\cdot 3 = 12$."
+  }
+ },
+ {
+  "id": "sigma",
+  "topic": "primes",
+  "grade": 9,
+  "title": {
+   "ru": "Сумма делителей",
+   "en": "Sum of divisors",
+   "kk": "Бөлгіштер қосындысы"
+  },
+  "statement": {
+   "ru": "$\\sigma(n) = \\prod_{i} \\dfrac{p_i^{a_i+1} - 1}{p_i - 1}$ для $n = p_1^{a_1} \\cdots p_k^{a_k}$; если $\\gcd(m, n) = 1$, то $\\sigma(mn) = \\sigma(m)\\sigma(n)$.",
+   "en": "$\\sigma(n) = \\prod_{i} \\dfrac{p_i^{a_i+1} - 1}{p_i - 1}$ for $n = p_1^{a_1} \\cdots p_k^{a_k}$; if $\\gcd(m, n) = 1$, then $\\sigma(mn) = \\sigma(m)\\sigma(n)$.",
+   "kk": "$n = p_1^{a_1} \\cdots p_k^{a_k}$ үшін $\\sigma(n) = \\prod_{i} \\dfrac{p_i^{a_i+1} - 1}{p_i - 1}$; егер $\\gcd(m, n) = 1$ болса, $\\sigma(mn) = \\sigma(m)\\sigma(n)$."
+  },
+  "explain": {
+   "ru": "Раскройте скобки в $(1 + p_1 + \\dots + p_1^{a_1})\\cdots(1 + p_k + \\dots + p_k^{a_k})$ — получится сумма всех делителей ровно по одному разу. Каждая скобка — геометрическая прогрессия.",
+   "en": "Expand $(1 + p_1 + \\dots + p_1^{a_1})\\cdots(1 + p_k + \\dots + p_k^{a_k})$ — you get every divisor exactly once. Each bracket is a geometric progression.",
+   "kk": "$(1 + p_1 + \\dots + p_1^{a_1})\\cdots(1 + p_k + \\dots + p_k^{a_k})$ жақшаларын ашыңыз — әр бөлгіш дәл бір рет шығады. Әр жақша — геометриялық прогрессия."
+  },
+  "example": {
+   "ru": "$\\sigma(28) = (1+2+4)(1+7) = 56 = 2 \\cdot 28$, поэтому 28 — совершенное число.",
+   "en": "$\\sigma(28) = (1+2+4)(1+7) = 56 = 2 \\cdot 28$, so 28 is a perfect number.",
+   "kk": "$\\sigma(28) = (1+2+4)(1+7) = 56 = 2 \\cdot 28$, сондықтан 28 — кемел сан."
+  }
+ },
+ {
+  "id": "gcd-euclid",
+  "topic": "gcd",
+  "grade": 7,
+  "title": {
+   "ru": "Алгоритм Евклида",
+   "en": "Euclidean algorithm",
+   "kk": "Евклид алгоритмі"
+  },
+  "statement": {
+   "ru": "$\\gcd(a, b) = \\gcd(b, a - b) = \\gcd(b, a \\bmod b)$.",
+   "en": "$\\gcd(a, b) = \\gcd(b, a - b) = \\gcd(b, a \\bmod b)$.",
+   "kk": "$\\gcd(a, b) = \\gcd(b, a - b) = \\gcd(b, a \\bmod b)$."
+  },
+  "explain": {
+   "ru": "Общие делители пар $(a, b)$ и $(b, a - kb)$ совпадают (свойство линейной комбинации). Повторяя замену большего числа остатком, дойдём до пары $(d, 0)$, где $d$ — НОД. Очень полезно для выражений: $\\gcd(n^2+1, n+1) = \\gcd(2, n+1)$.",
+   "en": "The pairs $(a, b)$ and $(b, a - kb)$ have the same common divisors (linear combination property). Replacing the larger number by the remainder repeatedly reaches $(d, 0)$ where $d$ is the GCD. Very useful for expressions: $\\gcd(n^2+1, n+1) = \\gcd(2, n+1)$.",
+   "kk": "$(a, b)$ және $(b, a - kb)$ жұптарының ортақ бөлгіштері бірдей (сызықтық комбинация қасиеті). Үлкен санды қалдықпен қайта-қайта алмастырып, $(d, 0)$ жұбына жетеміз, мұнда $d$ — ЕҮОБ. Өрнектер үшін өте пайдалы: $\\gcd(n^2+1, n+1) = \\gcd(2, n+1)$."
+  },
+  "example": {
+   "ru": "$\\gcd(252, 198) = \\gcd(198, 54) = \\gcd(54, 36) = \\gcd(36, 18) = 18$.",
+   "en": "$\\gcd(252, 198) = \\gcd(198, 54) = \\gcd(54, 36) = \\gcd(36, 18) = 18$.",
+   "kk": "$\\gcd(252, 198) = \\gcd(198, 54) = \\gcd(54, 36) = \\gcd(36, 18) = 18$."
+  }
+ },
+ {
+  "id": "bezout",
+  "topic": "gcd",
+  "grade": 8,
+  "title": {
+   "ru": "Соотношение Безу",
+   "en": "Bézout's identity",
+   "kk": "Безу қатынасы"
+  },
+  "statement": {
+   "ru": "Для любых целых $a, b$ найдутся целые $x, y$ такие, что $ax + by = \\gcd(a, b)$. В частности, $\\gcd(a,b) = 1$ $\\iff$ $ax + by = 1$ для некоторых $x, y$.",
+   "en": "For any integers $a, b$ there are integers $x, y$ with $ax + by = \\gcd(a, b)$. In particular, $\\gcd(a,b) = 1$ $\\iff$ $ax + by = 1$ for some $x, y$.",
+   "kk": "Кез келген бүтін $a, b$ үшін $ax + by = \\gcd(a, b)$ болатын бүтін $x, y$ табылады. Атап айтқанда, $\\gcd(a,b) = 1$ $\\iff$ қандай да бір $x, y$ үшін $ax + by = 1$."
+  },
+  "explain": {
+   "ru": "Коэффициенты находятся «обратным ходом» алгоритма Евклида. Наименьшее натуральное число вида $ax + by$ — это ровно $\\gcd(a, b)$.",
+   "en": "The coefficients come from running the Euclidean algorithm backwards. The smallest positive number of the form $ax + by$ is exactly $\\gcd(a, b)$.",
+   "kk": "Коэффициенттер Евклид алгоритмін «кері жүргізу» арқылы табылады. $ax + by$ түріндегі ең кіші натурал сан — дәл $\\gcd(a, b)$."
+  },
+  "example": {
+   "ru": "$\\gcd(17, 5) = 1$: $17 \\cdot 3 + 5 \\cdot (-10) = 1$.",
+   "en": "$\\gcd(17, 5) = 1$: $17 \\cdot 3 + 5 \\cdot (-10) = 1$.",
+   "kk": "$\\gcd(17, 5) = 1$: $17 \\cdot 3 + 5 \\cdot (-10) = 1$."
+  }
+ },
+ {
+  "id": "euclid-lemma",
+  "topic": "gcd",
+  "grade": 8,
+  "title": {
+   "ru": "Лемма Евклида",
+   "en": "Euclid's lemma",
+   "kk": "Евклид леммасы"
+  },
+  "statement": {
+   "ru": "Если $p$ простое и $p \\mid ab$, то $p \\mid a$ или $p \\mid b$. Более общо: если $n \\mid ab$ и $\\gcd(n, a) = 1$, то $n \\mid b$.",
+   "en": "If $p$ is prime and $p \\mid ab$, then $p \\mid a$ or $p \\mid b$. More generally: if $n \\mid ab$ and $\\gcd(n, a) = 1$, then $n \\mid b$.",
+   "kk": "Егер $p$ жай және $p \\mid ab$ болса, онда $p \\mid a$ немесе $p \\mid b$. Жалпы: егер $n \\mid ab$ және $\\gcd(n, a) = 1$ болса, $n \\mid b$."
+  },
+  "explain": {
+   "ru": "Из Безу: $ax + ny = 1$, умножим на $b$: $abx + nby = b$, оба слагаемых делятся на $n$. Отсюда же: если $a \\mid n$, $b \\mid n$ и $\\gcd(a,b)=1$, то $ab \\mid n$.",
+   "en": "From Bézout: $ax + ny = 1$; multiply by $b$: $abx + nby = b$, both terms are divisible by $n$. Hence also: if $a \\mid n$, $b \\mid n$ and $\\gcd(a,b)=1$, then $ab \\mid n$.",
+   "kk": "Безу бойынша: $ax + ny = 1$, $b$-ға көбейтеміз: $abx + nby = b$, екі қосылғыш та $n$-ге бөлінеді. Осыдан: егер $a \\mid n$, $b \\mid n$ және $\\gcd(a,b)=1$ болса, $ab \\mid n$."
+  },
+  "example": {
+   "ru": "Если $7 \\mid 3x$, то $7 \\mid x$, так как $\\gcd(7, 3) = 1$.",
+   "en": "If $7 \\mid 3x$, then $7 \\mid x$ because $\\gcd(7, 3) = 1$.",
+   "kk": "Егер $7 \\mid 3x$ болса, $7 \\mid x$, себебі $\\gcd(7, 3) = 1$."
+  }
+ },
+ {
+  "id": "gcd-lcm",
+  "topic": "gcd",
+  "grade": 7,
+  "title": {
+   "ru": "НОД × НОК",
+   "en": "GCD × LCM",
+   "kk": "ЕҮОБ × ЕКОЕ"
+  },
+  "statement": {
+   "ru": "$\\gcd(a, b) \\cdot \\operatorname{lcm}(a, b) = ab$ для натуральных $a, b$.",
+   "en": "$\\gcd(a, b) \\cdot \\operatorname{lcm}(a, b) = ab$ for positive integers $a, b$.",
+   "kk": "Натурал $a, b$ үшін $\\gcd(a, b) \\cdot \\operatorname{lcm}(a, b) = ab$."
+  },
+  "explain": {
+   "ru": "По основной теореме: в НОД каждое простое входит в степени $\\min(a_i, b_i)$, в НОК — $\\max(a_i, b_i)$, а $\\min + \\max = a_i + b_i$. Стандартный приём: $a = dx$, $b = dy$, где $d = \\gcd(a,b)$ и $\\gcd(x, y) = 1$.",
+   "en": "By the fundamental theorem, each prime appears in the GCD with exponent $\\min(a_i, b_i)$ and in the LCM with $\\max(a_i, b_i)$, and $\\min + \\max = a_i + b_i$. Standard trick: $a = dx$, $b = dy$ with $d = \\gcd(a,b)$ and $\\gcd(x, y) = 1$.",
+   "kk": "Негізгі теорема бойынша әр жай сан ЕҮОБ-қа $\\min(a_i, b_i)$, ЕКОЕ-ге $\\max(a_i, b_i)$ дәрежесімен кіреді, ал $\\min + \\max = a_i + b_i$. Стандарт тәсіл: $a = dx$, $b = dy$, мұнда $d = \\gcd(a,b)$ және $\\gcd(x, y) = 1$."
+  },
+  "example": {
+   "ru": "$\\gcd(12, 18) = 6$, $\\operatorname{lcm}(12, 18) = 36$, $6 \\cdot 36 = 216 = 12 \\cdot 18$.",
+   "en": "$\\gcd(12, 18) = 6$, $\\operatorname{lcm}(12, 18) = 36$, $6 \\cdot 36 = 216 = 12 \\cdot 18$.",
+   "kk": "$\\gcd(12, 18) = 6$, $\\operatorname{lcm}(12, 18) = 36$, $6 \\cdot 36 = 216 = 12 \\cdot 18$."
+  }
+ },
+ {
+  "id": "gcd-pow",
+  "topic": "gcd",
+  "grade": 10,
+  "title": {
+   "ru": "НОД чисел вида aⁿ − 1",
+   "en": "GCD of numbers aⁿ − 1",
+   "kk": "aⁿ − 1 сандарының ЕҮОБ-ы"
+  },
+  "statement": {
+   "ru": "$\\gcd(a^m - 1, a^n - 1) = a^{\\gcd(m, n)} - 1$ для натурального $a > 1$.",
+   "en": "$\\gcd(a^m - 1, a^n - 1) = a^{\\gcd(m, n)} - 1$ for an integer $a > 1$.",
+   "kk": "Натурал $a > 1$ үшін $\\gcd(a^m - 1, a^n - 1) = a^{\\gcd(m, n)} - 1$."
+  },
+  "explain": {
+   "ru": "Алгоритм Евклида для показателей: $a^m - 1 - a^{m-n}(a^n - 1) = a^{m-n} - 1$, то есть пара $(m, n)$ заменяется на $(m-n, n)$ — ровно как в алгоритме Евклида.",
+   "en": "The Euclidean algorithm on exponents: $a^m - 1 - a^{m-n}(a^n - 1) = a^{m-n} - 1$, so the pair $(m, n)$ becomes $(m-n, n)$ — exactly as in the Euclidean algorithm.",
+   "kk": "Көрсеткіштер үшін Евклид алгоритмі: $a^m - 1 - a^{m-n}(a^n - 1) = a^{m-n} - 1$, яғни $(m, n)$ жұбы $(m-n, n)$-ге ауысады — дәл Евклид алгоритміндегідей."
+  },
+  "example": {
+   "ru": "$\\gcd(2^{12} - 1, 2^{18} - 1) = 2^6 - 1 = 63$.",
+   "en": "$\\gcd(2^{12} - 1, 2^{18} - 1) = 2^6 - 1 = 63$.",
+   "kk": "$\\gcd(2^{12} - 1, 2^{18} - 1) = 2^6 - 1 = 63$."
+  }
+ },
+ {
+  "id": "mod-def",
+  "topic": "mod",
+  "grade": 8,
+  "title": {
+   "ru": "Сравнения и их свойства",
+   "en": "Congruences and their properties",
+   "kk": "Салыстырулар және олардың қасиеттері"
+  },
+  "statement": {
+   "ru": "$a \\equiv b \\pmod n$, если $n \\mid a - b$. Сравнения можно складывать, вычитать, перемножать и возводить в степень: из $a \\equiv b$, $c \\equiv d$ следует $a + c \\equiv b + d$, $ac \\equiv bd$, $a^k \\equiv b^k \\pmod n$.",
+   "en": "$a \\equiv b \\pmod n$ if $n \\mid a - b$. Congruences can be added, subtracted, multiplied and raised to powers: from $a \\equiv b$, $c \\equiv d$ we get $a + c \\equiv b + d$, $ac \\equiv bd$, $a^k \\equiv b^k \\pmod n$.",
+   "kk": "Егер $n \\mid a - b$ болса, $a \\equiv b \\pmod n$. Салыстыруларды қосуға, азайтуға, көбейтуге және дәрежеге шығаруға болады: $a \\equiv b$, $c \\equiv d$-дан $a + c \\equiv b + d$, $ac \\equiv bd$, $a^k \\equiv b^k \\pmod n$ шығады."
+  },
+  "explain": {
+   "ru": "Сравнение — это равенство остатков. Сокращать можно только на число, взаимно простое с модулем: из $ka \\equiv kb \\pmod n$ и $\\gcd(k,n)=1$ следует $a \\equiv b$. В общем случае $ka \\equiv kb \\pmod n \\Rightarrow a \\equiv b \\pmod{n/\\gcd(k,n)}$.",
+   "en": "A congruence is an equality of remainders. You may cancel only a factor coprime to the modulus: $ka \\equiv kb \\pmod n$ with $\\gcd(k,n)=1$ gives $a \\equiv b$. In general $ka \\equiv kb \\pmod n \\Rightarrow a \\equiv b \\pmod{n/\\gcd(k,n)}$.",
+   "kk": "Салыстыру — қалдықтардың теңдігі. Тек модульмен өзара жай санға қысқартуға болады: $ka \\equiv kb \\pmod n$ және $\\gcd(k,n)=1$-ден $a \\equiv b$ шығады. Жалпы жағдайда $ka \\equiv kb \\pmod n \\Rightarrow a \\equiv b \\pmod{n/\\gcd(k,n)}$."
+  },
+  "example": {
+   "ru": "$2^{100} \\bmod 7$: $2^3 = 8 \\equiv 1$, значит $2^{100} = (2^3)^{33} \\cdot 2 \\equiv 2 \\pmod 7$.",
+   "en": "$2^{100} \\bmod 7$: $2^3 = 8 \\equiv 1$, so $2^{100} = (2^3)^{33} \\cdot 2 \\equiv 2 \\pmod 7$.",
+   "kk": "$2^{100} \\bmod 7$: $2^3 = 8 \\equiv 1$, демек $2^{100} = (2^3)^{33} \\cdot 2 \\equiv 2 \\pmod 7$."
+  }
+ },
+ {
+  "id": "mod-inverse",
+  "topic": "mod",
+  "grade": 8,
+  "title": {
+   "ru": "Обратный элемент и линейные сравнения",
+   "en": "Inverses and linear congruences",
+   "kk": "Кері элемент және сызықтық салыстырулар"
+  },
+  "statement": {
+   "ru": "Если $\\gcd(a, n) = 1$, существует $a^{-1}$: $a \\cdot a^{-1} \\equiv 1 \\pmod n$. Сравнение $ax \\equiv b \\pmod n$ разрешимо $\\iff$ $\\gcd(a, n) \\mid b$, и тогда имеет $\\gcd(a,n)$ решений по модулю $n$.",
+   "en": "If $\\gcd(a, n) = 1$, there is $a^{-1}$ with $a \\cdot a^{-1} \\equiv 1 \\pmod n$. The congruence $ax \\equiv b \\pmod n$ is solvable $\\iff$ $\\gcd(a, n) \\mid b$, and then it has $\\gcd(a,n)$ solutions modulo $n$.",
+   "kk": "Егер $\\gcd(a, n) = 1$ болса, $a \\cdot a^{-1} \\equiv 1 \\pmod n$ болатын $a^{-1}$ бар. $ax \\equiv b \\pmod n$ салыстыруының шешімі бар $\\iff$ $\\gcd(a, n) \\mid b$, сонда ол $n$ модулі бойынша $\\gcd(a,n)$ шешімге ие."
+  },
+  "explain": {
+   "ru": "Обратный находится через Безу: $ax + ny = 1 \\Rightarrow ax \\equiv 1$. Важное следствие: если $\\gcd(a,n)=1$, то $a, 2a, \\dots, na$ дают все остатки по модулю $n$ ровно по разу.",
+   "en": "The inverse comes from Bézout: $ax + ny = 1 \\Rightarrow ax \\equiv 1$. Key corollary: if $\\gcd(a,n)=1$, then $a, 2a, \\dots, na$ hit every remainder mod $n$ exactly once.",
+   "kk": "Кері элемент Безу арқылы табылады: $ax + ny = 1 \\Rightarrow ax \\equiv 1$. Маңызды салдар: егер $\\gcd(a,n)=1$ болса, $a, 2a, \\dots, na$ сандары $n$ модулі бойынша барлық қалдықтарды дәл бір реттен береді."
+  },
+  "example": {
+   "ru": "$3x \\equiv 4 \\pmod 7$: $3^{-1} \\equiv 5$, так как $15 \\equiv 1$; $x \\equiv 20 \\equiv 6 \\pmod 7$.",
+   "en": "$3x \\equiv 4 \\pmod 7$: $3^{-1} \\equiv 5$ since $15 \\equiv 1$; $x \\equiv 20 \\equiv 6 \\pmod 7$.",
+   "kk": "$3x \\equiv 4 \\pmod 7$: $15 \\equiv 1$ болғандықтан $3^{-1} \\equiv 5$; $x \\equiv 20 \\equiv 6 \\pmod 7$."
+  }
+ },
+ {
+  "id": "mod-squares",
+  "topic": "mod",
+  "grade": 8,
+  "title": {
+   "ru": "Остатки квадратов и кубов",
+   "en": "Remainders of squares and cubes",
+   "kk": "Квадраттар мен кубтардың қалдықтары"
+  },
+  "statement": {
+   "ru": "$n^2 \\bmod 3 \\in \\{0, 1\\}$, $n^2 \\bmod 4 \\in \\{0, 1\\}$, $n^2 \\bmod 8 \\in \\{0, 1, 4\\}$ (нечётный квадрат $\\equiv 1 \\pmod 8$), $n^3 \\bmod 9 \\in \\{0, 1, 8\\}$, $n^4 \\bmod 16 \\in \\{0, 1\\}$.",
+   "en": "$n^2 \\bmod 3 \\in \\{0, 1\\}$, $n^2 \\bmod 4 \\in \\{0, 1\\}$, $n^2 \\bmod 8 \\in \\{0, 1, 4\\}$ (an odd square is $\\equiv 1 \\pmod 8$), $n^3 \\bmod 9 \\in \\{0, 1, 8\\}$, $n^4 \\bmod 16 \\in \\{0, 1\\}$.",
+   "kk": "$n^2 \\bmod 3 \\in \\{0, 1\\}$, $n^2 \\bmod 4 \\in \\{0, 1\\}$, $n^2 \\bmod 8 \\in \\{0, 1, 4\\}$ (тақ квадрат $\\equiv 1 \\pmod 8$), $n^3 \\bmod 9 \\in \\{0, 1, 8\\}$, $n^4 \\bmod 16 \\in \\{0, 1\\}$."
+  },
+  "explain": {
+   "ru": "Проверяется перебором остатков. Это стандартный способ доказать, что уравнение не имеет решений: посмотрите на обе части по удачно выбранному модулю.",
+   "en": "Checked by going through the remainders. This is the standard way to show an equation has no solutions: look at both sides modulo a well-chosen number.",
+   "kk": "Қалдықтарды сұрыптау арқылы тексеріледі. Теңдеудің шешімі жоқ екенін дәлелдеудің стандарт тәсілі: екі жағын ыңғайлы модуль бойынша қарастырыңыз."
+  },
+  "example": {
+   "ru": "$x^2 + y^2 = 2023$ не имеет решений: $2023 \\equiv 3 \\pmod 4$, а сумма двух квадратов даёт 0, 1 или 2.",
+   "en": "$x^2 + y^2 = 2023$ has no solutions: $2023 \\equiv 3 \\pmod 4$, while a sum of two squares is 0, 1 or 2.",
+   "kk": "$x^2 + y^2 = 2023$ шешімсіз: $2023 \\equiv 3 \\pmod 4$, ал екі квадраттың қосындысы 0, 1 не 2 береді."
+  }
+ },
+ {
+  "id": "flt",
+  "topic": "fermat",
+  "grade": 9,
+  "title": {
+   "ru": "Малая теорема Ферма",
+   "en": "Fermat's little theorem",
+   "kk": "Ферманың кіші теоремасы"
+  },
+  "statement": {
+   "ru": "Если $p$ простое и $p \\nmid a$, то $a^{p-1} \\equiv 1 \\pmod p$. Для любого целого $a$: $a^p \\equiv a \\pmod p$.",
+   "en": "If $p$ is prime and $p \\nmid a$, then $a^{p-1} \\equiv 1 \\pmod p$. For every integer $a$: $a^p \\equiv a \\pmod p$.",
+   "kk": "Егер $p$ жай және $p \\nmid a$ болса, $a^{p-1} \\equiv 1 \\pmod p$. Кез келген бүтін $a$ үшін: $a^p \\equiv a \\pmod p$."
+  },
+  "explain": {
+   "ru": "Числа $a, 2a, \\dots, (p-1)a$ — перестановка остатков $1, \\dots, p-1$; перемножив, получаем $a^{p-1}(p-1)! \\equiv (p-1)!$ и сокращаем. Позволяет понижать огромные степени: показатель можно брать по модулю $p-1$.",
+   "en": "The numbers $a, 2a, \\dots, (p-1)a$ are a permutation of the remainders $1, \\dots, p-1$; multiplying gives $a^{p-1}(p-1)! \\equiv (p-1)!$, then cancel. It reduces huge powers: the exponent can be taken modulo $p-1$.",
+   "kk": "$a, 2a, \\dots, (p-1)a$ сандары $1, \\dots, p-1$ қалдықтарының алмастыруы; көбейтсек $a^{p-1}(p-1)! \\equiv (p-1)!$, сосын қысқартамыз. Үлкен дәрежелерді төмендетеді: көрсеткішті $p-1$ модулі бойынша алуға болады."
+  },
+  "example": {
+   "ru": "$3^{2024} \\bmod 13$: $3^{12} \\equiv 1$, $2024 = 12 \\cdot 168 + 8$, $3^8 = 6561 \\equiv 9 \\pmod{13}$.",
+   "en": "$3^{2024} \\bmod 13$: $3^{12} \\equiv 1$, $2024 = 12 \\cdot 168 + 8$, $3^8 = 6561 \\equiv 9 \\pmod{13}$.",
+   "kk": "$3^{2024} \\bmod 13$: $3^{12} \\equiv 1$, $2024 = 12 \\cdot 168 + 8$, $3^8 = 6561 \\equiv 9 \\pmod{13}$."
+  }
+ },
+ {
+  "id": "phi",
+  "topic": "fermat",
+  "grade": 9,
+  "title": {
+   "ru": "Функция Эйлера",
+   "en": "Euler's totient function",
+   "kk": "Эйлер функциясы"
+  },
+  "statement": {
+   "ru": "$\\varphi(n)$ — количество чисел от 1 до $n$, взаимно простых с $n$. $\\varphi(n) = n \\prod_{p \\mid n}\\left(1 - \\frac{1}{p}\\right)$; $\\varphi(mn) = \\varphi(m)\\varphi(n)$ при $\\gcd(m, n) = 1$.",
+   "en": "$\\varphi(n)$ is the number of integers from 1 to $n$ coprime to $n$. $\\varphi(n) = n \\prod_{p \\mid n}\\left(1 - \\frac{1}{p}\\right)$; $\\varphi(mn) = \\varphi(m)\\varphi(n)$ when $\\gcd(m, n) = 1$.",
+   "kk": "$\\varphi(n)$ — 1-ден $n$-ге дейінгі $n$-мен өзара жай сандар саны. $\\varphi(n) = n \\prod_{p \\mid n}\\left(1 - \\frac{1}{p}\\right)$; $\\gcd(m, n) = 1$ болса, $\\varphi(mn) = \\varphi(m)\\varphi(n)$."
+  },
+  "explain": {
+   "ru": "Для степени простого: $\\varphi(p^k) = p^k - p^{k-1}$ (вычеркнули кратные $p$). Мультипликативность следует из китайской теоремы об остатках. Ещё полезно: $\\sum_{d \\mid n} \\varphi(d) = n$.",
+   "en": "For a prime power: $\\varphi(p^k) = p^k - p^{k-1}$ (remove multiples of $p$). Multiplicativity follows from the Chinese remainder theorem. Also useful: $\\sum_{d \\mid n} \\varphi(d) = n$.",
+   "kk": "Жай санның дәрежесі үшін: $\\varphi(p^k) = p^k - p^{k-1}$ ($p$-ға еселілерін сызып тастадық). Мультипликативтілік қытай теоремасынан шығады. Пайдалы: $\\sum_{d \\mid n} \\varphi(d) = n$."
+  },
+  "example": {
+   "ru": "$\\varphi(100) = 100 \\cdot \\frac12 \\cdot \\frac45 = 40$.",
+   "en": "$\\varphi(100) = 100 \\cdot \\frac12 \\cdot \\frac45 = 40$.",
+   "kk": "$\\varphi(100) = 100 \\cdot \\frac12 \\cdot \\frac45 = 40$."
+  }
+ },
+ {
+  "id": "euler",
+  "topic": "fermat",
+  "grade": 9,
+  "title": {
+   "ru": "Теорема Эйлера",
+   "en": "Euler's theorem",
+   "kk": "Эйлер теоремасы"
+  },
+  "statement": {
+   "ru": "Если $\\gcd(a, n) = 1$, то $a^{\\varphi(n)} \\equiv 1 \\pmod n$.",
+   "en": "If $\\gcd(a, n) = 1$, then $a^{\\varphi(n)} \\equiv 1 \\pmod n$.",
+   "kk": "Егер $\\gcd(a, n) = 1$ болса, $a^{\\varphi(n)} \\equiv 1 \\pmod n$."
+  },
+  "explain": {
+   "ru": "Обобщение малой теоремы Ферма на составной модуль; доказывается тем же способом — умножением приведённой системы вычетов на $a$. Удобно для последних цифр: модуль 10, 100, 1000.",
+   "en": "Generalizes Fermat's little theorem to composite moduli, with the same proof — multiply the reduced residue system by $a$. Handy for last digits: modulus 10, 100, 1000.",
+   "kk": "Ферманың кіші теоремасын құрама модульге жалпылайды; дәлелдеуі де сондай — келтірілген шегерімдер жүйесін $a$-ға көбейту. Соңғы цифрлар үшін ыңғайлы: 10, 100, 1000 модульдері."
+  },
+  "example": {
+   "ru": "Последние две цифры $7^{2024}$: $\\varphi(100) = 40$, $2024 \\equiv 24 \\pmod{40}$, $7^4 = 2401 \\equiv 1$, значит $7^{24} \\equiv 1$ — ответ 01.",
+   "en": "Last two digits of $7^{2024}$: $\\varphi(100) = 40$, $2024 \\equiv 24 \\pmod{40}$, $7^4 = 2401 \\equiv 1$, so $7^{24} \\equiv 1$ — the answer is 01.",
+   "kk": "$7^{2024}$ санының соңғы екі цифры: $\\varphi(100) = 40$, $2024 \\equiv 24 \\pmod{40}$, $7^4 = 2401 \\equiv 1$, демек $7^{24} \\equiv 1$ — жауабы 01."
+  }
+ },
+ {
+  "id": "wilson",
+  "topic": "fermat",
+  "grade": 9,
+  "title": {
+   "ru": "Теорема Вильсона",
+   "en": "Wilson's theorem",
+   "kk": "Вильсон теоремасы"
+  },
+  "statement": {
+   "ru": "$p$ простое $\\iff$ $(p-1)! \\equiv -1 \\pmod p$.",
+   "en": "$p$ is prime $\\iff$ $(p-1)! \\equiv -1 \\pmod p$.",
+   "kk": "$p$ жай $\\iff$ $(p-1)! \\equiv -1 \\pmod p$."
+  },
+  "explain": {
+   "ru": "Числа $2, \\dots, p-2$ разбиваются на пары взаимно обратных по модулю $p$ (обратны сами себе только $1$ и $p-1$), поэтому их произведение $\\equiv 1$, и $(p-1)! \\equiv 1 \\cdot (p-1) \\equiv -1$. Для составного $n > 4$: $(n-1)! \\equiv 0 \\pmod n$.",
+   "en": "The numbers $2, \\dots, p-2$ split into pairs of mutual inverses mod $p$ (only $1$ and $p-1$ are their own inverses), so their product is $\\equiv 1$, and $(p-1)! \\equiv 1 \\cdot (p-1) \\equiv -1$. For composite $n > 4$: $(n-1)! \\equiv 0 \\pmod n$.",
+   "kk": "$2, \\dots, p-2$ сандары $p$ модулі бойынша өзара кері жұптарға бөлінеді (тек $1$ мен $p-1$ өзіне-өзі кері), сондықтан олардың көбейтіндісі $\\equiv 1$, ал $(p-1)! \\equiv 1 \\cdot (p-1) \\equiv -1$. Құрама $n > 4$ үшін: $(n-1)! \\equiv 0 \\pmod n$."
+  },
+  "example": {
+   "ru": "$6! = 720 = 7 \\cdot 103 - 1$, то есть $6! \\equiv -1 \\pmod 7$.",
+   "en": "$6! = 720 = 7 \\cdot 103 - 1$, i.e. $6! \\equiv -1 \\pmod 7$.",
+   "kk": "$6! = 720 = 7 \\cdot 103 - 1$, яғни $6! \\equiv -1 \\pmod 7$."
+  }
+ },
+ {
+  "id": "order",
+  "topic": "fermat",
+  "grade": 10,
+  "title": {
+   "ru": "Порядок числа по модулю",
+   "en": "Multiplicative order",
+   "kk": "Модуль бойынша реті"
+  },
+  "statement": {
+   "ru": "Порядок $\\operatorname{ord}_n(a)$ — наименьшее $k \\ge 1$ с $a^k \\equiv 1 \\pmod n$ (при $\\gcd(a,n)=1$). Тогда $a^m \\equiv 1 \\pmod n \\iff \\operatorname{ord}_n(a) \\mid m$; в частности, $\\operatorname{ord}_n(a) \\mid \\varphi(n)$.",
+   "en": "The order $\\operatorname{ord}_n(a)$ is the least $k \\ge 1$ with $a^k \\equiv 1 \\pmod n$ (for $\\gcd(a,n)=1$). Then $a^m \\equiv 1 \\pmod n \\iff \\operatorname{ord}_n(a) \\mid m$; in particular $\\operatorname{ord}_n(a) \\mid \\varphi(n)$.",
+   "kk": "$\\operatorname{ord}_n(a)$ реті — $a^k \\equiv 1 \\pmod n$ болатын ең кіші $k \\ge 1$ ($\\gcd(a,n)=1$ кезде). Сонда $a^m \\equiv 1 \\pmod n \\iff \\operatorname{ord}_n(a) \\mid m$; атап айтқанда, $\\operatorname{ord}_n(a) \\mid \\varphi(n)$."
+  },
+  "explain": {
+   "ru": "Разделите $m$ на порядок с остатком: $m = qk + r$, тогда $a^r \\equiv 1$, и минимальность даёт $r = 0$. Классика: если простое $p \\mid a^{2^n} + 1$, то порядок $a$ равен $2^{n+1}$, а значит $p \\equiv 1 \\pmod{2^{n+1}}$.",
+   "en": "Divide $m$ by the order: $m = qk + r$; then $a^r \\equiv 1$, and minimality forces $r = 0$. Classic: if a prime $p \\mid a^{2^n} + 1$, the order of $a$ is $2^{n+1}$, hence $p \\equiv 1 \\pmod{2^{n+1}}$.",
+   "kk": "$m$-ді ретке қалдықпен бөліңіз: $m = qk + r$, сонда $a^r \\equiv 1$, ал минималдылық $r = 0$ береді. Классика: егер жай $p \\mid a^{2^n} + 1$ болса, $a$-ның реті $2^{n+1}$, демек $p \\equiv 1 \\pmod{2^{n+1}}$."
+  },
+  "example": {
+   "ru": "$\\operatorname{ord}_7(2) = 3$: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \\equiv 1$. Поэтому $7 \\mid 2^m - 1 \\iff 3 \\mid m$.",
+   "en": "$\\operatorname{ord}_7(2) = 3$: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \\equiv 1$. Hence $7 \\mid 2^m - 1 \\iff 3 \\mid m$.",
+   "kk": "$\\operatorname{ord}_7(2) = 3$: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \\equiv 1$. Сондықтан $7 \\mid 2^m - 1 \\iff 3 \\mid m$."
+  }
+ },
+ {
+  "id": "primroot",
+  "topic": "fermat",
+  "grade": 11,
+  "title": {
+   "ru": "Первообразный корень",
+   "en": "Primitive roots",
+   "kk": "Алғашқы түбір"
+  },
+  "statement": {
+   "ru": "Для простого $p$ существует $g$ порядка $p - 1$: степени $g, g^2, \\dots, g^{p-1}$ дают все ненулевые остатки по модулю $p$.",
+   "en": "For a prime $p$ there is $g$ of order $p - 1$: the powers $g, g^2, \\dots, g^{p-1}$ run through all nonzero remainders mod $p$.",
+   "kk": "Жай $p$ үшін реті $p - 1$ болатын $g$ бар: $g, g^2, \\dots, g^{p-1}$ дәрежелері $p$ модулі бойынша барлық нөлдік емес қалдықтарды береді."
+  },
+  "explain": {
+   "ru": "Позволяет «логарифмировать»: каждое $a \\not\\equiv 0$ равно $g^k$, и умножение превращается в сложение показателей по модулю $p-1$. Например, $x^d \\equiv 1 \\pmod p$ имеет ровно $\\gcd(d, p-1)$ решений.",
+   "en": "It lets you take \"logarithms\": each $a \\not\\equiv 0$ equals $g^k$, and multiplication becomes addition of exponents mod $p-1$. For instance, $x^d \\equiv 1 \\pmod p$ has exactly $\\gcd(d, p-1)$ solutions.",
+   "kk": "«Логарифмдеуге» мүмкіндік береді: әр $a \\not\\equiv 0$ саны $g^k$-ға тең, ал көбейту $p-1$ модулі бойынша көрсеткіштерді қосуға айналады. Мысалы, $x^d \\equiv 1 \\pmod p$ теңдеуінің дәл $\\gcd(d, p-1)$ шешімі бар."
+  },
+  "example": {
+   "ru": "3 — первообразный корень по модулю 7: $3, 2, 6, 4, 5, 1$.",
+   "en": "3 is a primitive root mod 7: $3, 2, 6, 4, 5, 1$.",
+   "kk": "3 — 7 модулі бойынша алғашқы түбір: $3, 2, 6, 4, 5, 1$."
+  }
+ },
+ {
+  "id": "crt",
+  "topic": "crt",
+  "grade": 9,
+  "title": {
+   "ru": "Китайская теорема об остатках",
+   "en": "Chinese remainder theorem",
+   "kk": "Қалдықтар туралы қытай теоремасы"
+  },
+  "statement": {
+   "ru": "Если $n_1, \\dots, n_k$ попарно взаимно просты, то система $x \\equiv a_i \\pmod{n_i}$ имеет решение, единственное по модулю $n_1 n_2 \\cdots n_k$.",
+   "en": "If $n_1, \\dots, n_k$ are pairwise coprime, the system $x \\equiv a_i \\pmod{n_i}$ has a solution, unique modulo $n_1 n_2 \\cdots n_k$.",
+   "kk": "Егер $n_1, \\dots, n_k$ қос-қостан өзара жай болса, $x \\equiv a_i \\pmod{n_i}$ жүйесінің шешімі бар және ол $n_1 n_2 \\cdots n_k$ модулі бойынша жалғыз."
+  },
+  "explain": {
+   "ru": "Остаток по модулю $N = n_1\\cdots n_k$ однозначно задаётся остатками по каждому $n_i$. Это позволяет решать задачу по модулю $N$ отдельно по каждому множителю и строить числа с нужными свойствами (например, $k$ подряд идущих составных чисел).",
+   "en": "A remainder modulo $N = n_1\\cdots n_k$ is determined by its remainders modulo each $n_i$. So you can solve a problem mod $N$ factor by factor, and construct numbers with prescribed properties (e.g. $k$ consecutive composite numbers).",
+   "kk": "$N = n_1\\cdots n_k$ модулі бойынша қалдық әр $n_i$ бойынша қалдықтармен бірмәнді анықталады. Сондықтан есепті әр көбейткіш бойынша бөлек шешуге және қажетті қасиеттері бар сандарды құруға болады (мысалы, қатарынан $k$ құрама сан)."
+  },
+  "example": {
+   "ru": "$x \\equiv 2 \\pmod 3$, $x \\equiv 3 \\pmod 5$, $x \\equiv 2 \\pmod 7$ $\\Rightarrow$ $x \\equiv 23 \\pmod{105}$.",
+   "en": "$x \\equiv 2 \\pmod 3$, $x \\equiv 3 \\pmod 5$, $x \\equiv 2 \\pmod 7$ $\\Rightarrow$ $x \\equiv 23 \\pmod{105}$.",
+   "kk": "$x \\equiv 2 \\pmod 3$, $x \\equiv 3 \\pmod 5$, $x \\equiv 2 \\pmod 7$ $\\Rightarrow$ $x \\equiv 23 \\pmod{105}$."
+  }
+ },
+ {
+  "id": "crt-poly",
+  "topic": "crt",
+  "grade": 10,
+  "title": {
+   "ru": "Сравнения по составному модулю",
+   "en": "Congruences modulo composite numbers",
+   "kk": "Құрама модуль бойынша салыстырулар"
+  },
+  "statement": {
+   "ru": "Если $n = p_1^{a_1}\\cdots p_k^{a_k}$, то $f(x) \\equiv 0 \\pmod n$ разрешимо $\\iff$ разрешимо каждое $f(x) \\equiv 0 \\pmod{p_i^{a_i}}$; число решений по модулю $n$ равно произведению чисел решений.",
+   "en": "If $n = p_1^{a_1}\\cdots p_k^{a_k}$, then $f(x) \\equiv 0 \\pmod n$ is solvable $\\iff$ each $f(x) \\equiv 0 \\pmod{p_i^{a_i}}$ is; the number of solutions mod $n$ is the product of the numbers of solutions.",
+   "kk": "Егер $n = p_1^{a_1}\\cdots p_k^{a_k}$ болса, $f(x) \\equiv 0 \\pmod n$ шешімді $\\iff$ әр $f(x) \\equiv 0 \\pmod{p_i^{a_i}}$ шешімді; $n$ модулі бойынша шешімдер саны шешімдер сандарының көбейтіндісіне тең."
+  },
+  "explain": {
+   "ru": "Прямое следствие китайской теоремы: решение по каждому модулю склеивается в решение по $n$. Например, $x^2 \\equiv 1 \\pmod n$ при нечётном $n$ с $k$ простыми делителями имеет $2^k$ решений.",
+   "en": "A direct corollary of the CRT: solutions modulo each factor glue into a solution modulo $n$. For example, $x^2 \\equiv 1 \\pmod n$ for odd $n$ with $k$ prime divisors has $2^k$ solutions.",
+   "kk": "Қытай теоремасының тікелей салдары: әр модуль бойынша шешімдер $n$ бойынша шешімге желімделеді. Мысалы, $k$ жай бөлгіші бар тақ $n$ үшін $x^2 \\equiv 1 \\pmod n$ теңдеуінің $2^k$ шешімі бар."
+  },
+  "example": {
+   "ru": "$x^2 \\equiv 1 \\pmod{15}$: по модулю 3 — $\\pm1$, по модулю 5 — $\\pm1$, всего 4 решения: $1, 4, 11, 14$.",
+   "en": "$x^2 \\equiv 1 \\pmod{15}$: mod 3 — $\\pm1$, mod 5 — $\\pm1$, so 4 solutions: $1, 4, 11, 14$.",
+   "kk": "$x^2 \\equiv 1 \\pmod{15}$: 3 бойынша — $\\pm1$, 5 бойынша — $\\pm1$, барлығы 4 шешім: $1, 4, 11, 14$."
+  }
+ },
+ {
+  "id": "lin-dioph",
+  "topic": "dioph",
+  "grade": 8,
+  "title": {
+   "ru": "Линейное диофантово уравнение",
+   "en": "Linear Diophantine equation",
+   "kk": "Сызықтық диофант теңдеуі"
+  },
+  "statement": {
+   "ru": "$ax + by = c$ имеет целые решения $\\iff$ $d = \\gcd(a, b) \\mid c$. Если $(x_0, y_0)$ — решение, то все решения: $x = x_0 + \\frac{b}{d}t$, $y = y_0 - \\frac{a}{d}t$, $t \\in \\mathbb{Z}$.",
+   "en": "$ax + by = c$ has integer solutions $\\iff$ $d = \\gcd(a, b) \\mid c$. If $(x_0, y_0)$ is a solution, all solutions are $x = x_0 + \\frac{b}{d}t$, $y = y_0 - \\frac{a}{d}t$, $t \\in \\mathbb{Z}$.",
+   "kk": "$ax + by = c$ теңдеуінің бүтін шешімі бар $\\iff$ $d = \\gcd(a, b) \\mid c$. Егер $(x_0, y_0)$ — шешім болса, барлық шешімдер: $x = x_0 + \\frac{b}{d}t$, $y = y_0 - \\frac{a}{d}t$, $t \\in \\mathbb{Z}$."
+  },
+  "explain": {
+   "ru": "Существование — из соотношения Безу; общий вид — из леммы Евклида. Для натуральных решений найдите все $t$, при которых обе переменные положительны.",
+   "en": "Existence comes from Bézout's identity; the general form from Euclid's lemma. For positive solutions, find all $t$ making both variables positive.",
+   "kk": "Бар болуы Безу қатынасынан, жалпы түрі Евклид леммасынан шығады. Натурал шешімдер үшін екі айнымалы да оң болатын барлық $t$-ны табыңыз."
+  },
+  "example": {
+   "ru": "$3x + 5y = 22$: $x_0 = 4$, $y_0 = 2$; $x = 4 + 5t$, $y = 2 - 3t$. В натуральных числах подходит только $t = 0$: $(4, 2)$.",
+   "en": "$3x + 5y = 22$: $x_0 = 4$, $y_0 = 2$; $x = 4 + 5t$, $y = 2 - 3t$. In positive integers, $t = 0$ is the only option: $(4, 2)$.",
+   "kk": "$3x + 5y = 22$: $x_0 = 4$, $y_0 = 2$; $x = 4 + 5t$, $y = 2 - 3t$. Натурал сандарда тек $t = 0$: $(4, 2)$."
+  }
+ },
+ {
+  "id": "pyth",
+  "topic": "dioph",
+  "grade": 9,
+  "title": {
+   "ru": "Пифагоровы тройки",
+   "en": "Pythagorean triples",
+   "kk": "Пифагор үштіктері"
+  },
+  "statement": {
+   "ru": "Все решения $x^2 + y^2 = z^2$ в натуральных числах с $\\gcd(x,y,z)=1$ и чётным $y$: $x = m^2 - n^2$, $y = 2mn$, $z = m^2 + n^2$, где $m > n$, $\\gcd(m,n)=1$, $m, n$ разной чётности.",
+   "en": "All primitive solutions of $x^2 + y^2 = z^2$ in positive integers with even $y$: $x = m^2 - n^2$, $y = 2mn$, $z = m^2 + n^2$, where $m > n$, $\\gcd(m,n)=1$, $m, n$ of opposite parity.",
+   "kk": "$\\gcd(x,y,z)=1$ және $y$ жұп болатын $x^2 + y^2 = z^2$ теңдеуінің барлық натурал шешімдері: $x = m^2 - n^2$, $y = 2mn$, $z = m^2 + n^2$, мұнда $m > n$, $\\gcd(m,n)=1$, $m, n$ жұп-тақтығы әртүрлі."
+  },
+  "explain": {
+   "ru": "Запишем $y^2 = (z-x)(z+x)$; множители $\\frac{z-x}{2}$ и $\\frac{z+x}{2}$ взаимно просты, а их произведение — квадрат, значит каждый — квадрат. Приём «взаимно простые множители квадрата — квадраты» работает во многих задачах.",
+   "en": "Write $y^2 = (z-x)(z+x)$; the factors $\\frac{z-x}{2}$ and $\\frac{z+x}{2}$ are coprime and their product is a square, so each is a square. The trick \"coprime factors of a square are squares\" works in many problems.",
+   "kk": "$y^2 = (z-x)(z+x)$ деп жазайық; $\\frac{z-x}{2}$ және $\\frac{z+x}{2}$ көбейткіштері өзара жай, ал көбейтіндісі квадрат, демек әрқайсысы квадрат. «Квадраттың өзара жай көбейткіштері — квадраттар» тәсілі көп есепте жұмыс істейді."
+  },
+  "example": {
+   "ru": "$m = 2, n = 1$: $(3, 4, 5)$; $m = 3, n = 2$: $(5, 12, 13)$; $m = 4, n = 1$: $(15, 8, 17)$.",
+   "en": "$m = 2, n = 1$: $(3, 4, 5)$; $m = 3, n = 2$: $(5, 12, 13)$; $m = 4, n = 1$: $(15, 8, 17)$.",
+   "kk": "$m = 2, n = 1$: $(3, 4, 5)$; $m = 3, n = 2$: $(5, 12, 13)$; $m = 4, n = 1$: $(15, 8, 17)$."
+  }
+ },
+ {
+  "id": "descent",
+  "topic": "dioph",
+  "grade": 9,
+  "title": {
+   "ru": "Метод бесконечного спуска",
+   "en": "Infinite descent",
+   "kk": "Шексіз түсу әдісі"
+  },
+  "statement": {
+   "ru": "Если из натурального решения уравнения всегда можно получить меньшее натуральное решение, то натуральных решений нет.",
+   "en": "If from any positive solution of an equation you can always produce a smaller positive solution, then there are no positive solutions.",
+   "kk": "Егер теңдеудің кез келген натурал шешімінен әрқашан кішірек натурал шешім алуға болса, натурал шешімдер жоқ."
+  },
+  "explain": {
+   "ru": "Натуральные числа не могут убывать бесконечно (принцип наименьшего элемента). Возьмите решение с наименьшим $x$ (или $x+y+z$) и постройте меньшее — противоречие. Классика: $x^2 + y^2 = 3z^2$, $x^4 + y^4 = z^2$.",
+   "en": "Positive integers cannot decrease forever (well-ordering). Take the solution with the smallest $x$ (or $x+y+z$) and build a smaller one — contradiction. Classics: $x^2 + y^2 = 3z^2$, $x^4 + y^4 = z^2$.",
+   "kk": "Натурал сандар шексіз кеми алмайды (ең кіші элемент принципі). Ең кіші $x$ (немесе $x+y+z$) бар шешімді алып, кішірек шешім құрыңыз — қайшылық. Классика: $x^2 + y^2 = 3z^2$, $x^4 + y^4 = z^2$."
+  },
+  "example": {
+   "ru": "$x^2 + y^2 = 3z^2$: по модулю 3 квадраты дают 0 или 1, значит $3 \\mid x$, $3 \\mid y$; тогда $9 \\mid 3z^2$, $3 \\mid z$, и $(x/3, y/3, z/3)$ — меньшее решение.",
+   "en": "$x^2 + y^2 = 3z^2$: squares are 0 or 1 mod 3, so $3 \\mid x$, $3 \\mid y$; then $9 \\mid 3z^2$, $3 \\mid z$, and $(x/3, y/3, z/3)$ is a smaller solution.",
+   "kk": "$x^2 + y^2 = 3z^2$: 3 модулі бойынша квадраттар 0 не 1, демек $3 \\mid x$, $3 \\mid y$; онда $9 \\mid 3z^2$, $3 \\mid z$, ал $(x/3, y/3, z/3)$ — кішірек шешім."
+  }
+ },
+ {
+  "id": "pell",
+  "topic": "dioph",
+  "grade": 11,
+  "title": {
+   "ru": "Уравнение Пелля",
+   "en": "Pell's equation",
+   "kk": "Пелль теңдеуі"
+  },
+  "statement": {
+   "ru": "Если $d > 0$ не квадрат, то $x^2 - dy^2 = 1$ имеет бесконечно много натуральных решений; все они получаются из наименьшего $(x_1, y_1)$: $x_n + y_n\\sqrt d = (x_1 + y_1\\sqrt d)^n$.",
+   "en": "If $d > 0$ is not a square, $x^2 - dy^2 = 1$ has infinitely many positive solutions; all come from the smallest one $(x_1, y_1)$: $x_n + y_n\\sqrt d = (x_1 + y_1\\sqrt d)^n$.",
+   "kk": "Егер $d > 0$ квадрат болмаса, $x^2 - dy^2 = 1$ теңдеуінің шексіз көп натурал шешімі бар; бәрі ең кішісінен $(x_1, y_1)$ алынады: $x_n + y_n\\sqrt d = (x_1 + y_1\\sqrt d)^n$."
+  },
+  "explain": {
+   "ru": "Произведение двух чисел вида $x + y\\sqrt d$ с «нормой» $x^2 - dy^2 = 1$ снова имеет норму 1. На олимпиадах чаще нужно знать, что решений бесконечно много, и уметь получать следующее решение из предыдущего.",
+   "en": "The product of two numbers $x + y\\sqrt d$ with \"norm\" $x^2 - dy^2 = 1$ again has norm 1. In olympiads you mostly need that there are infinitely many solutions and how to get the next one from the previous.",
+   "kk": "«Нормасы» $x^2 - dy^2 = 1$ болатын $x + y\\sqrt d$ түріндегі екі санның көбейтіндісінің де нормасы 1. Олимпиадада көбіне шешімдердің шексіз көп екенін және келесі шешімді алдыңғысынан алуды білу керек."
+  },
+  "example": {
+   "ru": "$x^2 - 2y^2 = 1$: $(3, 2)$, затем $(3 + 2\\sqrt2)^2 = 17 + 12\\sqrt2$, т.е. $(17, 12)$, далее $(99, 70)$.",
+   "en": "$x^2 - 2y^2 = 1$: $(3, 2)$, then $(3 + 2\\sqrt2)^2 = 17 + 12\\sqrt2$, i.e. $(17, 12)$, then $(99, 70)$.",
+   "kk": "$x^2 - 2y^2 = 1$: $(3, 2)$, сосын $(3 + 2\\sqrt2)^2 = 17 + 12\\sqrt2$, яғни $(17, 12)$, әрі қарай $(99, 70)$."
+  }
+ },
+ {
+  "id": "factor-trick",
+  "topic": "dioph",
+  "grade": 8,
+  "title": {
+   "ru": "Разложение на множители в уравнениях",
+   "en": "Factoring in equations",
+   "kk": "Теңдеулерде көбейткіштерге жіктеу"
+  },
+  "statement": {
+   "ru": "Если уравнение приводится к виду $A \\cdot B = N$ с целыми $A, B$ и известным $N \\neq 0$, то $A$ — делитель $N$, и остаётся перебрать конечное число случаев.",
+   "en": "If an equation can be written as $A \\cdot B = N$ with integer $A, B$ and a known $N \\neq 0$, then $A$ is a divisor of $N$, leaving finitely many cases.",
+   "kk": "Егер теңдеуді бүтін $A, B$ және белгілі $N \\neq 0$ үшін $A \\cdot B = N$ түріне келтіруге болса, $A$ — $N$-нің бөлгіші, сонда шекті жағдайларды сұрыптау қалады."
+  },
+  "explain": {
+   "ru": "Типичные приёмы: $xy + ax + by = c \\Rightarrow (x + b)(y + a) = c + ab$; разность квадратов $x^2 - y^2 = (x-y)(x+y)$. Не забывайте про отрицательные делители.",
+   "en": "Typical tricks: $xy + ax + by = c \\Rightarrow (x + b)(y + a) = c + ab$; difference of squares $x^2 - y^2 = (x-y)(x+y)$. Don\\'t forget negative divisors.",
+   "kk": "Типтік тәсілдер: $xy + ax + by = c \\Rightarrow (x + b)(y + a) = c + ab$; квадраттар айырымы $x^2 - y^2 = (x-y)(x+y)$. Теріс бөлгіштерді ұмытпаңыз."
+  },
+  "example": {
+   "ru": "$xy = 2x + 3y$: $(x - 3)(y - 2) = 6$, натуральные решения $(4, 8), (5, 5), (6, 4), (9, 3)$.",
+   "en": "$xy = 2x + 3y$: $(x - 3)(y - 2) = 6$, positive solutions $(4, 8), (5, 5), (6, 4), (9, 3)$.",
+   "kk": "$xy = 2x + 3y$: $(x - 3)(y - 2) = 6$, натурал шешімдер $(4, 8), (5, 5), (6, 4), (9, 3)$."
+  }
+ },
+ {
+  "id": "vp",
+  "topic": "val",
+  "grade": 9,
+  "title": {
+   "ru": "Показатель степени простого $v_p$",
+   "en": "p-adic valuation $v_p$",
+   "kk": "$v_p$ жай сан дәрежесінің көрсеткіші"
+  },
+  "statement": {
+   "ru": "$v_p(n)$ — наибольшее $k$, при котором $p^k \\mid n$. Свойства: $v_p(ab) = v_p(a) + v_p(b)$, $v_p(a + b) \\ge \\min(v_p(a), v_p(b))$, причём равенство, если $v_p(a) \\neq v_p(b)$.",
+   "en": "$v_p(n)$ is the largest $k$ with $p^k \\mid n$. Properties: $v_p(ab) = v_p(a) + v_p(b)$, $v_p(a + b) \\ge \\min(v_p(a), v_p(b))$, with equality if $v_p(a) \\neq v_p(b)$.",
+   "kk": "$v_p(n)$ — $p^k \\mid n$ болатын ең үлкен $k$. Қасиеттері: $v_p(ab) = v_p(a) + v_p(b)$, $v_p(a + b) \\ge \\min(v_p(a), v_p(b))$, ал $v_p(a) \\neq v_p(b)$ болса — теңдік."
+  },
+  "explain": {
+   "ru": "Удобный язык для делимости: $a \\mid b \\iff v_p(a) \\le v_p(b)$ для всех $p$. Последнее свойство часто доказывает, что сумма не может быть нулём или степенью: у слагаемого с наименьшим $v_p$ «некому сократиться».",
+   "en": "A convenient language for divisibility: $a \\mid b \\iff v_p(a) \\le v_p(b)$ for all $p$. The last property often shows a sum cannot vanish or be a power: the term with the smallest $v_p$ has \"nobody to cancel with\".",
+   "kk": "Бөлінгіштік үшін ыңғайлы тіл: барлық $p$ үшін $a \\mid b \\iff v_p(a) \\le v_p(b)$. Соңғы қасиет қосындының нөл не дәреже бола алмайтынын жиі дәлелдейді: ең кіші $v_p$ бар қосылғышты «қысқартатын ешкім жоқ»."
+  },
+  "example": {
+   "ru": "$1 + \\frac12 + \\dots + \\frac1n$ при $n \\ge 2$ не целое: среди знаменателей ровно один имеет наибольшее $v_2$.",
+   "en": "$1 + \\frac12 + \\dots + \\frac1n$ is not an integer for $n \\ge 2$: exactly one denominator has the largest $v_2$.",
+   "kk": "$n \\ge 2$ кезде $1 + \\frac12 + \\dots + \\frac1n$ бүтін емес: бөлімдердің дәл біреуінде ең үлкен $v_2$ бар."
+  }
+ },
+ {
+  "id": "legendre",
+  "topic": "val",
+  "grade": 9,
+  "title": {
+   "ru": "Формула Лежандра",
+   "en": "Legendre's formula",
+   "kk": "Лежандр формуласы"
+  },
+  "statement": {
+   "ru": "$v_p(n!) = \\left\\lfloor \\frac{n}{p} \\right\\rfloor + \\left\\lfloor \\frac{n}{p^2} \\right\\rfloor + \\left\\lfloor \\frac{n}{p^3} \\right\\rfloor + \\dots = \\dfrac{n - s_p(n)}{p - 1}$, где $s_p(n)$ — сумма цифр $n$ в системе с основанием $p$.",
+   "en": "$v_p(n!) = \\left\\lfloor \\frac{n}{p} \\right\\rfloor + \\left\\lfloor \\frac{n}{p^2} \\right\\rfloor + \\left\\lfloor \\frac{n}{p^3} \\right\\rfloor + \\dots = \\dfrac{n - s_p(n)}{p - 1}$, where $s_p(n)$ is the digit sum of $n$ in base $p$.",
+   "kk": "$v_p(n!) = \\left\\lfloor \\frac{n}{p} \\right\\rfloor + \\left\\lfloor \\frac{n}{p^2} \\right\\rfloor + \\left\\lfloor \\frac{n}{p^3} \\right\\rfloor + \\dots = \\dfrac{n - s_p(n)}{p - 1}$, мұнда $s_p(n)$ — $n$-нің $p$ негізді жүйедегі цифрлар қосындысы."
+  },
+  "explain": {
+   "ru": "Среди $1, \\dots, n$ ровно $\\lfloor n/p \\rfloor$ кратны $p$, из них $\\lfloor n/p^2 \\rfloor$ кратны $p^2$ и т.д. — каждое число посчитано столько раз, сколько $p$ в нём есть. Классика: число нулей на конце $n!$ равно $v_5(n!)$.",
+   "en": "Among $1, \\dots, n$ exactly $\\lfloor n/p \\rfloor$ are multiples of $p$, of these $\\lfloor n/p^2 \\rfloor$ are multiples of $p^2$, etc. — each number is counted as many times as $p$ divides it. Classic: the number of trailing zeros of $n!$ is $v_5(n!)$.",
+   "kk": "$1, \\dots, n$ ішінде дәл $\\lfloor n/p \\rfloor$ сан $p$-ға еселі, олардың $\\lfloor n/p^2 \\rfloor$-і $p^2$-қа еселі т.с.с. — әр сан өзіндегі $p$ саны қанша болса, сонша рет саналады. Классика: $n!$ соңындағы нөлдер саны $v_5(n!)$-ге тең."
+  },
+  "example": {
+   "ru": "$v_5(100!) = 20 + 4 = 24$ — число $100!$ оканчивается на 24 нуля.",
+   "en": "$v_5(100!) = 20 + 4 = 24$ — so $100!$ ends with 24 zeros.",
+   "kk": "$v_5(100!) = 20 + 4 = 24$ — $100!$ саны 24 нөлмен аяқталады."
+  }
+ },
+ {
+  "id": "lte",
+  "topic": "val",
+  "grade": 10,
+  "title": {
+   "ru": "Лемма об увеличении показателя (LTE)",
+   "en": "Lifting the exponent lemma (LTE)",
+   "kk": "Көрсеткішті көтеру леммасы (LTE)"
+  },
+  "statement": {
+   "ru": "Для нечётного простого $p$, $p \\mid a - b$, $p \\nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Для $p = 2$, нечётных $a, b$ и чётного $n$: $v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$.",
+   "en": "For an odd prime $p$ with $p \\mid a - b$, $p \\nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. For $p = 2$, odd $a, b$ and even $n$: $v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$.",
+   "kk": "Тақ жай $p$ үшін, $p \\mid a - b$, $p \\nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. $p = 2$, тақ $a, b$ және жұп $n$ үшін: $v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$."
+  },
+  "explain": {
+   "ru": "Аналогично для суммы: при нечётном $n$ и $p \\mid a + b$ имеем $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$. LTE быстро решает задачи вида «найдите наибольшую степень $p$, делящую $a^n \\pm b^n$» и уравнения $a^x - b^y = c$.",
+   "en": "Similarly for sums: for odd $n$ and $p \\mid a + b$, $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$. LTE quickly solves \"find the largest power of $p$ dividing $a^n \\pm b^n$\" and equations $a^x - b^y = c$.",
+   "kk": "Қосынды үшін де солай: тақ $n$ және $p \\mid a + b$ кезде $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$. LTE «$a^n \\pm b^n$-ді бөлетін $p$-ның ең үлкен дәрежесін табыңыз» есептерін және $a^x - b^y = c$ теңдеулерін тез шешеді."
+  },
+  "example": {
+   "ru": "$v_3(2^{18} - 1) = v_3(4^9 - 1) = v_3(4 - 1) + v_3(9) = 1 + 2 = 3$.",
+   "en": "$v_3(2^{18} - 1) = v_3(4^9 - 1) = v_3(4 - 1) + v_3(9) = 1 + 2 = 3$.",
+   "kk": "$v_3(2^{18} - 1) = v_3(4^9 - 1) = v_3(4 - 1) + v_3(9) = 1 + 2 = 3$."
+  }
+ },
+ {
+  "id": "kummer",
+  "topic": "val",
+  "grade": 11,
+  "title": {
+   "ru": "Биномиальные коэффициенты: теорема Куммера",
+   "en": "Binomial coefficients: Kummer's theorem",
+   "kk": "Биномдық коэффициенттер: Куммер теоремасы"
+  },
+  "statement": {
+   "ru": "$v_p\\binom{m+n}{m}$ равно числу переносов при сложении $m$ и $n$ в системе счисления с основанием $p$.",
+   "en": "$v_p\\binom{m+n}{m}$ equals the number of carries when adding $m$ and $n$ in base $p$.",
+   "kk": "$v_p\\binom{m+n}{m}$ саны $p$ негізді жүйеде $m$ мен $n$-ді қосқандағы ауыстырулар (тасымалдар) санына тең."
+  },
+  "explain": {
+   "ru": "Следует из формулы Лежандра в виде $\\frac{n - s_p(n)}{p-1}$: каждый перенос уменьшает сумму цифр на $p - 1$. Следствие: $\\binom{2n}{n}$ нечётно только при $n = 0$; $p \\mid \\binom{p}{k}$ при $0 < k < p$.",
+   "en": "Follows from Legendre's formula in the form $\\frac{n - s_p(n)}{p-1}$: every carry decreases the digit sum by $p - 1$. Corollary: $\\binom{2n}{n}$ is odd only for $n = 0$; $p \\mid \\binom{p}{k}$ for $0 < k < p$.",
+   "kk": "Лежандр формуласының $\\frac{n - s_p(n)}{p-1}$ түрінен шығады: әр тасымал цифрлар қосындысын $p - 1$-ге азайтады. Салдар: $\\binom{2n}{n}$ тек $n = 0$ кезде тақ; $0 < k < p$ үшін $p \\mid \\binom{p}{k}$."
+  },
+  "example": {
+   "ru": "$\\binom{10}{3} = 120$: в двоичной $3 = 11_2$, $7 = 111_2$, при сложении три переноса, и $v_2(120) = 3$.",
+   "en": "$\\binom{10}{3} = 120$: in binary $3 = 11_2$, $7 = 111_2$, adding gives three carries, and $v_2(120) = 3$.",
+   "kk": "$\\binom{10}{3} = 120$: екілікте $3 = 11_2$, $7 = 111_2$, қосқанда үш тасымал, ал $v_2(120) = 3$."
+  }
+ },
+ {
+  "id": "legendre-sym",
+  "topic": "qr",
+  "grade": 10,
+  "title": {
+   "ru": "Квадратичные вычеты и символ Лежандра",
+   "en": "Quadratic residues and the Legendre symbol",
+   "kk": "Квадраттық шегерімдер және Лежандр символы"
+  },
+  "statement": {
+   "ru": "$a$ — квадратичный вычет по модулю простого $p$, если $x^2 \\equiv a \\pmod p$ разрешимо. Символ $\\left(\\frac{a}{p}\\right) = 1$ для вычетов, $-1$ для невычетов, $0$ при $p \\mid a$. Среди $1, \\dots, p-1$ ровно $\\frac{p-1}{2}$ вычетов; $\\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)$.",
+   "en": "$a$ is a quadratic residue mod a prime $p$ if $x^2 \\equiv a \\pmod p$ is solvable. The symbol $\\left(\\frac{a}{p}\\right)$ is $1$ for residues, $-1$ for non-residues, $0$ if $p \\mid a$. Exactly $\\frac{p-1}{2}$ of $1, \\dots, p-1$ are residues; $\\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)$.",
+   "kk": "Егер $x^2 \\equiv a \\pmod p$ шешімді болса, $a$ — жай $p$ модулі бойынша квадраттық шегерім. $\\left(\\frac{a}{p}\\right)$ символы шегерімдер үшін $1$, шегерім еместер үшін $-1$, $p \\mid a$ кезде $0$. $1, \\dots, p-1$ ішінде дәл $\\frac{p-1}{2}$ шегерім; $\\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right)$."
+  },
+  "explain": {
+   "ru": "Квадраты $x$ и $-x$ совпадают, поэтому различных ненулевых квадратов ровно половина. Произведение двух невычетов — вычет, вычета и невычета — невычет.",
+   "en": "$x$ and $-x$ have the same square, so exactly half of the nonzero remainders are squares. The product of two non-residues is a residue; a residue times a non-residue is a non-residue.",
+   "kk": "$x$ пен $-x$ квадраттары бірдей, сондықтан нөлдік емес қалдықтардың дәл жартысы квадрат. Екі шегерім еместің көбейтіндісі — шегерім, шегерім мен шегерім еместікі — шегерім емес."
+  },
+  "example": {
+   "ru": "По модулю 7 квадраты: $1, 4, 2$ — вычеты; $3, 5, 6$ — невычеты.",
+   "en": "Mod 7 the squares are $1, 4, 2$ — residues; $3, 5, 6$ are non-residues.",
+   "kk": "7 модулі бойынша квадраттар: $1, 4, 2$ — шегерімдер; $3, 5, 6$ — шегерім емес."
+  }
+ },
+ {
+  "id": "euler-crit",
+  "topic": "qr",
+  "grade": 10,
+  "title": {
+   "ru": "Критерий Эйлера",
+   "en": "Euler's criterion",
+   "kk": "Эйлер критерийі"
+  },
+  "statement": {
+   "ru": "Для нечётного простого $p$ и $p \\nmid a$: $\\left(\\frac{a}{p}\\right) \\equiv a^{\\frac{p-1}{2}} \\pmod p$.",
+   "en": "For an odd prime $p$ and $p \\nmid a$: $\\left(\\frac{a}{p}\\right) \\equiv a^{\\frac{p-1}{2}} \\pmod p$.",
+   "kk": "Тақ жай $p$ және $p \\nmid a$ үшін: $\\left(\\frac{a}{p}\\right) \\equiv a^{\\frac{p-1}{2}} \\pmod p$."
+  },
+  "explain": {
+   "ru": "По Ферма $\\left(a^{\\frac{p-1}{2}}\\right)^2 \\equiv 1$, значит $a^{\\frac{p-1}{2}} \\equiv \\pm1$. Для вычета $a = x^2$ получаем $x^{p-1} \\equiv 1$; невычетов столько же, сколько корней у $y^{\\frac{p-1}{2}} \\equiv -1$.",
+   "en": "By Fermat, $\\left(a^{\\frac{p-1}{2}}\\right)^2 \\equiv 1$, so $a^{\\frac{p-1}{2}} \\equiv \\pm1$. For a residue $a = x^2$ we get $x^{p-1} \\equiv 1$; the non-residues are exactly the roots of $y^{\\frac{p-1}{2}} \\equiv -1$.",
+   "kk": "Ферма бойынша $\\left(a^{\\frac{p-1}{2}}\\right)^2 \\equiv 1$, демек $a^{\\frac{p-1}{2}} \\equiv \\pm1$. Шегерім $a = x^2$ үшін $x^{p-1} \\equiv 1$ шығады; шегерім еместер — дәл $y^{\\frac{p-1}{2}} \\equiv -1$ түбірлері."
+  },
+  "example": {
+   "ru": "$\\left(\\frac{2}{7}\\right)$: $2^3 = 8 \\equiv 1 \\pmod 7$, значит 2 — вычет ($3^2 = 9 \\equiv 2$).",
+   "en": "$\\left(\\frac{2}{7}\\right)$: $2^3 = 8 \\equiv 1 \\pmod 7$, so 2 is a residue ($3^2 = 9 \\equiv 2$).",
+   "kk": "$\\left(\\frac{2}{7}\\right)$: $2^3 = 8 \\equiv 1 \\pmod 7$, демек 2 — шегерім ($3^2 = 9 \\equiv 2$)."
+  }
+ },
+ {
+  "id": "minus-one",
+  "topic": "qr",
+  "grade": 10,
+  "title": {
+   "ru": "Когда −1 — квадрат по модулю p",
+   "en": "When −1 is a square mod p",
+   "kk": "−1 қашан p модулі бойынша квадрат"
+  },
+  "statement": {
+   "ru": "Для нечётного простого $p$: $x^2 \\equiv -1 \\pmod p$ разрешимо $\\iff$ $p \\equiv 1 \\pmod 4$. Также $\\left(\\frac{2}{p}\\right) = 1 \\iff p \\equiv \\pm1 \\pmod 8$.",
+   "en": "For an odd prime $p$: $x^2 \\equiv -1 \\pmod p$ is solvable $\\iff$ $p \\equiv 1 \\pmod 4$. Also $\\left(\\frac{2}{p}\\right) = 1 \\iff p \\equiv \\pm1 \\pmod 8$.",
+   "kk": "Тақ жай $p$ үшін: $x^2 \\equiv -1 \\pmod p$ шешімді $\\iff$ $p \\equiv 1 \\pmod 4$. Сондай-ақ $\\left(\\frac{2}{p}\\right) = 1 \\iff p \\equiv \\pm1 \\pmod 8$."
+  },
+  "explain": {
+   "ru": "Из критерия Эйлера: $(-1)^{\\frac{p-1}{2}} = 1 \\iff \\frac{p-1}{2}$ чётно. Очень частое применение: если $p \\mid x^2 + 1$, то $p = 2$ или $p \\equiv 1 \\pmod 4$; если $p \\mid x^2 + y^2$ и $p \\equiv 3 \\pmod 4$, то $p \\mid x$ и $p \\mid y$.",
+   "en": "From Euler's criterion: $(-1)^{\\frac{p-1}{2}} = 1 \\iff \\frac{p-1}{2}$ is even. A very common use: if $p \\mid x^2 + 1$, then $p = 2$ or $p \\equiv 1 \\pmod 4$; if $p \\mid x^2 + y^2$ and $p \\equiv 3 \\pmod 4$, then $p \\mid x$ and $p \\mid y$.",
+   "kk": "Эйлер критерийінен: $(-1)^{\\frac{p-1}{2}} = 1 \\iff \\frac{p-1}{2}$ жұп. Жиі қолданылады: егер $p \\mid x^2 + 1$ болса, $p = 2$ не $p \\equiv 1 \\pmod 4$; егер $p \\mid x^2 + y^2$ және $p \\equiv 3 \\pmod 4$ болса, $p \\mid x$ және $p \\mid y$."
+  },
+  "example": {
+   "ru": "$x^2 + 1$ никогда не делится на 3, 7, 11, 19, …; $5 \\mid 2^2 + 1$, $13 \\mid 5^2 + 1$.",
+   "en": "$x^2 + 1$ is never divisible by 3, 7, 11, 19, …; $5 \\mid 2^2 + 1$, $13 \\mid 5^2 + 1$.",
+   "kk": "$x^2 + 1$ ешқашан 3, 7, 11, 19, … сандарына бөлінбейді; $5 \\mid 2^2 + 1$, $13 \\mid 5^2 + 1$."
+  }
+ },
+ {
+  "id": "qrl",
+  "topic": "qr",
+  "grade": 11,
+  "title": {
+   "ru": "Квадратичный закон взаимности",
+   "en": "Quadratic reciprocity",
+   "kk": "Квадраттық өзара тәуелділік заңы"
+  },
+  "statement": {
+   "ru": "Для различных нечётных простых $p, q$: $\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}$.",
+   "en": "For distinct odd primes $p, q$: $\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}$.",
+   "kk": "Әртүрлі тақ жай $p, q$ үшін: $\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}$."
+  },
+  "explain": {
+   "ru": "Иначе: символы $\\left(\\frac{p}{q}\\right)$ и $\\left(\\frac{q}{p}\\right)$ равны, кроме случая $p \\equiv q \\equiv 3 \\pmod 4$, когда они противоположны. Вместе с правилами для $-1$ и $2$ позволяет быстро вычислить любой символ Лежандра.",
+   "en": "In other words, $\\left(\\frac{p}{q}\\right)$ and $\\left(\\frac{q}{p}\\right)$ are equal unless $p \\equiv q \\equiv 3 \\pmod 4$, when they are opposite. Together with the rules for $-1$ and $2$ it computes any Legendre symbol quickly.",
+   "kk": "Басқаша айтқанда, $\\left(\\frac{p}{q}\\right)$ мен $\\left(\\frac{q}{p}\\right)$ тең, тек $p \\equiv q \\equiv 3 \\pmod 4$ болғанда қарама-қарсы. $-1$ және $2$ ережелерімен бірге кез келген Лежандр символын тез есептейді."
+  },
+  "example": {
+   "ru": "$\\left(\\frac{3}{11}\\right) = -\\left(\\frac{11}{3}\\right) = -\\left(\\frac{2}{3}\\right) = 1$; действительно, $5^2 = 25 \\equiv 3 \\pmod{11}$.",
+   "en": "$\\left(\\frac{3}{11}\\right) = -\\left(\\frac{11}{3}\\right) = -\\left(\\frac{2}{3}\\right) = 1$; indeed $5^2 = 25 \\equiv 3 \\pmod{11}$.",
+   "kk": "$\\left(\\frac{3}{11}\\right) = -\\left(\\frac{11}{3}\\right) = -\\left(\\frac{2}{3}\\right) = 1$; шынында, $5^2 = 25 \\equiv 3 \\pmod{11}$."
+  }
+ },
+ {
+  "id": "two-squares",
+  "topic": "qr",
+  "grade": 10,
+  "title": {
+   "ru": "Суммы двух квадратов",
+   "en": "Sums of two squares",
+   "kk": "Екі квадраттың қосындысы"
+  },
+  "statement": {
+   "ru": "Простое $p$ представимо в виде $x^2 + y^2$ $\\iff$ $p = 2$ или $p \\equiv 1 \\pmod 4$. Натуральное $n$ — сумма двух квадратов $\\iff$ каждое простое $q \\equiv 3 \\pmod 4$ входит в $n$ в чётной степени.",
+   "en": "A prime $p$ is $x^2 + y^2$ $\\iff$ $p = 2$ or $p \\equiv 1 \\pmod 4$. A positive integer $n$ is a sum of two squares $\\iff$ every prime $q \\equiv 3 \\pmod 4$ divides $n$ to an even power.",
+   "kk": "Жай $p$ саны $x^2 + y^2$ түрінде $\\iff$ $p = 2$ не $p \\equiv 1 \\pmod 4$. Натурал $n$ — екі квадраттың қосындысы $\\iff$ $q \\equiv 3 \\pmod 4$ болатын әр жай сан $n$-ге жұп дәрежемен кіреді."
+  },
+  "explain": {
+   "ru": "Произведение сумм двух квадратов — снова сумма двух квадратов: $(a^2+b^2)(c^2+d^2) = (ac-bd)^2 + (ad+bc)^2$. Необходимость условия следует из того, что $q \\equiv 3 \\pmod 4$, делящее $x^2+y^2$, делит и $x$, и $y$.",
+   "en": "A product of sums of two squares is again such a sum: $(a^2+b^2)(c^2+d^2) = (ac-bd)^2 + (ad+bc)^2$. Necessity follows since $q \\equiv 3 \\pmod 4$ dividing $x^2+y^2$ divides both $x$ and $y$.",
+   "kk": "Екі квадрат қосындыларының көбейтіндісі қайтадан осындай қосынды: $(a^2+b^2)(c^2+d^2) = (ac-bd)^2 + (ad+bc)^2$. Шарттың қажеттілігі $x^2+y^2$-ты бөлетін $q \\equiv 3 \\pmod 4$ санының $x$ пен $y$-ті де бөлетінінен шығады."
+  },
+  "example": {
+   "ru": "$13 = 2^2 + 3^2$, $65 = 5 \\cdot 13 = 1^2 + 8^2 = 4^2 + 7^2$, а $21 = 3 \\cdot 7$ — не сумма двух квадратов.",
+   "en": "$13 = 2^2 + 3^2$, $65 = 5 \\cdot 13 = 1^2 + 8^2 = 4^2 + 7^2$, while $21 = 3 \\cdot 7$ is not a sum of two squares.",
+   "kk": "$13 = 2^2 + 3^2$, $65 = 5 \\cdot 13 = 1^2 + 8^2 = 4^2 + 7^2$, ал $21 = 3 \\cdot 7$ — екі квадраттың қосындысы емес."
+  }
+ },
+ {
+  "id": "floor",
+  "topic": "misc",
+  "grade": 9,
+  "title": {
+   "ru": "Целая часть",
+   "en": "Floor function",
+   "kk": "Бүтін бөлік"
+  },
+  "statement": {
+   "ru": "$\\lfloor x \\rfloor$ — наибольшее целое $\\le x$; $x - 1 < \\lfloor x \\rfloor \\le x$. Количество чисел от 1 до $n$, кратных $d$, равно $\\lfloor n/d \\rfloor$. Тождество Эрмита: $\\sum_{k=0}^{n-1}\\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = \\lfloor nx \\rfloor$.",
+   "en": "$\\lfloor x \\rfloor$ is the largest integer $\\le x$; $x - 1 < \\lfloor x \\rfloor \\le x$. The number of multiples of $d$ among $1, \\dots, n$ is $\\lfloor n/d \\rfloor$. Hermite\\'s identity: $\\sum_{k=0}^{n-1}\\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = \\lfloor nx \\rfloor$.",
+   "kk": "$\\lfloor x \\rfloor$ — $x$-тен аспайтын ең үлкен бүтін сан; $x - 1 < \\lfloor x \\rfloor \\le x$. 1-ден $n$-ге дейінгі $d$-ға еселі сандар саны $\\lfloor n/d \\rfloor$. Эрмит тепе-теңдігі: $\\sum_{k=0}^{n-1}\\left\\lfloor x + \\frac{k}{n} \\right\\rfloor = \\lfloor nx \\rfloor$."
+  },
+  "explain": {
+   "ru": "Уравнения с целой частью решаются заменой $\\lfloor x \\rfloor = k$, $x = k + t$, $0 \\le t < 1$. Полезно: $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x / n \\rfloor$ и $\\lfloor x \\rfloor + \\lfloor y \\rfloor \\le \\lfloor x + y \\rfloor$.",
+   "en": "Equations with the floor are solved by setting $\\lfloor x \\rfloor = k$, $x = k + t$, $0 \\le t < 1$. Useful: $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x / n \\rfloor$ and $\\lfloor x \\rfloor + \\lfloor y \\rfloor \\le \\lfloor x + y \\rfloor$.",
+   "kk": "Бүтін бөлігі бар теңдеулер $\\lfloor x \\rfloor = k$, $x = k + t$, $0 \\le t < 1$ алмастыруымен шешіледі. Пайдалы: $\\lfloor \\lfloor x \\rfloor / n \\rfloor = \\lfloor x / n \\rfloor$ және $\\lfloor x \\rfloor + \\lfloor y \\rfloor \\le \\lfloor x + y \\rfloor$."
+  },
+  "example": {
+   "ru": "Сколько чисел от 1 до 1000 делятся на 3 или 5? $333 + 200 - 66 = 467$.",
+   "en": "How many of $1, \\dots, 1000$ are divisible by 3 or 5? $333 + 200 - 66 = 467$.",
+   "kk": "1-ден 1000-ға дейін 3-ке не 5-ке бөлінетін сандар саны? $333 + 200 - 66 = 467$."
+  }
+ },
+ {
+  "id": "digits",
+  "topic": "misc",
+  "grade": 7,
+  "title": {
+   "ru": "Десятичная запись числа",
+   "en": "Decimal representation",
+   "kk": "Санның ондық жазылуы"
+  },
+  "statement": {
+   "ru": "$\\overline{a_k a_{k-1} \\dots a_0} = a_k 10^k + \\dots + a_1 \\cdot 10 + a_0$, где $0 \\le a_i \\le 9$, $a_k \\neq 0$. Число $k$-значное $\\iff$ $10^{k-1} \\le n < 10^k$.",
+   "en": "$\\overline{a_k a_{k-1} \\dots a_0} = a_k 10^k + \\dots + a_1 \\cdot 10 + a_0$, where $0 \\le a_i \\le 9$, $a_k \\neq 0$. A number has $k$ digits $\\iff$ $10^{k-1} \\le n < 10^k$.",
+   "kk": "$\\overline{a_k a_{k-1} \\dots a_0} = a_k 10^k + \\dots + a_1 \\cdot 10 + a_0$, мұнда $0 \\le a_i \\le 9$, $a_k \\neq 0$. Сан $k$ таңбалы $\\iff$ $10^{k-1} \\le n < 10^k$."
+  },
+  "explain": {
+   "ru": "Задачи «про цифры» переводятся в алгебру записью числа через разряды. Последняя цифра — остаток по модулю 10, последние две — по модулю 100; число и сумма его цифр сравнимы по модулю 9.",
+   "en": "Problems \"about digits\" become algebra by writing the number through its places. The last digit is the remainder mod 10, the last two — mod 100; a number and its digit sum are congruent mod 9.",
+   "kk": "«Цифрлар туралы» есептер санды разрядтар арқылы жазу арқылы алгебраға айналады. Соңғы цифр — 10 бойынша қалдық, соңғы екеуі — 100 бойынша; сан мен оның цифрлар қосындысы 9 модулі бойынша салыстырымды."
+  },
+  "example": {
+   "ru": "$\\overline{ab} + \\overline{ba} = 11(a + b)$, поэтому сумма двузначного числа и «перевёрнутого» всегда делится на 11.",
+   "en": "$\\overline{ab} + \\overline{ba} = 11(a + b)$, so a two-digit number plus its reverse is always divisible by 11.",
+   "kk": "$\\overline{ab} + \\overline{ba} = 11(a + b)$, сондықтан екі таңбалы сан мен оның «аударылғанының» қосындысы әрқашан 11-ге бөлінеді."
+  }
+ },
+ {
+  "id": "bertrand",
+  "topic": "misc",
+  "grade": 11,
+  "title": {
+   "ru": "Постулат Бертрана",
+   "en": "Bertrand's postulate",
+   "kk": "Бертран постулаты"
+  },
+  "statement": {
+   "ru": "Для любого $n \\ge 1$ между $n$ и $2n$ (включительно $2n$) есть простое число.",
+   "en": "For every $n \\ge 1$ there is a prime $p$ with $n < p \\le 2n$.",
+   "kk": "Кез келген $n \\ge 1$ үшін $n < p \\le 2n$ болатын жай $p$ саны бар."
+  },
+  "explain": {
+   "ru": "Обычно используется без доказательства как известный факт. Следствие: в разложении $n!$ при $n \\ge 2$ есть простое, входящее ровно в первой степени, поэтому $n!$ не является точным квадратом.",
+   "en": "Usually used as a known fact without proof. Corollary: for $n \\ge 2$, some prime divides $n!$ exactly once, so $n!$ is never a perfect square.",
+   "kk": "Әдетте дәлелдеусіз белгілі факт ретінде қолданылады. Салдар: $n \\ge 2$ кезде $n!$ жіктеуінде дәл бірінші дәрежемен кіретін жай сан бар, сондықтан $n!$ толық квадрат емес."
+  },
+  "example": {
+   "ru": "Между 10 и 20 есть простые 11, 13, 17, 19; между 50 и 100 — 53, 59, …, 97.",
+   "en": "Between 10 and 20 there are primes 11, 13, 17, 19; between 50 and 100 — 53, 59, …, 97.",
+   "kk": "10 мен 20 арасында 11, 13, 17, 19 жай сандары бар; 50 мен 100 арасында — 53, 59, …, 97."
+  }
+ },
+ {
+  "id": "zsigmondy",
+  "topic": "misc",
+  "grade": 11,
+  "title": {
+   "ru": "Теорема Жигмонди",
+   "en": "Zsigmondy's theorem",
+   "kk": "Жигмонди теоремасы"
+  },
+  "statement": {
+   "ru": "Для взаимно простых $a > b \\ge 1$ и $n \\ge 2$ у числа $a^n - b^n$ есть простой делитель, не делящий $a^k - b^k$ ни при каком $k < n$. Исключения: $2^6 - 1$, а также $n = 2$, когда $a + b$ — степень двойки.",
+   "en": "For coprime $a > b \\ge 1$ and $n \\ge 2$, the number $a^n - b^n$ has a prime divisor not dividing $a^k - b^k$ for any $k < n$. Exceptions: $2^6 - 1$, and $n = 2$ with $a + b$ a power of two.",
+   "kk": "Өзара жай $a > b \\ge 1$ және $n \\ge 2$ үшін $a^n - b^n$ санының ешбір $k < n$ үшін $a^k - b^k$-ны бөлмейтін жай бөлгіші бар. Ерекшеліктер: $2^6 - 1$, сондай-ақ $a + b$ екінің дәрежесі болатын $n = 2$."
+  },
+  "explain": {
+   "ru": "Мощный «тяжёлый» инструмент для уравнений вида $a^x - 1 = p^y$ или $a^m - 1 \\mid a^n + 1$. На олимпиадах его лучше применять, только если не получается элементарно (через порядок и LTE).",
+   "en": "A powerful \"heavy\" tool for equations like $a^x - 1 = p^y$ or $a^m - 1 \\mid a^n + 1$. In olympiads use it only when an elementary approach (order and LTE) fails.",
+   "kk": "$a^x - 1 = p^y$ немесе $a^m - 1 \\mid a^n + 1$ түріндегі теңдеулер үшін қуатты «ауыр» құрал. Олимпиадада оны элементар тәсіл (рет және LTE) нәтиже бермегенде ғана қолданған дұрыс."
+  },
+  "example": {
+   "ru": "$2^4 - 1 = 15$: делитель 5 новый ($2^1 - 1 = 1$, $2^2 - 1 = 3$, $2^3 - 1 = 7$). А $2^6 - 1 = 63 = 3^2 \\cdot 7$ — исключение.",
+   "en": "$2^4 - 1 = 15$: the divisor 5 is new ($2^1 - 1 = 1$, $2^2 - 1 = 3$, $2^3 - 1 = 7$). But $2^6 - 1 = 63 = 3^2 \\cdot 7$ is the exception.",
+   "kk": "$2^4 - 1 = 15$: 5 бөлгіші жаңа ($2^1 - 1 = 1$, $2^2 - 1 = 3$, $2^3 - 1 = 7$). Ал $2^6 - 1 = 63 = 3^2 \\cdot 7$ — ерекшелік."
+  }
+ }
+]
