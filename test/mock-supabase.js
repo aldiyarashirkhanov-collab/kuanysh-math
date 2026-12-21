@@ -62,7 +62,10 @@
   };
   window.supabase = { createClient: () => ({
     from: q, auth,
-    rpc: async (n, a) => (n in rpcs ? { data: typeof rpcs[n] === 'function' ? rpcs[n](a, db) : rpcs[n], error: null } : { data: null, error: { message: 'no rpc ' + n } }),
+    rpc: async (n, a) => { calls.push({ rpc: n, args: a });
+      if (!(n in rpcs)) return { data: null, error: { message: 'no rpc ' + n } };
+      try { return { data: typeof rpcs[n] === 'function' ? await rpcs[n](a, db) : rpcs[n], error: null }; }
+      catch (e) { return { data: null, error: { message: e.message } }; } },
     functions: { invoke: async () => ({ data: null, error: { message: 'no functions in mock' } }) }
   }) };
 })();

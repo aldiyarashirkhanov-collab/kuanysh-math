@@ -83,12 +83,26 @@ h2.topic{margin:22px 0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .task-text{font-size:17px;white-space:pre-line}
 .sol{white-space:pre-line}
+.tmb{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--fire);font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmb.pz{color:var(--mute)}.tmb[hidden]{display:none}
+.tclock{text-align:center;padding:14px 0 18px}.tclock b{display:block;font-size:clamp(44px,12vw,64px);font-variant-numeric:tabular-nums;line-height:1.1}.tclock small{color:var(--mute)}
+.tbtns{justify-content:center}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.today{list-style:none;padding:0;margin:10px 0 0}.today li{margin:4px 0}.today .yes{color:var(--ok);font-weight:600}.today .not{color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;max-width:260px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--soft)}
+.cal i.part{background:color-mix(in srgb,var(--fire) 35%,var(--soft))}.cal i.ok{background:var(--fire)}.cal i.now{outline:2px solid var(--b);outline-offset:1px}
+.tblw{overflow-x:auto}table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rt th,.rt td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.rt th{font-size:13px;color:var(--mute);font-weight:600}
+.rt th:nth-child(2),.rt td:nth-child(2){text-align:left;white-space:normal}.rt tr.me td{background:var(--soft);font-weight:700}
+.ov{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:20px}.ov .card{max-width:380px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:10px;z-index:30;max-width:90vw}
 @media (max-width:760px){
   .layout{display:block}
   nav{position:fixed;inset:auto 0 0 0;top:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:6}
   nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;border:0!important;background:none!important}
   main{padding:16px 14px 96px}
   header .brand span{display:none}
+  .rt th,.rt td{padding:8px 5px}.rt th:nth-child(4),.rt td:nth-child(4){display:none}.rt td:nth-child(2) .mute{display:block}
 }
 </style>
 </head>
@@ -124,7 +138,16 @@ const I18N = {
     statement: 'Формулировка', explanation: 'Объяснение', example: 'Пример', related: 'Задачи по этой теореме', uses: 'Пригодится',
     source: 'Источник', your_answer: 'Твой ответ', check: 'Проверить', right: 'Верно! +{n} очков', right0: 'Верно!', wrong: 'Неверно, попробуй ещё',
     show_sol: 'Показать решение', solution: 'Решение', self_ok: 'Решил сам', self_no: 'Не решил', marked_ok: 'Отмечено: решено',
-    marked_no: 'Отмечено: не решено', level: 'Сложность', back: 'Назад', not_found: 'Не найдено', none: 'Ничего не найдено', solved_n: 'Решено: {n} из {m}'
+    marked_no: 'Отмечено: не решено', level: 'Сложность', back: 'Назад', not_found: 'Не найдено', none: 'Ничего не найдено', solved_n: 'Решено: {n} из {m}',
+    nav_timer: 'Таймер', tm_start: 'Старт', tm_pause: 'Пауза', tm_resume: 'Продолжить', tm_stop: 'Стоп и сохранить',
+    tm_ready: 'готов к старту', tm_running: 'идёт', tm_paused: 'пауза', tm_short: 'Сессия меньше минуты — не сохранена.',
+    tm_saved: 'Сохранено: {t}', tm_queued: 'Нет связи — сессия сохранится, когда появится интернет.',
+    tm_hint: 'Таймер считает время занятий: час = 10 очков рейтинга. Одна сессия — до 6 часов. Время можно ставить на паузу.',
+    tm_ask: 'Ты ещё тут?', tm_ask_text: 'Таймер идёт уже 2 часа. Нажми «Я здесь» в течение 5 минут, иначе он встанет на паузу.', tm_here: 'Я здесь',
+    tm_auto: 'Сессия дошла до 6 часов и сохранена.', tm_paused_auto: 'Ответа не было — таймер поставлен на паузу.',
+    st_best: 'лучший стрик: {n}', st_task: 'Решена задача', st_time: 'Таймер: {n} / 60 мин', st_today: 'Сегодня', st_done: 'День засчитан!', st_cal: 'Последние 5 недель',
+    rt_week: 'Неделя', rt_month: 'Месяц', rt_all: 'Всё время', rt_name: 'Участник', rt_solved: 'Задачи', rt_hours: 'Часы', rt_points: 'Очки',
+    rt_streak: 'Стрик', rt_empty: 'За этот период пока никто не набрал очков.', rt_rule: 'Задача — 10 × сложность, час таймера — 10 очков.'
   },
   en: {
     tagline: 'Olympiad number theory: theorems, problems, streak',
@@ -143,7 +166,16 @@ const I18N = {
     statement: 'Statement', explanation: 'Explanation', example: 'Example', related: 'Problems on this theorem', uses: 'Useful',
     source: 'Source', your_answer: 'Your answer', check: 'Check', right: 'Correct! +{n} points', right0: 'Correct!', wrong: 'Wrong, try again',
     show_sol: 'Show solution', solution: 'Solution', self_ok: 'Solved it', self_no: "Didn't solve", marked_ok: 'Marked: solved',
-    marked_no: 'Marked: not solved', level: 'Difficulty', back: 'Back', not_found: 'Not found', none: 'Nothing found', solved_n: 'Solved: {n} of {m}'
+    marked_no: 'Marked: not solved', level: 'Difficulty', back: 'Back', not_found: 'Not found', none: 'Nothing found', solved_n: 'Solved: {n} of {m}',
+    nav_timer: 'Timer', tm_start: 'Start', tm_pause: 'Pause', tm_resume: 'Resume', tm_stop: 'Stop and save',
+    tm_ready: 'ready to start', tm_running: 'running', tm_paused: 'paused', tm_short: 'Session shorter than a minute — not saved.',
+    tm_saved: 'Saved: {t}', tm_queued: 'No connection — the session will be saved when you are back online.',
+    tm_hint: 'The timer counts study time: one hour = 10 rating points. One session is up to 6 hours. You can pause it.',
+    tm_ask: 'Still there?', tm_ask_text: 'The timer has been running for 2 hours. Press “I am here” within 5 minutes or it will pause.', tm_here: 'I am here',
+    tm_auto: 'The session reached 6 hours and was saved.', tm_paused_auto: 'No answer — the timer was paused.',
+    st_best: 'best streak: {n}', st_task: 'Problem solved', st_time: 'Timer: {n} / 60 min', st_today: 'Today', st_done: 'Day counted!', st_cal: 'Last 5 weeks',
+    rt_week: 'Week', rt_month: 'Month', rt_all: 'All time', rt_name: 'Student', rt_solved: 'Problems', rt_hours: 'Hours', rt_points: 'Points',
+    rt_streak: 'Streak', rt_empty: 'Nobody has points for this period yet.', rt_rule: 'Problem — 10 × difficulty, timer hour — 10 points.'
   },
   kk: {
     tagline: 'Олимпиадалық сандар теориясы: теоремалар, есептер, стрик',
@@ -162,7 +194,16 @@ const I18N = {
     statement: 'Тұжырым', explanation: 'Түсіндірме', example: 'Мысал', related: 'Осы теорема бойынша есептер', uses: 'Керек болады',
     source: 'Дереккөз', your_answer: 'Жауабың', check: 'Тексеру', right: 'Дұрыс! +{n} ұпай', right0: 'Дұрыс!', wrong: 'Қате, тағы көр',
     show_sol: 'Шешімін көрсету', solution: 'Шешімі', self_ok: 'Өзім шығардым', self_no: 'Шығара алмадым', marked_ok: 'Белгіленді: шығарылды',
-    marked_no: 'Белгіленді: шығарылмады', level: 'Күрделілігі', back: 'Артқа', not_found: 'Табылмады', none: 'Ештеңе табылмады', solved_n: 'Шығарылды: {m}-нің {n}'
+    marked_no: 'Белгіленді: шығарылмады', level: 'Күрделілігі', back: 'Артқа', not_found: 'Табылмады', none: 'Ештеңе табылмады', solved_n: 'Шығарылды: {m}-нің {n}',
+    nav_timer: 'Таймер', tm_start: 'Бастау', tm_pause: 'Кідірту', tm_resume: 'Жалғастыру', tm_stop: 'Тоқтату және сақтау',
+    tm_ready: 'бастауға дайын', tm_running: 'жүріп тұр', tm_paused: 'кідіртілді', tm_short: 'Сессия бір минуттан қысқа — сақталмады.',
+    tm_saved: 'Сақталды: {t}', tm_queued: 'Байланыс жоқ — интернет пайда болғанда сессия сақталады.',
+    tm_hint: 'Таймер сабақ уақытын санайды: бір сағат = рейтингтің 10 ұпайы. Бір сессия — 6 сағатқа дейін. Кідіртуге болады.',
+    tm_ask: 'Әлі осындасың ба?', tm_ask_text: 'Таймер 2 сағаттан бері жүріп тұр. 5 минут ішінде «Мен осындамын» батырмасын бас, әйтпесе ол кідіртіледі.', tm_here: 'Мен осындамын',
+    tm_auto: 'Сессия 6 сағатқа жетіп, сақталды.', tm_paused_auto: 'Жауап болмады — таймер кідіртілді.',
+    st_best: 'ең ұзақ стрик: {n}', st_task: 'Есеп шығарылды', st_time: 'Таймер: {n} / 60 мин', st_today: 'Бүгін', st_done: 'Күн есептелді!', st_cal: 'Соңғы 5 апта',
+    rt_week: 'Апта', rt_month: 'Ай', rt_all: 'Барлық уақыт', rt_name: 'Қатысушы', rt_solved: 'Есептер', rt_hours: 'Сағат', rt_points: 'Ұпай',
+    rt_streak: 'Стрик', rt_empty: 'Бұл кезеңде әзірге ешкім ұпай жинамады.', rt_rule: 'Есеп — 10 × күрделілік, таймер сағаты — 10 ұпай.'
   }
 };
 let lang = (() => { try { const l = localStorage.getItem('km_lang'); return l in LANGS ? l : 'ru'; } catch { return 'ru'; } })();
@@ -228,26 +269,21 @@ function authView(mode = 'login') {
 }
 
 // ================== Оболочка и разделы ==================
-const TABS = [['home', 'π'], ['theory', '∑'], ['tasks', 'ℤ'], ['rating', '★'], ['profile', '◎']];
+const TABS = [['home', 'π'], ['theory', '∑'], ['tasks', 'ℤ'], ['timer', 'τ'], ['rating', '★'], ['profile', '◎']];
 function shell(tab, html) {
   $('#app').innerHTML = `<header><a class="brand" href="#home" aria-label="kuanysh-math"><i>p</i><span>kuanysh-math</span></a>
-    <span class="who">${esc(me.display_name)}${me.is_admin ? ` · <span class="mute">${esc(t('admin'))}</span>` : ''}</span>${langSelect()}</header>
+    <span class="who">${esc(me.display_name)}${me.is_admin ? ` · <span class="mute">${esc(t('admin'))}</span>` : ''}</span><a id="tmb" class="tmb" href="#timer" hidden>τ <span></span></a>${langSelect()}</header>
     <div class="layout"><nav>${TABS.map(([k, ic]) => `<a href="#${k}" class="${k === tab ? 'on' : ''}"><span>${ic}</span>${esc(t('nav_' + k))}</a>`).join('')}</nav>
     <main data-view="${tab}">${html}</main></div>`;
-  bindLang();
+  bindLang(); tmTick();
   const m = $('main'); renderMath(m); return m;
 }
-const soonCard = key => `<div class="card soon"><p class="serif" style="font-size:28px;margin:0 0 6px">a ≡ b (mod n)</p><p>${esc(t(key))}</p><p class="mute">${esc(t('soon'))}</p></div>`;
 const VIEWS = {
-  home: () => shell('home', `<h1>${esc(t('hello', { name: me.display_name }))}</h1>
-    <div class="grid">
-      <div class="card"><h3>${esc(t('streak'))}</h3><div class="streak"><b>0</b><span>${esc(t('days'))}</span></div><p class="mute" style="margin-bottom:0">${esc(t('streak_rule'))}</p></div>
-      <a class="card" href="#theory" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_theory'))}</h3><p class="mute">${esc(t('soon_theory'))}</p></a>
-      <a class="card" href="#tasks" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_tasks'))}</h3><p class="mute">${esc(t('soon_tasks'))}</p></a>
-    </div>`),
+  home: () => homeView(),
   theory: () => contentView('theory'),
   tasks: () => contentView('tasks'),
-  rating: () => shell('rating', `<h1>${esc(t('nav_rating'))}</h1>${soonCard('soon_rating')}`),
+  timer: () => timerView(),
+  rating: () => ratingView(),
   profile: () => {
     const m = shell('profile', `<h1>${esc(t('nav_profile'))}</h1><div class="card" style="max-width:440px">
       <p class="mute" style="margin-top:0">@${esc(me.username)}</p>
@@ -376,6 +412,146 @@ function problemPage(m, id) {
   renderMath(m);
 }
 
+// ================== Таймер ==================
+// Состояние идущей сессии — в localStorage (переживает перезагрузку): {start, acc, runFrom, end, check, ask}.
+// Готовая сессия уходит в finish_study; если нет сети — ждёт в очереди km_tq.
+const TM_ASK = 7200, TM_WAIT = 300, TM_MAX = 21600, TM_OLD = 29 * 3600;
+const lsj = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
+const tmKey = () => 'km_timer:' + me.id, tqKey = () => 'km_tq:' + me.id;
+const tmGet = () => (me ? lsj.get(tmKey()) : null), tmSet = s => lsj.set(tmKey(), s);
+const tmNow = (s, at = Date.now()) => (s ? s.acc + (s.runFrom ? Math.max(0, at - s.runFrom) / 1000 : 0) : 0);
+const pad2 = n => String(n).padStart(2, '0');
+const fmtT = sec => { sec = Math.floor(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60; return h ? `${h}:${pad2(m)}:${pad2(x)}` : `${m}:${pad2(x)}`; };
+function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+let tmTicker = null, tqBusy = false;
+function tmEnsure() { if (!tmTicker && tmGet()) { tmTicker = setInterval(tmTick, 1000); tmTick(); } }
+function tmStart() { const n = Date.now(); tmSet({ start: n, acc: 0, runFrom: n, end: null, check: n, ask: null }); tmEnsure(); }
+function tmPauseAt(s, at) { s.acc = tmNow(s, at); s.runFrom = null; s.end = at; s.ask = null; }
+function tmPause() { const s = tmGet(); if (s?.runFrom) { tmPauseAt(s, Date.now()); tmSet(s); } }
+function tmResume() { const s = tmGet(); if (s && !s.runFrom) { const n = Date.now(); s.runFrom = n; s.check = n; tmSet(s); } }
+async function tmFinish() {
+  const s = tmGet(); if (!s) return null;
+  lsj.del(tmKey());
+  const end = s.runFrom ? Date.now() : (s.end || Date.now()), sec = Math.floor(Math.min(tmNow(s, end), TM_MAX));
+  if (sec < 60) return { kind: 'short' };
+  lsj.set(tqKey(), [...(lsj.get(tqKey()) || []), { p_started: new Date(s.start).toISOString(), p_ended: new Date(end).toISOString(), p_seconds: sec }]);
+  return { kind: (await tmFlush()) ? 'saved' : 'queued', sec };
+}
+async function tmFlush() {
+  if (!me || tqBusy) return false;
+  const q = lsj.get(tqKey()) || []; if (!q.length) return true;
+  tqBusy = true; const left = [];
+  for (const job of q) {
+    const { error } = await sb.rpc('finish_study', job);
+    if (error && !/overlap|bad time|too short|too long|not authenticated/.test(error.message || '')) left.push(job);
+    else if (error) console.warn('сессия отклонена сервером', error.message, job);
+  }
+  left.length ? lsj.set(tqKey(), left) : lsj.del(tqKey());
+  tqBusy = false; return !left.length;
+}
+// Правила раз в секунду: «Ты ещё тут?» каждые 2 ч, без ответа 5 мин — пауза с момента вопроса; 6 ч — автостоп.
+function tmRules(s) {
+  const n = Date.now();
+  if (s.runFrom && s.ask && n - s.ask >= TM_WAIT * 1000) { tmPauseAt(s, s.ask); return { changed: true, msg: t('tm_paused_auto') }; }
+  if (tmNow(s, n) >= TM_MAX || (n - s.start) / 1000 >= TM_OLD) return { done: true };
+  if (s.runFrom && !s.ask && n - s.check >= TM_ASK * 1000) { s.ask = n; return { changed: true }; }
+  return {};
+}
+function tmTick() {
+  const s = tmGet(), b = $('#tmb');
+  if (!s) { if (b) b.hidden = true; clearInterval(tmTicker); tmTicker = null; $('#ask')?.remove(); return; }
+  const r = tmRules(s);
+  if (r.done) { tmFinish().then(res => { toast(t('tm_auto')); if (location.hash.startsWith('#timer')) timerView(res); tmTick(); }); return; }
+  if (r.changed) { tmSet(s); if (r.msg) toast(r.msg); if (location.hash.startsWith('#timer')) timerView(); }
+  if (b) { b.hidden = false; b.classList.toggle('pz', !s.runFrom); $('span', b).textContent = fmtT(tmNow(s)); }
+  const c = $('#tclock b'); if (c) c.textContent = fmtT(tmNow(s));
+  if (s.ask && s.runFrom && !$('#ask')) tmAskDialog();
+  if (!s.ask) $('#ask')?.remove();
+}
+function tmAskDialog() {
+  const d = document.createElement('div'); d.className = 'ov'; d.id = 'ask';
+  d.innerHTML = `<div class="card" role="dialog" aria-modal="true"><h2 style="margin-top:0">${esc(t('tm_ask'))}</h2><p class="mute">${esc(t('tm_ask_text'))}</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="ask-pause">${esc(t('tm_pause'))}</button><button class="btn" id="ask-yes">${esc(t('tm_here'))}</button></div></div>`;
+  document.body.append(d);
+  $('#ask-yes', d).onclick = () => { const s = tmGet(); if (s?.ask && Date.now() - s.ask < TM_WAIT * 1000) { s.ask = null; s.check = Date.now(); tmSet(s); } d.remove(); tmTick(); };
+  $('#ask-pause', d).onclick = () => { const s = tmGet(); if (s?.runFrom) { tmPauseAt(s, s.ask || Date.now()); tmSet(s); } d.remove(); tmTick(); if (location.hash.startsWith('#timer')) timerView(); };
+}
+const softStats = async () => { try { const { data, error } = await sb.rpc('my_stats'); return error ? null : data; } catch { return null; } };
+async function timerView(res) {
+  const s = tmGet();
+  const state = !s ? 'ready' : s.runFrom ? 'running' : 'paused';
+  const btns = { ready: `<button class="btn" id="tstart">${esc(t('tm_start'))}</button>`,
+    running: `<button class="btn ghost" id="tpause">${esc(t('tm_pause'))}</button><button class="btn" id="tstop">${esc(t('tm_stop'))}</button>`,
+    paused: `<button class="btn" id="tresume">${esc(t('tm_resume'))}</button><button class="btn ghost" id="tstop">${esc(t('tm_stop'))}</button>` }[state];
+  const msg = !res ? '' : res.kind === 'short' ? t('tm_short') : res.kind === 'queued' ? t('tm_queued') : t('tm_saved', { t: fmtT(res.sec) });
+  const m = shell('timer', `<h1>${esc(t('nav_timer'))}</h1>
+    <div class="card block"><div id="tclock" class="tclock"><b>${fmtT(tmNow(s))}</b><small>${esc(t('tm_' + state))}</small></div>
+      <div class="row tbtns">${btns}</div><p id="tmsg" class="${res?.kind === 'saved' ? 'ok' : 'mute'}" style="text-align:center;min-height:1.5em;margin-bottom:0">${esc(msg)}</p></div>
+    <div class="card block" id="tday"></div><p class="mute">${esc(t('tm_hint'))}</p>`);
+  const on = (id, f) => { const e = $(id, m); if (e) e.onclick = f; };
+  on('#tstart', () => { tmStart(); timerView(); });
+  on('#tpause', () => { tmPause(); timerView(); });
+  on('#tresume', () => { tmResume(); tmEnsure(); timerView(); });
+  on('#tstop', async () => { $('#tstop').disabled = true; const r = await tmFinish(); tmTick(); timerView(r); });
+  const st = await softStats(); const box = $('#tday');
+  if (st && box && location.hash.startsWith('#timer')) box.innerHTML = todayHtml(st);
+}
+
+// ================== Стрик ==================
+function todayHtml(st) {
+  const s = tmGet(), run = s && new Date(s.start).toLocaleDateString('sv', { timeZone: 'Asia/Almaty' }) === st.today ? tmNow(s) : 0;
+  const min = Math.floor((st.today_seconds + run) / 60), solved = st.today_solved > 0, done = solved && min >= 60;
+  return `<h3 style="margin-top:0">${esc(t('st_today'))}${done ? ` · <span class="ok">${esc(t('st_done'))}</span>` : ''}</h3>
+    <ul class="today"><li class="${solved ? 'yes' : 'not'}">${solved ? '✔' : '○'} ${esc(t('st_task'))}</li>
+    <li class="${min >= 60 ? 'yes' : 'not'}">${min >= 60 ? '✔' : '○'} ${esc(t('st_time', { n: Math.min(min, 60) }))}</li></ul>
+    <div class="bar"><i style="width:${Math.min(100, min / 60 * 100)}%"></i></div>`;
+}
+function calHtml(st) {
+  const by = Object.fromEntries((st.days || []).map(d => [d.d, d])), cells = [];
+  const base = new Date(st.today + 'T12:00:00Z');
+  for (let i = 34; i >= 0; i--) {
+    const d = new Date(base.getTime() - i * 864e5).toISOString().slice(0, 10), x = by[d];
+    const cls = x?.ok ? 'ok' : x && (x.solved || x.seconds) ? 'part' : '';
+    cells.push(`<i class="${cls}${i === 0 ? ' now' : ''}" title="${d}${x ? ` · ${x.solved} · ${Math.floor(x.seconds / 60)} min` : ''}"></i>`);
+  }
+  return `<div class="cal" aria-label="${esc(t('st_cal'))}">${cells.join('')}</div>`;
+}
+async function homeView() {
+  const m = shell('home', `<h1>${esc(t('hello', { name: me.display_name }))}</h1>
+    <div class="grid">
+      <div class="card" id="hstreak"><h3>${esc(t('streak'))}</h3><div class="streak"><b>…</b><span>${esc(t('days'))}</span></div><p class="mute" style="margin-bottom:0">${esc(t('streak_rule'))}</p></div>
+      <div class="card" id="htoday"></div>
+      <a class="card" href="#tasks" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_tasks'))}</h3><p class="mute">${esc(t('soon_tasks'))}</p></a>
+      <a class="card" href="#theory" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_theory'))}</h3><p class="mute">${esc(t('soon_theory'))}</p></a>
+    </div>`);
+  const st = await softStats();
+  if (!st || !$('#hstreak')) { const b = $('.streak b'); if (b) b.textContent = '0'; return m; }
+  $('#hstreak').innerHTML = `<h3>${esc(t('streak'))}</h3><div class="streak"><b>${st.streak}</b><span>${esc(t('days'))}<br><small class="mute">${esc(t('st_best', { n: st.best }))}</small></span></div>
+    ${calHtml(st)}<p class="mute" style="margin-bottom:0;font-size:14px">${esc(t('streak_rule'))}</p>`;
+  $('#htoday').innerHTML = todayHtml(st) + `<p style="margin-bottom:0"><a href="#timer">${esc(t('nav_timer'))} →</a></p>`;
+  return m;
+}
+
+// ================== Рейтинг ==================
+async function ratingView() {
+  const per = ['week', 'month', 'all'].includes(lsj.get('km_rper')) ? lsj.get('km_rper') : 'week';
+  const m = shell('rating', `<h1>${esc(t('nav_rating'))}</h1>
+    <div class="seg" style="max-width:420px">${['week', 'month', 'all'].map(k => `<button data-per="${k}" class="${k === per ? 'on' : ''}">${esc(t('rt_' + k))}</button>`).join('')}</div>
+    <p class="mute" style="font-size:14px">${esc(t('rt_rule'))}</p><div id="rtbl" class="card"><p class="mute">…</p></div>`);
+  $$('[data-per]', m).forEach(b => b.onclick = () => { lsj.set('km_rper', b.dataset.per); ratingView(); });
+  const { data, error } = await sb.rpc('leaderboard', { p_period: per });
+  const box = $('#rtbl'); if (!box) return m;
+  if (error) { box.innerHTML = `<p class="no">${esc(error.message)}</p>`; return m; }
+  if (!data?.length) { box.innerHTML = `<p class="mute">${esc(t('rt_empty'))}</p>`; return m; }
+  box.innerHTML = `<div class="tblw"><table class="rt"><thead><tr><th>#</th><th>${esc(t('rt_name'))}</th><th>${esc(t('rt_solved'))}</th><th>${esc(t('rt_hours'))}</th><th>${esc(t('rt_streak'))}</th><th>${esc(t('rt_points'))}</th></tr></thead><tbody>
+    ${data.map((r, i) => `<tr class="${r.user_id === me.id ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r.display_name)} <span class="mute" style="font-size:13px">${esc(t('grade_n', { n: r.grade }))}</span></td>
+      <td>${r.solved}</td><td>${(r.seconds / 3600).toFixed(1)}</td><td>${r.streak ? `🔥${r.streak}` : '—'}</td><td><b>${r.total}</b></td></tr>`).join('')}</tbody></table></div>`;
+  return m;
+}
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && me) { tmTick(); tmFlush(); } });
+addEventListener('online', () => { if (me) tmFlush(); });
+
 function route() {
   if (!me) return authView(authMode);
   const tab = location.hash.slice(1).split('?')[0];
@@ -390,6 +566,7 @@ async function boot() {
   const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
   if (error || !data) { await sb.auth.signOut(); me = null; return authView('login'); }
   me = data;
+  tmFlush(); tmEnsure();
   if (me.lang in LANGS && me.lang !== lang) { lang = me.lang; try { localStorage.setItem('km_lang', lang); } catch {} }
   document.documentElement.lang = lang;
   route();
