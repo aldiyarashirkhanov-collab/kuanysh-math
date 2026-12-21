@@ -84,6 +84,7 @@ end $$;
 drop trigger if exists solves_points on public.solves;
 create trigger solves_points before insert or update on public.solves
   for each row execute function public.solves_points();
+revoke execute on function public.solves_points() from public, anon, authenticated;
 
 -- 4. Дни по Алматы: сколько задач решено и сколько секунд таймера (сессия — ко дню начала).
 create or replace function public.km_days(p_user uuid default null)
