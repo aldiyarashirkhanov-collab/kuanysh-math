@@ -34,12 +34,14 @@ h1,h2,h3{line-height:1.15;margin:0 0 .45em;font-weight:650}
 h1{font-size:clamp(26px,5vw,38px)}h2{font-size:22px}h3{font-size:17px}
 .serif{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500}
 a{color:var(--b)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+textarea{resize:vertical;line-height:1.45}
 .btn{background:var(--b);color:var(--on-b);border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer}
 .btn:disabled{opacity:.55;cursor:default}.btn.full{width:100%}
 .btn.ghost{background:transparent;color:var(--b);border:1.5px solid var(--line)}
-input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
-input:focus,select:focus{outline:2px solid var(--b);outline-offset:1px;border-color:transparent}
+.btn.sm{padding:6px 12px;font-size:14px}.btn.danger{color:var(--bad)}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--b);outline-offset:1px;border-color:transparent}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .err{color:var(--bad);min-height:1.4em;margin-top:10px;font-size:15px}
@@ -96,7 +98,16 @@ h2.topic{margin:22px 0 10px}
 .rt th:nth-child(2),.rt td:nth-child(2){text-align:left;white-space:normal}.rt tr.me td{background:var(--soft);font-weight:700}
 .ov{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:20px}.ov .card{max-width:380px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:10px;z-index:30;max-width:90vw}
+.mob{display:none!important}
+.cdn{display:flex;gap:28px;flex-wrap:wrap}.cdn span{display:flex;align-items:baseline;gap:8px;color:var(--mute)}.cdn b{font-size:34px;color:var(--ink)}
+.fc h2{font-size:24px;margin:6px 0}
+.tag.hot{background:color-mix(in srgb,var(--fire) 18%,var(--soft));color:var(--fire)}.tag.now{background:var(--ok);color:#fff}
+details summary{cursor:pointer;font-weight:600;color:var(--mute)}
+.ait{flex-wrap:wrap}.ait b{overflow-wrap:anywhere}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.item .ic{width:24px;text-align:center;font:italic 500 20px Spectral,Georgia,serif;color:var(--b)}
 @media (max-width:760px){
+  nav a.nx{display:none}.mob{display:flex!important}
   .layout{display:block}
   nav{position:fixed;inset:auto 0 0 0;top:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:6}
   nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;border:0!important;background:none!important}
@@ -147,7 +158,8 @@ const I18N = {
     tm_auto: 'Сессия дошла до 6 часов и сохранена.', tm_paused_auto: 'Ответа не было — таймер поставлен на паузу.',
     st_best: 'лучший стрик: {n}', st_task: 'Решена задача', st_time: 'Таймер: {n} / 60 мин', st_today: 'Сегодня', st_done: 'День засчитан!', st_cal: 'Последние 5 недель',
     rt_week: 'Неделя', rt_month: 'Месяц', rt_all: 'Всё время', rt_name: 'Участник', rt_solved: 'Задачи', rt_hours: 'Часы', rt_points: 'Очки',
-    rt_streak: 'Стрик', rt_empty: 'За этот период пока никто не набрал очков.', rt_rule: 'Задача — 10 × сложность, час таймера — 10 очков.'
+    rt_streak: 'Стрик', rt_empty: 'За этот период пока никто не набрал очков.', rt_rule: 'Задача — 10 × сложность, час таймера — 10 очков.',
+    nav_cards: "Карточки", nav_olymp: "Олимпиады", nav_admin: "Админка", nav_more: "Ещё", cd_due: "к повторению", cd_new: "новых", cd_start: "Начать", cd_show: "Показать формулировку", cd_yes: "Вспомнил", cd_no: "Не вспомнил", cd_done: "На сегодня всё! Следующие карточки — завтра.", cd_empty: "Сейчас карточек нет — загляни завтра.", cd_hint: "Карточки по теоремам до твоего класса. «Вспомнил» — карточка вернётся через 1, 3, 7, 16 или 35 дней; «Не вспомнил» — повторишь её ещё раз сегодня. Новых — до 10 в день. Очков за карточки нет.", cd_left: "осталось {n}", cd_q: "Вспомни формулировку, потом проверь себя.", cd_open: "Открыть теорему", ol_add: "+ Добавить", ol_past: "Прошедшие ({n})", ol_in: "через {n} дн.", ol_now: "идёт сейчас", ol_reg: "регистрация до {d}", ol_reg_closed: "регистрация закрыта", ol_empty: "Ближайших олимпиад пока нет.", ol_title: "Название", ol_start: "Начало", ol_end: "Окончание (если дней несколько)", ol_regd: "Регистрация до", ol_url: "Ссылка (https://…)", ol_note: "Заметка", ol_del: "Удалить", ol_cancel: "Отмена", ol_edit: "Изменить", ol_e_title: "Напиши название (до 120 символов)", ol_e_start: "Укажи дату начала", ol_e_end: "Окончание не может быть раньше начала", ol_e_reg: "Регистрация должна закончиться не позже начала", ol_e_url: "Ссылка должна начинаться с https://", ol_e_note: "Заметка — до 300 символов", ol_sure: "Удалить «{t}»?", ol_hint: "Сроки олимпиад добавляют админы. Даты — по времени Алматы.", ad_new_p: "+ Задача", ad_new_t: "+ Теорема", ad_list: "Добавлено через админку", ad_empty: "Пока ничего не добавлено.", ad_id: "ID (латиница, цифры, дефис; пусто — создастся сам)", ad_topic: "Тема", ad_level: "Сложность (1–3)", ad_source: "Источник", ad_url: "Ссылка на источник (https://…)", ad_text: "Условие", ad_answer: "Ответ — число; несколько верных через |; пусто — задача на доказательство", ad_solution: "Решение", ad_theorems: "Теоремы (id через запятую)", ad_ttl: "Название", ad_statement: "Формулировка", ad_explain: "Объяснение", ad_example: "Пример", ad_preview: "Предпросмотр (ru)", ad_e_req: "Заполни по-русски: {f}", ad_e_id: "ID: 2–40 символов — латиница, цифры, дефис", ad_e_big: "Слишком длинный текст", ad_e_th: "Нет такой теоремы: {f}", ad_sure: "Удалить «{t}»?", ad_problem: "Задача", ad_theorem: "Теорема", ad_hint: "Формулы — в $…$ (KaTeX). Русский обязателен, английский и казахский — по желанию. Запись с тем же ID, что уже есть на сайте, заменит её.", ad_broken: "ошибка в записи — на сайте не показывается", ad_edit: "Изменить", ad_del: "Удалить", ad_cancel: "Отмена"
   },
   en: {
     tagline: 'Olympiad number theory: theorems, problems, streak',
@@ -175,7 +187,8 @@ const I18N = {
     tm_auto: 'The session reached 6 hours and was saved.', tm_paused_auto: 'No answer — the timer was paused.',
     st_best: 'best streak: {n}', st_task: 'Problem solved', st_time: 'Timer: {n} / 60 min', st_today: 'Today', st_done: 'Day counted!', st_cal: 'Last 5 weeks',
     rt_week: 'Week', rt_month: 'Month', rt_all: 'All time', rt_name: 'Student', rt_solved: 'Problems', rt_hours: 'Hours', rt_points: 'Points',
-    rt_streak: 'Streak', rt_empty: 'Nobody has points for this period yet.', rt_rule: 'Problem — 10 × difficulty, timer hour — 10 points.'
+    rt_streak: 'Streak', rt_empty: 'Nobody has points for this period yet.', rt_rule: 'Problem — 10 × difficulty, timer hour — 10 points.',
+    nav_cards: "Cards", nav_olymp: "Olympiads", nav_admin: "Admin panel", nav_more: "More", cd_due: "to review", cd_new: "new", cd_start: "Start", cd_show: "Show the statement", cd_yes: "Remembered", cd_no: "Didn't remember", cd_done: "All done for today! Next cards tomorrow.", cd_empty: "No cards right now — come back tomorrow.", cd_hint: "Cards for theorems up to your grade. “Remembered” brings a card back in 1, 3, 7, 16 or 35 days; “Didn’t remember” repeats it again today. Up to 10 new cards a day. Cards give no points.", cd_left: "{n} left", cd_q: "Recall the statement, then check yourself.", cd_open: "Open the theorem", ol_add: "+ Add", ol_past: "Past ({n})", ol_in: "in {n} days", ol_now: "happening now", ol_reg: "registration until {d}", ol_reg_closed: "registration closed", ol_empty: "No upcoming olympiads yet.", ol_title: "Title", ol_start: "Start", ol_end: "End (if several days)", ol_regd: "Registration until", ol_url: "Link (https://…)", ol_note: "Note", ol_del: "Delete", ol_cancel: "Cancel", ol_edit: "Edit", ol_e_title: "Enter a title (up to 120 characters)", ol_e_start: "Set the start date", ol_e_end: "The end cannot be before the start", ol_e_reg: "Registration must close no later than the start", ol_e_url: "The link must start with https://", ol_e_note: "Note — up to 300 characters", ol_sure: "Delete “{t}”?", ol_hint: "Admins add olympiad dates. Dates are in Almaty time.", ad_new_p: "+ Problem", ad_new_t: "+ Theorem", ad_list: "Added via the admin panel", ad_empty: "Nothing added yet.", ad_id: "ID (Latin letters, digits, hyphen; empty — generated)", ad_topic: "Topic", ad_level: "Difficulty (1–3)", ad_source: "Source", ad_url: "Source link (https://…)", ad_text: "Problem statement", ad_answer: "Answer — a number; several correct ones separated by |; empty — a proof problem", ad_solution: "Solution", ad_theorems: "Theorems (ids separated by commas)", ad_ttl: "Title", ad_statement: "Statement", ad_explain: "Explanation", ad_example: "Example", ad_preview: "Preview (ru)", ad_e_req: "Fill in Russian: {f}", ad_e_id: "ID: 2–40 characters — Latin letters, digits, hyphen", ad_e_big: "The text is too long", ad_e_th: "No such theorem: {f}", ad_sure: "Delete “{t}”?", ad_problem: "Problem", ad_theorem: "Theorem", ad_hint: "Formulas go in $…$ (KaTeX). Russian is required, English and Kazakh are optional. An item with the same ID as one on the site replaces it.", ad_broken: "broken record — not shown on the site", ad_edit: "Edit", ad_del: "Delete", ad_cancel: "Cancel"
   },
   kk: {
     tagline: 'Олимпиадалық сандар теориясы: теоремалар, есептер, стрик',
@@ -203,7 +216,8 @@ const I18N = {
     tm_auto: 'Сессия 6 сағатқа жетіп, сақталды.', tm_paused_auto: 'Жауап болмады — таймер кідіртілді.',
     st_best: 'ең ұзақ стрик: {n}', st_task: 'Есеп шығарылды', st_time: 'Таймер: {n} / 60 мин', st_today: 'Бүгін', st_done: 'Күн есептелді!', st_cal: 'Соңғы 5 апта',
     rt_week: 'Апта', rt_month: 'Ай', rt_all: 'Барлық уақыт', rt_name: 'Қатысушы', rt_solved: 'Есептер', rt_hours: 'Сағат', rt_points: 'Ұпай',
-    rt_streak: 'Стрик', rt_empty: 'Бұл кезеңде әзірге ешкім ұпай жинамады.', rt_rule: 'Есеп — 10 × күрделілік, таймер сағаты — 10 ұпай.'
+    rt_streak: 'Стрик', rt_empty: 'Бұл кезеңде әзірге ешкім ұпай жинамады.', rt_rule: 'Есеп — 10 × күрделілік, таймер сағаты — 10 ұпай.',
+    nav_cards: "Карточкалар", nav_olymp: "Олимпиадалар", nav_admin: "Админ панелі", nav_more: "Тағы", cd_due: "қайталау", cd_new: "жаңа", cd_start: "Бастау", cd_show: "Тұжырымды көрсету", cd_yes: "Есімде", cd_no: "Есімде жоқ", cd_done: "Бүгінге бітті! Келесі карточкалар — ертең.", cd_empty: "Қазір карточка жоқ — ертең кел.", cd_hint: "Сыныбыңа дейінгі теоремалар бойынша карточкалар. «Есімде» — карточка 1, 3, 7, 16 не 35 күннен кейін қайтады; «Есімде жоқ» — оны бүгін тағы қайталайсың. Күніне 10-ға дейін жаңа карточка. Карточкалар үшін ұпай берілмейді.", cd_left: "{n} қалды", cd_q: "Тұжырымды есіңе түсір, сосын өзіңді тексер.", cd_open: "Теореманы ашу", ol_add: "+ Қосу", ol_past: "Өткендер ({n})", ol_in: "{n} күннен кейін", ol_now: "қазір өтіп жатыр", ol_reg: "тіркелу: {d} дейін", ol_reg_closed: "тіркелу жабылды", ol_empty: "Жақын арада олимпиада жоқ.", ol_title: "Атауы", ol_start: "Басталуы", ol_end: "Аяқталуы (бірнеше күн болса)", ol_regd: "Тіркелудің соңғы күні", ol_url: "Сілтеме (https://…)", ol_note: "Ескертпе", ol_del: "Жою", ol_cancel: "Болдырмау", ol_edit: "Өзгерту", ol_e_title: "Атауын жаз (120 таңбаға дейін)", ol_e_start: "Басталу күнін көрсет", ol_e_end: "Аяқталуы басталуынан ерте болмайды", ol_e_reg: "Тіркелу басталудан кешікпей жабылуы керек", ol_e_url: "Сілтеме https:// деп басталуы керек", ol_e_note: "Ескертпе — 300 таңбаға дейін", ol_sure: "«{t}» жою керек пе?", ol_hint: "Олимпиада мерзімдерін админдер қосады. Күндер — Алматы уақытымен.", ad_new_p: "+ Есеп", ad_new_t: "+ Теорема", ad_list: "Админ панелі арқылы қосылғандар", ad_empty: "Әзірге ештеңе қосылмаған.", ad_id: "ID (латын әріптері, сандар, сызықша; бос болса — өзі жасалады)", ad_topic: "Тақырып", ad_level: "Күрделілігі (1–3)", ad_source: "Дереккөз", ad_url: "Дереккөз сілтемесі (https://…)", ad_text: "Есептің шарты", ad_answer: "Жауабы — сан; бірнеше дұрыс жауап | арқылы; бос — дәлелдеу есебі", ad_solution: "Шешімі", ad_theorems: "Теоремалар (id үтір арқылы)", ad_ttl: "Атауы", ad_statement: "Тұжырым", ad_explain: "Түсіндірме", ad_example: "Мысал", ad_preview: "Алдын ала қарау (ru)", ad_e_req: "Орысша толтыр: {f}", ad_e_id: "ID: 2–40 таңба — латын әріптері, сандар, сызықша", ad_e_big: "Мәтін тым ұзын", ad_e_th: "Мұндай теорема жоқ: {f}", ad_sure: "«{t}» жою керек пе?", ad_problem: "Есеп", ad_theorem: "Теорема", ad_hint: "Формулалар $…$ ішінде (KaTeX). Орысша міндетті, ағылшынша мен қазақша — қалауың бойынша. Сайттағыдай ID бар жазба оны ауыстырады.", ad_broken: "жазбада қате — сайтта көрсетілмейді", ad_edit: "Өзгерту", ad_del: "Жою", ad_cancel: "Болдырмау"
   }
 };
 let lang = (() => { try { const l = localStorage.getItem('km_lang'); return l in LANGS ? l : 'ru'; } catch { return 'ru'; } })();
@@ -269,11 +283,13 @@ function authView(mode = 'login') {
 }
 
 // ================== Оболочка и разделы ==================
-const TABS = [['home', 'π'], ['theory', '∑'], ['tasks', 'ℤ'], ['timer', 'τ'], ['rating', '★'], ['profile', '◎']];
+// nx — на телефоне прячется в «Ещё»; mob — только на телефоне
+const TABS = [['home', 'π'], ['theory', '∑'], ['tasks', 'ℤ'], ['cards', '◫', 'nx'], ['timer', 'τ'], ['rating', '★'], ['olymp', '⚑', 'nx'], ['profile', '◎', 'nx'], ['admin', '⚙', 'nx'], ['more', '⋯', 'mob']];
+const MORE = ['cards', 'olymp', 'profile', 'admin'];
 function shell(tab, html) {
   $('#app').innerHTML = `<header><a class="brand" href="#home" aria-label="kuanysh-math"><i>p</i><span>kuanysh-math</span></a>
     <span class="who">${esc(me.display_name)}${me.is_admin ? ` · <span class="mute">${esc(t('admin'))}</span>` : ''}</span><a id="tmb" class="tmb" href="#timer" hidden>τ <span></span></a>${langSelect()}</header>
-    <div class="layout"><nav>${TABS.map(([k, ic]) => `<a href="#${k}" class="${k === tab ? 'on' : ''}"><span>${ic}</span>${esc(t('nav_' + k))}</a>`).join('')}</nav>
+    <div class="layout"><nav>${TABS.filter(([k]) => k !== 'admin' || me.is_admin).map(([k, ic, c = '']) => `<a href="#${k}" class="${c}${k === tab || (k === 'more' && MORE.includes(tab)) ? ' on' : ''}"><span>${ic}</span>${esc(t('nav_' + k))}</a>`).join('')}</nav>
     <main data-view="${tab}">${html}</main></div>`;
   bindLang(); tmTick();
   const m = $('main'); renderMath(m); return m;
@@ -284,6 +300,10 @@ const VIEWS = {
   tasks: () => contentView('tasks'),
   timer: () => timerView(),
   rating: () => ratingView(),
+  cards: () => cardsView(),
+  olymp: () => olympView(),
+  more: () => moreView(),
+  admin: () => { if (me.is_admin) return adminView(); history.replaceState(null, '', '#home'); return homeView(); },
   profile: () => {
     const m = shell('profile', `<h1>${esc(t('nav_profile'))}</h1><div class="card" style="max-width:440px">
       <p class="mute" style="margin-top:0">@${esc(me.username)}</p>
@@ -307,8 +327,24 @@ let CONTENT = null, mySolves = null;
 async function loadContent() {
   if (CONTENT) return CONTENT;
   const get = async f => { const r = await fetch('content/' + f, { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); };
-  const [topics, theorems, problems] = await Promise.all(['topics.json', 'theorems.json', 'problems.json'].map(get));
+  const [topics, theorems, problems, extra] = await Promise.all([...['topics.json', 'theorems.json', 'problems.json'].map(get),
+    sb.from('content_extra').select('id,kind,data').then(r => r.data || [], () => [])]);
+  // Задачи и теоремы, добавленные админами: тот же id — замена, новый — в конец; битые записи пропускаются.
+  for (const r of extra) {
+    if (!okExtra(r, topics)) continue;
+    const arr = r.kind === 'problem' ? problems : theorems, item = { ...r.data, id: r.id }, i = arr.findIndex(x => x.id === r.id);
+    i >= 0 ? arr[i] = item : arr.push(item);
+  }
   return CONTENT = { topics, theorems, problems };
+}
+function okExtra(r, topics) {
+  const d = r?.data;
+  if (!d || typeof d !== 'object' || !/^[a-z0-9-]{2,40}$/.test(r.id || '')) return false;
+  const ok = Number.isInteger(d.grade) && d.grade >= 7 && d.grade <= 11 && topics.some(x => x.id === d.topic);
+  const txt = o => !!o && typeof o === 'object' && typeof o.ru === 'string' && o.ru.trim() !== '';
+  if (r.kind === 'problem') return ok && [1, 2, 3].includes(d.level) && txt(d.text) && (!d.url || /^https:\/\//.test(d.url)) && (d.theorems == null || Array.isArray(d.theorems));
+  if (r.kind === 'theorem') return ok && txt(d.title) && txt(d.statement) && txt(d.explain);
+  return false;
 }
 async function loadSolves() {
   if (mySolves) return mySolves;
@@ -388,7 +424,7 @@ function problemPage(m, id) {
   m.innerHTML = `<a href="#tasks">← ${esc(t('back'))}</a>
     <p style="margin-top:10px"><span class="tag">${esc(topicName(p.topic))}</span><span class="tag">${esc(t('grade_n', { n: p.grade }))}</span>${lvl(p.level)}</p>
     <div class="card block"><div class="task-text">${esc(tx(p.text))}</div>
-      <p class="mute" style="margin-bottom:0;font-size:14px">${esc(t('source'))}: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a></p></div>
+      <p class="mute" style="margin-bottom:0;font-size:14px">${p.source || p.url ? `${esc(t('source'))}: ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source || p.url)}</a>` : esc(p.source)}` : ''}</p></div>
     ${hasAns ? `<div class="card block"><label for="ans" style="margin-top:0">${esc(t('your_answer'))}</label><div class="ansrow"><input id="ans" inputmode="decimal" autocomplete="off"><button class="btn" id="check">${esc(t('check'))}</button></div><div id="verdict" class="err" style="color:inherit"></div></div>` : ''}
     <div class="row block"><button class="btn ghost" id="show">${esc(t('show_sol'))}</button>
       ${hasAns ? '' : `<button class="btn" id="self-ok">${esc(t('self_ok'))}</button><button class="btn ghost" id="self-no">${esc(t('self_no'))}</button>`}<span id="mark" class="mute"></span></div>
@@ -549,6 +585,205 @@ async function ratingView() {
       <td>${r.solved}</td><td>${(r.seconds / 3600).toFixed(1)}</td><td>${r.streak ? `🔥${r.streak}` : '—'}</td><td><b>${r.total}</b></td></tr>`).join('')}</tbody></table></div>`;
   return m;
 }
+// ================== Карточки теорем (интервальное повторение) ==================
+// Коробки 1..5: «Вспомнил» → следующая коробка, вернётся через 1/3/7/16/35 дней; «Не вспомнил» → коробка 1, ещё раз в этой же сессии.
+const CD_INT = [1, 3, 7, 16, 35], CD_NEW = 10;
+const almaty = (ms = Date.now()) => new Date(ms).toLocaleDateString('sv', { timeZone: 'Asia/Almaty' });
+const addDays = (d, n) => new Date(new Date(d + 'T12:00:00Z').getTime() + n * 864e5).toISOString().slice(0, 10);
+const loadErr = (m, title, e) => { m.innerHTML = `<h1>${esc(title)}</h1><div class="card"><p class="no">${esc(t('load_err'))}</p><p class="mute">${esc(e?.message || e)}</p></div>`; };
+async function cardsView() {
+  const m = shell('cards', `<h1>${esc(t('nav_cards'))}</h1><p class="mute">…</p>`);
+  let rows;
+  try {
+    await loadContent();
+    const { data, error } = await sb.from('card_reviews').select('theorem_id,box,due,reviews').eq('user_id', me.id);
+    if (error) throw error; rows = data || [];
+  } catch (e) { return loadErr(m, t('nav_cards'), e); }
+  if (!location.hash.startsWith('#cards')) return;
+  const today = almaty(), by = Object.fromEntries(rows.map(r => [r.theorem_id, r]));
+  const pool = CONTENT.theorems.filter(x => x.grade <= (me.grade || 11));
+  const due = pool.filter(x => by[x.id] && by[x.id].due <= today).sort((a, b) => (by[a.id].due > by[b.id].due) - (by[a.id].due < by[b.id].due));
+  const nk = 'km_cnew:' + me.id, used = () => (lsj.get(nk)?.d === today ? lsj.get(nk).n : 0);
+  const fresh = pool.filter(x => !by[x.id]).slice(0, Math.max(0, CD_NEW - used()));
+  const q = [...due.map(th => ({ th })), ...fresh.map(th => ({ th, isNew: true }))];
+  const head = `<h1>${esc(t('nav_cards'))}</h1>`;
+  if (!q.length) { m.innerHTML = `${head}<div class="card"><p style="margin:0">${esc(t('cd_empty'))}</p></div><p class="mute">${esc(t('cd_hint'))}</p>`; return; }
+  m.innerHTML = `${head}<div class="card"><div class="cdn"><span><b id="cdue">${due.length}</b>${esc(t('cd_due'))}</span><span><b id="cnew">${fresh.length}</b>${esc(t('cd_new'))}</span></div>
+    <button class="btn" id="cstart" style="margin-top:14px">${esc(t('cd_start'))}</button></div><p class="mute">${esc(t('cd_hint'))}</p>`;
+  $('#cstart', m).onclick = () => show();
+  function show() {
+    if (!q.length) { m.innerHTML = `${head}<div class="card" id="cdone"><h2 style="margin:0" class="ok">✔ ${esc(t('cd_done'))}</h2></div>`; return; }
+    const th = q[0].th;
+    m.innerHTML = `${head}<div class="card fc"><p class="mute" style="margin-top:0"><span class="tag">${esc(topicName(th.topic))}</span><span class="tag">${esc(t('grade_n', { n: th.grade }))}</span>${esc(t('cd_left', { n: q.length }))}</p>
+      <h2>${esc(tx(th.title))}</h2><p class="mute" id="cq">${esc(t('cd_q'))}</p>
+      <div id="cback" hidden><div class="stmt">${esc(tx(th.statement))}</div><p><a href="#theory?id=${encodeURIComponent(th.id)}">${esc(t('cd_open'))} →</a></p></div>
+      <div class="row" style="margin-top:16px"><button class="btn" id="cflip">${esc(t('cd_show'))}</button>
+        <span class="row" id="cans" hidden><button class="btn ghost" id="cno">${esc(t('cd_no'))}</button><button class="btn" id="cyes">${esc(t('cd_yes'))}</button></span></div>
+      <div class="err" id="cerr"></div></div>`;
+    renderMath(m);
+    $('#cflip', m).onclick = () => { $('#cback').hidden = false; $('#cans').hidden = false; $('#cflip').hidden = true; $('#cq').hidden = true; };
+    $('#cyes', m).onclick = () => answer(true);
+    $('#cno', m).onclick = () => answer(false);
+  }
+  async function answer(yes) {
+    const it = q[0], id = it.th.id, old = by[id] || { box: 0, reviews: 0 };
+    let box = 1, d = today;
+    if (yes) { box = it.failed || it.isNew ? 1 : Math.min(old.box + 1, 5); d = addDays(today, CD_INT[box - 1]); }
+    $$('#cans button').forEach(b => b.disabled = true);
+    const row = { user_id: me.id, theorem_id: id, box, due: d, reviews: (old.reviews || 0) + 1, updated_at: new Date().toISOString() };
+    const { error } = await sb.from('card_reviews').upsert(row, { onConflict: 'user_id,theorem_id' });
+    if (error) { $('#cerr').textContent = error.message; $$('#cans button').forEach(b => b.disabled = false); return; }
+    by[id] = row; q.shift();
+    if (it.isNew) { lsj.set(nk, { d: today, n: used() + 1 }); it.isNew = false; }
+    if (!yes) { it.failed = true; q.push(it); }
+    if (location.hash.startsWith('#cards')) show();
+  }
+}
+
+// ================== Календарь олимпиад ==================
+const LOCALE = { ru: 'ru-RU', en: 'en-GB', kk: 'kk-KZ' };
+const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayDiff = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+async function olympView(form) {
+  const m = shell('olymp', `<h1>${esc(t('nav_olymp'))}</h1><p class="mute">…</p>`);
+  const { data, error } = await sb.from('olympiads').select('*').order('starts_on', { ascending: true });
+  if (!location.hash.startsWith('#olymp')) return;
+  if (error) return loadErr(m, t('nav_olymp'), error);
+  const today = almaty(), all = data || [];
+  const last = o => o.ends_on || o.starts_on, up = all.filter(o => last(o) >= today), past = all.filter(o => last(o) < today).reverse();
+  const item = o => {
+    const n = dayDiff(o.starts_on, today);
+    const when = n > 0 ? `<span class="tag hot">${esc(t('ol_in', { n }))}</span>` : last(o) >= today ? `<span class="tag now">${esc(t('ol_now'))}</span>` : '';
+    const reg = !o.reg_deadline || last(o) < today ? '' : o.reg_deadline >= today ? `<span class="tag">${esc(t('ol_reg', { d: fmtD(o.reg_deadline) }))}</span>` : `<span class="tag">${esc(t('ol_reg_closed'))}</span>`;
+    return `<div class="card ol" data-o="${o.id}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(o.title)}</b>${me.is_admin ? `<button class="btn ghost sm" data-oe="${o.id}">${esc(t('ol_edit'))}</button>` : ''}</div>
+      <div class="mute">${esc(fmtD(o.starts_on))}${o.ends_on && o.ends_on !== o.starts_on ? ' — ' + esc(fmtD(o.ends_on)) : ''}</div>
+      <div style="margin-top:6px">${when}${reg}</div>${o.note ? `<p style="margin:6px 0 0">${esc(o.note)}</p>` : ''}${o.url ? `<p style="margin:6px 0 0"><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></p>` : ''}</div>`;
+  };
+  const f = form || null, v = k => esc(f?.[k] ?? '');
+  const formHtml = !f ? '' : `<div class="card block" id="ofrm">
+    <label for="of-title" style="margin-top:0">${esc(t('ol_title'))}</label><input id="of-title" maxlength="120" value="${v('title')}">
+    <div class="g3"><div><label for="of-start">${esc(t('ol_start'))}</label><input id="of-start" type="date" value="${v('starts_on')}"></div>
+      <div><label for="of-end">${esc(t('ol_end'))}</label><input id="of-end" type="date" value="${v('ends_on')}"></div>
+      <div><label for="of-reg">${esc(t('ol_regd'))}</label><input id="of-reg" type="date" value="${v('reg_deadline')}"></div></div>
+    <label for="of-url">${esc(t('ol_url'))}</label><input id="of-url" type="url" value="${v('url')}">
+    <label for="of-note">${esc(t('ol_note'))}</label><input id="of-note" maxlength="300" value="${v('note')}">
+    <div class="row" style="margin-top:14px"><button class="btn" id="of-save">${esc(t('save'))}</button><button class="btn ghost" id="of-cancel">${esc(t('ol_cancel'))}</button>
+      ${f.id ? `<button class="btn ghost danger" id="of-del">${esc(t('ol_del'))}</button>` : ''}</div><div class="err" id="of-err"></div></div>`;
+  m.innerHTML = `<h1>${esc(t('nav_olymp'))}</h1>${me.is_admin && !f ? `<p><button class="btn" id="oadd">${esc(t('ol_add'))}</button></p>` : ''}${formHtml}
+    ${up.length ? `<div class="list">${up.map(item).join('')}</div>` : `<div class="card"><p style="margin:0" class="mute">${esc(t('ol_empty'))}</p></div>`}
+    ${past.length ? `<details class="block" style="margin-top:18px"><summary>${esc(t('ol_past', { n: past.length }))}</summary><div class="list" style="margin-top:10px">${past.map(item).join('')}</div></details>` : ''}
+    <p class="mute" style="font-size:14px">${esc(t('ol_hint'))}</p>`;
+  $('#oadd', m)?.addEventListener('click', () => olympView({}));
+  $$('[data-oe]', m).forEach(b => b.onclick = () => olympView(all.find(o => String(o.id) === b.dataset.oe)));
+  if (!f) return m;
+  $('#of-title', m).focus();
+  $('#of-cancel', m).onclick = () => olympView();
+  $('#of-del', m)?.addEventListener('click', async () => {
+    if (!confirm(t('ol_sure', { t: f.title }))) return;
+    const { error } = await sb.from('olympiads').delete().eq('id', f.id);
+    if (error) { $('#of-err').textContent = error.message; return; }
+    olympView();
+  });
+  $('#of-save', m).onclick = async () => {
+    const g = id => $(id).value.trim(), err = $('#of-err');
+    const row = { title: g('#of-title'), starts_on: g('#of-start'), ends_on: g('#of-end') || null, reg_deadline: g('#of-reg') || null, url: g('#of-url') || null, note: g('#of-note') || null };
+    const bad = !row.title || row.title.length > 120 ? 'ol_e_title' : !row.starts_on ? 'ol_e_start' : row.ends_on && row.ends_on < row.starts_on ? 'ol_e_end'
+      : row.reg_deadline && row.reg_deadline > row.starts_on ? 'ol_e_reg' : row.url && !/^https:\/\/\S+$/.test(row.url) ? 'ol_e_url' : row.note && row.note.length > 300 ? 'ol_e_note' : '';
+    if (bad) { err.textContent = t(bad); return; }
+    $('#of-save').disabled = true;
+    const { error } = f.id ? await sb.from('olympiads').update(row).eq('id', f.id) : await sb.from('olympiads').insert(row);
+    if (error) { err.textContent = error.message; $('#of-save').disabled = false; return; }
+    olympView();
+  };
+  return m;
+}
+
+// ================== «Ещё» (телефон) и админка ==================
+function moreView() {
+  return shell('more', `<h1>${esc(t('nav_more'))}</h1><div class="list">${TABS.filter(x => MORE.includes(x[0]) && (x[0] !== 'admin' || me.is_admin))
+    .map(([k, ic]) => `<a class="card item" href="#${k}"><span class="ic">${ic}</span><b>${esc(t('nav_' + k))}</b></a>`).join('')}</div>`);
+}
+const L3 = ['ru', 'en', 'kk'];
+const AD_FIELDS = { problem: [['text', 'ad_text', 4], ['solution', 'ad_solution', 6]], theorem: [['title', 'ad_ttl', 0], ['statement', 'ad_statement', 3], ['explain', 'ad_explain', 6], ['example', 'ad_example', 3]] };
+async function adminView(form) {
+  const m = shell('admin', `<h1>${esc(t('nav_admin'))}</h1><p class="mute">…</p>`);
+  let rows;
+  try {
+    await loadContent();
+    const { data, error } = await sb.from('content_extra').select('id,kind,data,updated_at').order('updated_at', { ascending: false });
+    if (error) throw error; rows = data || [];
+  } catch (e) { return loadErr(m, t('nav_admin'), e); }
+  if (!location.hash.startsWith('#admin')) return;
+  const name = r => tx(r.data?.title) || tx(r.data?.text).slice(0, 90) || r.id;
+  const list = rows.length ? `<div class="list">${rows.map(r => `<div class="card item ait"><span style="flex:1 1 260px"><span class="tag">${esc(t(r.kind === 'problem' ? 'ad_problem' : 'ad_theorem'))}</span><b>${esc(name(r))}</b>
+      <br><span class="mute" style="font-size:13px">${esc(r.id)}${okExtra(r, CONTENT.topics) ? '' : ` · <span class="no">${esc(t('ad_broken'))}</span>`}</span></span>
+      <span class="row" style="flex-wrap:nowrap">${okExtra(r, CONTENT.topics) ? `<a class="btn ghost sm" href="#${r.kind === 'problem' ? 'tasks' : 'theory'}?id=${encodeURIComponent(r.id)}">↗</a>` : ''}
+      <button class="btn ghost sm" data-aed="${esc(r.id)}">${esc(t('ad_edit'))}</button><button class="btn ghost sm danger" data-adel="${esc(r.id)}">${esc(t('ad_del'))}</button></span></div>`).join('')}</div>`
+    : `<p class="mute">${esc(t('ad_empty'))}</p>`;
+  m.innerHTML = `<h1>${esc(t('nav_admin'))}</h1><div class="row block"><button class="btn" id="anp">${esc(t('ad_new_p'))}</button><button class="btn" id="ant">${esc(t('ad_new_t'))}</button></div>
+    <div id="afbox">${form ? adminForm(form) : ''}</div><h2 class="topic">${esc(t('ad_list'))}</h2>${list}`;
+  $('#anp', m).onclick = () => adminView({ kind: 'problem' });
+  $('#ant', m).onclick = () => adminView({ kind: 'theorem' });
+  $$('[data-aed]', m).forEach(b => b.onclick = () => { const r = rows.find(x => x.id === b.dataset.aed); adminView({ kind: r.kind, id: r.id, data: r.data || {} }); });
+  $$('[data-adel]', m).forEach(b => b.onclick = async () => {
+    const r = rows.find(x => x.id === b.dataset.adel);
+    if (!confirm(t('ad_sure', { t: name(r) }))) return;
+    const { error } = await sb.from('content_extra').delete().eq('id', r.id);
+    if (error) return toast(error.message);
+    CONTENT = null; adminView();
+  });
+  renderMath($('.list', m) || m);
+  if (form) bindAdminForm(form);
+  return m;
+}
+function adminForm(f) {
+  const d = f.data || {}, k = f.kind, sel = (id, opts, cur) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const ml = ([key, label, rows]) => L3.map(l => `<label for="af-${key}-${l}">${esc(t(label))} · ${l}</label>${rows ? `<textarea id="af-${key}-${l}" rows="${rows}">${esc(d[key]?.[l] || '')}</textarea>` : `<input id="af-${key}-${l}" value="${esc(d[key]?.[l] || '')}">`}`).join('');
+  return `<div class="card block" id="afrm"><h2 style="margin-top:0">${esc(t(k === 'problem' ? 'ad_problem' : 'ad_theorem'))}${f.id ? ' · ' + esc(f.id) : ''}</h2>
+    <p class="mute" style="font-size:14px;margin-top:0">${esc(t('ad_hint'))}</p>
+    <label for="af-id">${esc(t('ad_id'))}</label><input id="af-id" value="${esc(f.id || '')}" ${f.id ? 'disabled' : ''} autocapitalize="none" spellcheck="false">
+    <div class="g3"><div><label for="af-topic">${esc(t('ad_topic'))}</label>${sel('af-topic', CONTENT.topics.map(x => [x.id, tx(x.title)]), d.topic)}</div>
+      <div><label for="af-grade">${esc(t('grade'))}</label>${sel('af-grade', [7, 8, 9, 10, 11].map(n => [n, t('grade_n', { n })]), d.grade ?? me.grade ?? 7)}</div>
+      ${k === 'problem' ? `<div><label for="af-level">${esc(t('ad_level'))}</label>${sel('af-level', [[1, '●○○'], [2, '●●○'], [3, '●●●']], d.level ?? 1)}</div>` : ''}</div>
+    ${k === 'problem' ? `<label for="af-source">${esc(t('ad_source'))}</label><input id="af-source" maxlength="200" value="${esc(d.source || '')}">
+      <label for="af-url">${esc(t('ad_url'))}</label><input id="af-url" type="url" value="${esc(d.url || '')}">` : ''}
+    ${ml(AD_FIELDS[k][0])}
+    <div class="block" style="margin-top:12px"><h3>${esc(t('ad_preview'))}</h3><div class="stmt sol" id="af-prev"></div></div>
+    ${k === 'problem' ? `<label for="af-answer">${esc(t('ad_answer'))}</label><input id="af-answer" value="${esc(d.answer ?? '')}">` : ''}
+    ${AD_FIELDS[k].slice(1).map(ml).join('')}
+    ${k === 'problem' ? `<label for="af-theorems">${esc(t('ad_theorems'))}</label><input id="af-theorems" value="${esc((d.theorems || []).join(', '))}" autocapitalize="none" spellcheck="false">` : ''}
+    <div class="row" style="margin-top:16px"><button class="btn" id="af-save">${esc(t('save'))}</button><button class="btn ghost" id="af-cancel">${esc(t('ad_cancel'))}</button></div>
+    <div class="err" id="af-err" role="alert"></div></div>`;
+}
+function bindAdminForm(f) {
+  const k = f.kind, main1 = AD_FIELDS[k][0][0], val = id => ($('#' + id)?.value || '').trim();
+  const prev = () => { const p = $('#af-prev'); p.textContent = val(`af-${main1}-ru`); renderMath(p); };
+  $(`#af-${main1}-ru`).addEventListener('input', prev); prev();
+  $('#af-cancel').onclick = () => adminView();
+  $('#af-save').onclick = async () => {
+    const err = $('#af-err'), ml = key => { const o = {}; for (const l of L3) { const v = val(`af-${key}-${l}`); if (v) o[l] = v; } return o; };
+    const id = f.id || val('af-id').toLowerCase() || `${k[0]}-${Date.now().toString(36)}`;
+    const d = { topic: val('af-topic'), grade: Number(val('af-grade')) };
+    for (const [key] of AD_FIELDS[k]) { const o = ml(key); if (Object.keys(o).length) d[key] = o; }
+    const need = k === 'problem' ? [['text', 'ad_text']] : [['title', 'ad_ttl'], ['statement', 'ad_statement'], ['explain', 'ad_explain']];
+    const miss = need.filter(([key]) => !d[key]?.ru).map(([, l]) => t(l));
+    if (k === 'problem') {
+      Object.assign(d, { level: Number(val('af-level')), source: val('af-source'), url: val('af-url'), answer: val('af-answer') || null,
+        theorems: val('af-theorems').split(/[\s,]+/).filter(Boolean) });
+      if (!d.solution) d.solution = {};
+    }
+    const unknown = (d.theorems || []).filter(x => !CONTENT.theorems.some(y => y.id === x));
+    const bad = !/^[a-z0-9-]{2,40}$/.test(id) ? t('ad_e_id') : miss.length ? t('ad_e_req', { f: miss.join(', ') })
+      : d.url && !/^https:\/\/\S+$/.test(d.url) ? t('ol_e_url') : unknown.length ? t('ad_e_th', { f: unknown.join(', ') })
+      : JSON.stringify(d).length > 19000 ? t('ad_e_big') : '';
+    if (bad) { err.textContent = bad; return; }
+    $('#af-save').disabled = true;
+    const { error } = await sb.from('content_extra').upsert({ id, kind: k, data: d, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+    if (error) { err.textContent = error.message; $('#af-save').disabled = false; return; }
+    CONTENT = null; toast(t('saved')); adminView();
+  };
+}
+
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && me) { tmTick(); tmFlush(); } });
 addEventListener('online', () => { if (me) tmFlush(); });
 

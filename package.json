@@ -2,7 +2,7 @@
   "name": "kuanysh-math",
   "private": true,
   "scripts": {
-    "test": "node test/content.test.js && node test/stage1.test.js && node test/stage2.test.js && node test/vendor.test.js && node test/stage3.test.js"
+    "test": "node test/content.test.js && node test/stage1.test.js && node test/stage2.test.js && node test/vendor.test.js && node test/stage3.test.js && node test/stage4.test.js"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.1",
