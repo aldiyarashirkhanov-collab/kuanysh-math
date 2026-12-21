@@ -24,7 +24,10 @@ for (const t of theorems) {
   if (!TIDS.has(t.topic)) bad(`${t.id}: нет темы ${t.topic}`);
   if (!(t.grade >= 7 && t.grade <= 11)) bad(`${t.id}: класс ${t.grade}`);
   for (const k of ['title', 'statement', 'explain', 'example']) text(t[k], `${t.id}.${k}`);
+  for (const k of ['proof', 'mistake', 'uses']) text(t[k], `${t.id}.${k}`, ['ru']);
+  if (t.proof && t.proof.ru && t.proof.ru.split('\n').length < 2) bad(`${t.id}.proof: меньше двух шагов`);
 }
+if (theorems.length < 80) bad(`теорем ${theorems.length} < 80`);
 for (const p of problems) {
   if (ids.has(p.id)) bad(`дубль id ${p.id}`); ids.add(p.id);
   if (!TIDS.has(p.topic)) bad(`${p.id}: нет темы ${p.topic}`);
