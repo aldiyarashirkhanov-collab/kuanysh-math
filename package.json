@@ -2,7 +2,7 @@
   "name": "kuanysh-math",
   "private": true,
   "scripts": {
-    "test": "node test/content.test.js && node test/stage1.test.js && node test/stage2.test.js && node test/vendor.test.js && node test/stage3.test.js && node test/stage4.test.js"
+    "test": "node test/content.test.js && node test/stage1.test.js && node test/stage2.test.js && node test/vendor.test.js && node test/stage3.test.js && node test/stage4.test.js && node test/stage5.test.js && (if command -v deno >/dev/null; then AI_NO_SERVE=1 deno run -A test/ai-function.test.ts; else echo 'deno не найден — test/ai-function.test.ts пропущен'; fi)"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.1",

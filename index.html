@@ -104,6 +104,9 @@ h2.topic{margin:22px 0 10px}
 .tag.hot{background:color-mix(in srgb,var(--fire) 18%,var(--soft));color:var(--fire)}.tag.now{background:var(--ok);color:#fff}
 details summary{cursor:pointer;font-weight:600;color:var(--mute)}
 .ait{flex-wrap:wrap}.ait b{overflow-wrap:anywhere}
+.aiout{margin-top:12px}.aiout>div{padding:12px 14px;border-radius:10px;background:var(--soft);margin-top:8px}.aiout ul,.aiout ol{margin:4px 0;padding-left:22px}.aiout p{margin:0 0 6px}
+.ailog{display:flex;flex-direction:column;gap:8px;margin:10px 0}.ailog .me{align-self:flex-end;background:var(--b);color:var(--on-b);padding:8px 12px;border-radius:12px 12px 2px 12px;max-width:85%}
+.ailog .ai{background:var(--soft);padding:10px 12px;border-radius:12px 12px 12px 2px;max-width:95%}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
 .item .ic{width:24px;text-align:center;font:italic 500 20px Spectral,Georgia,serif;color:var(--b)}
 @media (max-width:760px){
@@ -159,7 +162,8 @@ const I18N = {
     st_best: 'лучший стрик: {n}', st_task: 'Решена задача', st_time: 'Таймер: {n} / 60 мин', st_today: 'Сегодня', st_done: 'День засчитан!', st_cal: 'Последние 5 недель',
     rt_week: 'Неделя', rt_month: 'Месяц', rt_all: 'Всё время', rt_name: 'Участник', rt_solved: 'Задачи', rt_hours: 'Часы', rt_points: 'Очки',
     rt_streak: 'Стрик', rt_empty: 'За этот период пока никто не набрал очков.', rt_rule: 'Задача — 10 × сложность, час таймера — 10 очков.',
-    nav_cards: "Карточки", nav_olymp: "Олимпиады", nav_admin: "Админка", nav_more: "Ещё", cd_due: "к повторению", cd_new: "новых", cd_start: "Начать", cd_show: "Показать формулировку", cd_yes: "Вспомнил", cd_no: "Не вспомнил", cd_done: "На сегодня всё! Следующие карточки — завтра.", cd_empty: "Сейчас карточек нет — загляни завтра.", cd_hint: "Карточки по теоремам до твоего класса. «Вспомнил» — карточка вернётся через 1, 3, 7, 16 или 35 дней; «Не вспомнил» — повторишь её ещё раз сегодня. Новых — до 10 в день. Очков за карточки нет.", cd_left: "осталось {n}", cd_q: "Вспомни формулировку, потом проверь себя.", cd_open: "Открыть теорему", ol_add: "+ Добавить", ol_past: "Прошедшие ({n})", ol_in: "через {n} дн.", ol_now: "идёт сейчас", ol_reg: "регистрация до {d}", ol_reg_closed: "регистрация закрыта", ol_empty: "Ближайших олимпиад пока нет.", ol_title: "Название", ol_start: "Начало", ol_end: "Окончание (если дней несколько)", ol_regd: "Регистрация до", ol_url: "Ссылка (https://…)", ol_note: "Заметка", ol_del: "Удалить", ol_cancel: "Отмена", ol_edit: "Изменить", ol_e_title: "Напиши название (до 120 символов)", ol_e_start: "Укажи дату начала", ol_e_end: "Окончание не может быть раньше начала", ol_e_reg: "Регистрация должна закончиться не позже начала", ol_e_url: "Ссылка должна начинаться с https://", ol_e_note: "Заметка — до 300 символов", ol_sure: "Удалить «{t}»?", ol_hint: "Сроки олимпиад добавляют админы. Даты — по времени Алматы.", ad_new_p: "+ Задача", ad_new_t: "+ Теорема", ad_list: "Добавлено через админку", ad_empty: "Пока ничего не добавлено.", ad_id: "ID (латиница, цифры, дефис; пусто — создастся сам)", ad_topic: "Тема", ad_level: "Сложность (1–3)", ad_source: "Источник", ad_url: "Ссылка на источник (https://…)", ad_text: "Условие", ad_answer: "Ответ — число; несколько верных через |; пусто — задача на доказательство", ad_solution: "Решение", ad_theorems: "Теоремы (id через запятую)", ad_ttl: "Название", ad_statement: "Формулировка", ad_explain: "Объяснение", ad_example: "Пример", ad_preview: "Предпросмотр (ru)", ad_e_req: "Заполни по-русски: {f}", ad_e_id: "ID: 2–40 символов — латиница, цифры, дефис", ad_e_big: "Слишком длинный текст", ad_e_th: "Нет такой теоремы: {f}", ad_sure: "Удалить «{t}»?", ad_problem: "Задача", ad_theorem: "Теорема", ad_hint: "Формулы — в $…$ (KaTeX). Русский обязателен, английский и казахский — по желанию. Запись с тем же ID, что уже есть на сайте, заменит её.", ad_broken: "ошибка в записи — на сайте не показывается", ad_edit: "Изменить", ad_del: "Удалить", ad_cancel: "Отмена"
+    nav_cards: "Карточки", nav_olymp: "Олимпиады", nav_admin: "Админка", nav_more: "Ещё", cd_due: "к повторению", cd_new: "новых", cd_start: "Начать", cd_show: "Показать формулировку", cd_yes: "Вспомнил", cd_no: "Не вспомнил", cd_done: "На сегодня всё! Следующие карточки — завтра.", cd_empty: "Сейчас карточек нет — загляни завтра.", cd_hint: "Карточки по теоремам до твоего класса. «Вспомнил» — карточка вернётся через 1, 3, 7, 16 или 35 дней; «Не вспомнил» — повторишь её ещё раз сегодня. Новых — до 10 в день. Очков за карточки нет.", cd_left: "осталось {n}", cd_q: "Вспомни формулировку, потом проверь себя.", cd_open: "Открыть теорему", ol_add: "+ Добавить", ol_past: "Прошедшие ({n})", ol_in: "через {n} дн.", ol_now: "идёт сейчас", ol_reg: "регистрация до {d}", ol_reg_closed: "регистрация закрыта", ol_empty: "Ближайших олимпиад пока нет.", ol_title: "Название", ol_start: "Начало", ol_end: "Окончание (если дней несколько)", ol_regd: "Регистрация до", ol_url: "Ссылка (https://…)", ol_note: "Заметка", ol_del: "Удалить", ol_cancel: "Отмена", ol_edit: "Изменить", ol_e_title: "Напиши название (до 120 символов)", ol_e_start: "Укажи дату начала", ol_e_end: "Окончание не может быть раньше начала", ol_e_reg: "Регистрация должна закончиться не позже начала", ol_e_url: "Ссылка должна начинаться с https://", ol_e_note: "Заметка — до 300 символов", ol_sure: "Удалить «{t}»?", ol_hint: "Сроки олимпиад добавляют админы. Даты — по времени Алматы.", ad_new_p: "+ Задача", ad_new_t: "+ Теорема", ad_list: "Добавлено через админку", ad_empty: "Пока ничего не добавлено.", ad_id: "ID (латиница, цифры, дефис; пусто — создастся сам)", ad_topic: "Тема", ad_level: "Сложность (1–3)", ad_source: "Источник", ad_url: "Ссылка на источник (https://…)", ad_text: "Условие", ad_answer: "Ответ — число; несколько верных через |; пусто — задача на доказательство", ad_solution: "Решение", ad_theorems: "Теоремы (id через запятую)", ad_ttl: "Название", ad_statement: "Формулировка", ad_explain: "Объяснение", ad_example: "Пример", ad_preview: "Предпросмотр (ru)", ad_e_req: "Заполни по-русски: {f}", ad_e_id: "ID: 2–40 символов — латиница, цифры, дефис", ad_e_big: "Слишком длинный текст", ad_e_th: "Нет такой теоремы: {f}", ad_sure: "Удалить «{t}»?", ad_problem: "Задача", ad_theorem: "Теорема", ad_hint: "Формулы — в $…$ (KaTeX). Русский обязателен, английский и казахский — по желанию. Запись с тем же ID, что уже есть на сайте, заменит её.", ad_broken: "ошибка в записи — на сайте не показывается", ad_edit: "Изменить", ad_del: "Удалить", ad_cancel: "Отмена",
+    ai_title: "AI-помощник", ai_note2: "AI может ошибаться — проверяй рассуждения сам.", ai_hint: "Подсказка", ai_hint2: "Ещё подсказка", ai_check: "Проверить моё решение", ai_send: "Отправить на проверку", ai_sol_ph: "Напиши своё решение. Формулы можно в $…$", ai_wait: "AI думает…", ai_left: "Осталось AI-запросов сегодня: {n}", ai_note: "AI может ошибаться — сверяйся с официальным решением. Отметку «решено» AI не ставит.", ai_ask_ph: "Спроси AI про эту теорему…", ai_ask: "Спросить", ai_you: "Ты", ai_err: "AI недоступен: {e}"
   },
   en: {
     tagline: 'Olympiad number theory: theorems, problems, streak',
@@ -188,7 +192,8 @@ const I18N = {
     st_best: 'best streak: {n}', st_task: 'Problem solved', st_time: 'Timer: {n} / 60 min', st_today: 'Today', st_done: 'Day counted!', st_cal: 'Last 5 weeks',
     rt_week: 'Week', rt_month: 'Month', rt_all: 'All time', rt_name: 'Student', rt_solved: 'Problems', rt_hours: 'Hours', rt_points: 'Points',
     rt_streak: 'Streak', rt_empty: 'Nobody has points for this period yet.', rt_rule: 'Problem — 10 × difficulty, timer hour — 10 points.',
-    nav_cards: "Cards", nav_olymp: "Olympiads", nav_admin: "Admin panel", nav_more: "More", cd_due: "to review", cd_new: "new", cd_start: "Start", cd_show: "Show the statement", cd_yes: "Remembered", cd_no: "Didn't remember", cd_done: "All done for today! Next cards tomorrow.", cd_empty: "No cards right now — come back tomorrow.", cd_hint: "Cards for theorems up to your grade. “Remembered” brings a card back in 1, 3, 7, 16 or 35 days; “Didn’t remember” repeats it again today. Up to 10 new cards a day. Cards give no points.", cd_left: "{n} left", cd_q: "Recall the statement, then check yourself.", cd_open: "Open the theorem", ol_add: "+ Add", ol_past: "Past ({n})", ol_in: "in {n} days", ol_now: "happening now", ol_reg: "registration until {d}", ol_reg_closed: "registration closed", ol_empty: "No upcoming olympiads yet.", ol_title: "Title", ol_start: "Start", ol_end: "End (if several days)", ol_regd: "Registration until", ol_url: "Link (https://…)", ol_note: "Note", ol_del: "Delete", ol_cancel: "Cancel", ol_edit: "Edit", ol_e_title: "Enter a title (up to 120 characters)", ol_e_start: "Set the start date", ol_e_end: "The end cannot be before the start", ol_e_reg: "Registration must close no later than the start", ol_e_url: "The link must start with https://", ol_e_note: "Note — up to 300 characters", ol_sure: "Delete “{t}”?", ol_hint: "Admins add olympiad dates. Dates are in Almaty time.", ad_new_p: "+ Problem", ad_new_t: "+ Theorem", ad_list: "Added via the admin panel", ad_empty: "Nothing added yet.", ad_id: "ID (Latin letters, digits, hyphen; empty — generated)", ad_topic: "Topic", ad_level: "Difficulty (1–3)", ad_source: "Source", ad_url: "Source link (https://…)", ad_text: "Problem statement", ad_answer: "Answer — a number; several correct ones separated by |; empty — a proof problem", ad_solution: "Solution", ad_theorems: "Theorems (ids separated by commas)", ad_ttl: "Title", ad_statement: "Statement", ad_explain: "Explanation", ad_example: "Example", ad_preview: "Preview (ru)", ad_e_req: "Fill in Russian: {f}", ad_e_id: "ID: 2–40 characters — Latin letters, digits, hyphen", ad_e_big: "The text is too long", ad_e_th: "No such theorem: {f}", ad_sure: "Delete “{t}”?", ad_problem: "Problem", ad_theorem: "Theorem", ad_hint: "Formulas go in $…$ (KaTeX). Russian is required, English and Kazakh are optional. An item with the same ID as one on the site replaces it.", ad_broken: "broken record — not shown on the site", ad_edit: "Edit", ad_del: "Delete", ad_cancel: "Cancel"
+    nav_cards: "Cards", nav_olymp: "Olympiads", nav_admin: "Admin panel", nav_more: "More", cd_due: "to review", cd_new: "new", cd_start: "Start", cd_show: "Show the statement", cd_yes: "Remembered", cd_no: "Didn't remember", cd_done: "All done for today! Next cards tomorrow.", cd_empty: "No cards right now — come back tomorrow.", cd_hint: "Cards for theorems up to your grade. “Remembered” brings a card back in 1, 3, 7, 16 or 35 days; “Didn’t remember” repeats it again today. Up to 10 new cards a day. Cards give no points.", cd_left: "{n} left", cd_q: "Recall the statement, then check yourself.", cd_open: "Open the theorem", ol_add: "+ Add", ol_past: "Past ({n})", ol_in: "in {n} days", ol_now: "happening now", ol_reg: "registration until {d}", ol_reg_closed: "registration closed", ol_empty: "No upcoming olympiads yet.", ol_title: "Title", ol_start: "Start", ol_end: "End (if several days)", ol_regd: "Registration until", ol_url: "Link (https://…)", ol_note: "Note", ol_del: "Delete", ol_cancel: "Cancel", ol_edit: "Edit", ol_e_title: "Enter a title (up to 120 characters)", ol_e_start: "Set the start date", ol_e_end: "The end cannot be before the start", ol_e_reg: "Registration must close no later than the start", ol_e_url: "The link must start with https://", ol_e_note: "Note — up to 300 characters", ol_sure: "Delete “{t}”?", ol_hint: "Admins add olympiad dates. Dates are in Almaty time.", ad_new_p: "+ Problem", ad_new_t: "+ Theorem", ad_list: "Added via the admin panel", ad_empty: "Nothing added yet.", ad_id: "ID (Latin letters, digits, hyphen; empty — generated)", ad_topic: "Topic", ad_level: "Difficulty (1–3)", ad_source: "Source", ad_url: "Source link (https://…)", ad_text: "Problem statement", ad_answer: "Answer — a number; several correct ones separated by |; empty — a proof problem", ad_solution: "Solution", ad_theorems: "Theorems (ids separated by commas)", ad_ttl: "Title", ad_statement: "Statement", ad_explain: "Explanation", ad_example: "Example", ad_preview: "Preview (ru)", ad_e_req: "Fill in Russian: {f}", ad_e_id: "ID: 2–40 characters — Latin letters, digits, hyphen", ad_e_big: "The text is too long", ad_e_th: "No such theorem: {f}", ad_sure: "Delete “{t}”?", ad_problem: "Problem", ad_theorem: "Theorem", ad_hint: "Formulas go in $…$ (KaTeX). Russian is required, English and Kazakh are optional. An item with the same ID as one on the site replaces it.", ad_broken: "broken record — not shown on the site", ad_edit: "Edit", ad_del: "Delete", ad_cancel: "Cancel",
+    ai_title: "AI helper", ai_note2: "AI can be wrong — check the reasoning yourself.", ai_hint: "Hint", ai_hint2: "Another hint", ai_check: "Check my solution", ai_send: "Send for checking", ai_sol_ph: "Write your solution. Formulas can go in $…$", ai_wait: "AI is thinking…", ai_left: "AI requests left today: {n}", ai_note: "AI can be wrong — compare with the official solution. AI does not mark problems as solved.", ai_ask_ph: "Ask AI about this theorem…", ai_ask: "Ask", ai_you: "You", ai_err: "AI is unavailable: {e}"
   },
   kk: {
     tagline: 'Олимпиадалық сандар теориясы: теоремалар, есептер, стрик',
@@ -217,7 +222,8 @@ const I18N = {
     st_best: 'ең ұзақ стрик: {n}', st_task: 'Есеп шығарылды', st_time: 'Таймер: {n} / 60 мин', st_today: 'Бүгін', st_done: 'Күн есептелді!', st_cal: 'Соңғы 5 апта',
     rt_week: 'Апта', rt_month: 'Ай', rt_all: 'Барлық уақыт', rt_name: 'Қатысушы', rt_solved: 'Есептер', rt_hours: 'Сағат', rt_points: 'Ұпай',
     rt_streak: 'Стрик', rt_empty: 'Бұл кезеңде әзірге ешкім ұпай жинамады.', rt_rule: 'Есеп — 10 × күрделілік, таймер сағаты — 10 ұпай.',
-    nav_cards: "Карточкалар", nav_olymp: "Олимпиадалар", nav_admin: "Админ панелі", nav_more: "Тағы", cd_due: "қайталау", cd_new: "жаңа", cd_start: "Бастау", cd_show: "Тұжырымды көрсету", cd_yes: "Есімде", cd_no: "Есімде жоқ", cd_done: "Бүгінге бітті! Келесі карточкалар — ертең.", cd_empty: "Қазір карточка жоқ — ертең кел.", cd_hint: "Сыныбыңа дейінгі теоремалар бойынша карточкалар. «Есімде» — карточка 1, 3, 7, 16 не 35 күннен кейін қайтады; «Есімде жоқ» — оны бүгін тағы қайталайсың. Күніне 10-ға дейін жаңа карточка. Карточкалар үшін ұпай берілмейді.", cd_left: "{n} қалды", cd_q: "Тұжырымды есіңе түсір, сосын өзіңді тексер.", cd_open: "Теореманы ашу", ol_add: "+ Қосу", ol_past: "Өткендер ({n})", ol_in: "{n} күннен кейін", ol_now: "қазір өтіп жатыр", ol_reg: "тіркелу: {d} дейін", ol_reg_closed: "тіркелу жабылды", ol_empty: "Жақын арада олимпиада жоқ.", ol_title: "Атауы", ol_start: "Басталуы", ol_end: "Аяқталуы (бірнеше күн болса)", ol_regd: "Тіркелудің соңғы күні", ol_url: "Сілтеме (https://…)", ol_note: "Ескертпе", ol_del: "Жою", ol_cancel: "Болдырмау", ol_edit: "Өзгерту", ol_e_title: "Атауын жаз (120 таңбаға дейін)", ol_e_start: "Басталу күнін көрсет", ol_e_end: "Аяқталуы басталуынан ерте болмайды", ol_e_reg: "Тіркелу басталудан кешікпей жабылуы керек", ol_e_url: "Сілтеме https:// деп басталуы керек", ol_e_note: "Ескертпе — 300 таңбаға дейін", ol_sure: "«{t}» жою керек пе?", ol_hint: "Олимпиада мерзімдерін админдер қосады. Күндер — Алматы уақытымен.", ad_new_p: "+ Есеп", ad_new_t: "+ Теорема", ad_list: "Админ панелі арқылы қосылғандар", ad_empty: "Әзірге ештеңе қосылмаған.", ad_id: "ID (латын әріптері, сандар, сызықша; бос болса — өзі жасалады)", ad_topic: "Тақырып", ad_level: "Күрделілігі (1–3)", ad_source: "Дереккөз", ad_url: "Дереккөз сілтемесі (https://…)", ad_text: "Есептің шарты", ad_answer: "Жауабы — сан; бірнеше дұрыс жауап | арқылы; бос — дәлелдеу есебі", ad_solution: "Шешімі", ad_theorems: "Теоремалар (id үтір арқылы)", ad_ttl: "Атауы", ad_statement: "Тұжырым", ad_explain: "Түсіндірме", ad_example: "Мысал", ad_preview: "Алдын ала қарау (ru)", ad_e_req: "Орысша толтыр: {f}", ad_e_id: "ID: 2–40 таңба — латын әріптері, сандар, сызықша", ad_e_big: "Мәтін тым ұзын", ad_e_th: "Мұндай теорема жоқ: {f}", ad_sure: "«{t}» жою керек пе?", ad_problem: "Есеп", ad_theorem: "Теорема", ad_hint: "Формулалар $…$ ішінде (KaTeX). Орысша міндетті, ағылшынша мен қазақша — қалауың бойынша. Сайттағыдай ID бар жазба оны ауыстырады.", ad_broken: "жазбада қате — сайтта көрсетілмейді", ad_edit: "Өзгерту", ad_del: "Жою", ad_cancel: "Болдырмау"
+    nav_cards: "Карточкалар", nav_olymp: "Олимпиадалар", nav_admin: "Админ панелі", nav_more: "Тағы", cd_due: "қайталау", cd_new: "жаңа", cd_start: "Бастау", cd_show: "Тұжырымды көрсету", cd_yes: "Есімде", cd_no: "Есімде жоқ", cd_done: "Бүгінге бітті! Келесі карточкалар — ертең.", cd_empty: "Қазір карточка жоқ — ертең кел.", cd_hint: "Сыныбыңа дейінгі теоремалар бойынша карточкалар. «Есімде» — карточка 1, 3, 7, 16 не 35 күннен кейін қайтады; «Есімде жоқ» — оны бүгін тағы қайталайсың. Күніне 10-ға дейін жаңа карточка. Карточкалар үшін ұпай берілмейді.", cd_left: "{n} қалды", cd_q: "Тұжырымды есіңе түсір, сосын өзіңді тексер.", cd_open: "Теореманы ашу", ol_add: "+ Қосу", ol_past: "Өткендер ({n})", ol_in: "{n} күннен кейін", ol_now: "қазір өтіп жатыр", ol_reg: "тіркелу: {d} дейін", ol_reg_closed: "тіркелу жабылды", ol_empty: "Жақын арада олимпиада жоқ.", ol_title: "Атауы", ol_start: "Басталуы", ol_end: "Аяқталуы (бірнеше күн болса)", ol_regd: "Тіркелудің соңғы күні", ol_url: "Сілтеме (https://…)", ol_note: "Ескертпе", ol_del: "Жою", ol_cancel: "Болдырмау", ol_edit: "Өзгерту", ol_e_title: "Атауын жаз (120 таңбаға дейін)", ol_e_start: "Басталу күнін көрсет", ol_e_end: "Аяқталуы басталуынан ерте болмайды", ol_e_reg: "Тіркелу басталудан кешікпей жабылуы керек", ol_e_url: "Сілтеме https:// деп басталуы керек", ol_e_note: "Ескертпе — 300 таңбаға дейін", ol_sure: "«{t}» жою керек пе?", ol_hint: "Олимпиада мерзімдерін админдер қосады. Күндер — Алматы уақытымен.", ad_new_p: "+ Есеп", ad_new_t: "+ Теорема", ad_list: "Админ панелі арқылы қосылғандар", ad_empty: "Әзірге ештеңе қосылмаған.", ad_id: "ID (латын әріптері, сандар, сызықша; бос болса — өзі жасалады)", ad_topic: "Тақырып", ad_level: "Күрделілігі (1–3)", ad_source: "Дереккөз", ad_url: "Дереккөз сілтемесі (https://…)", ad_text: "Есептің шарты", ad_answer: "Жауабы — сан; бірнеше дұрыс жауап | арқылы; бос — дәлелдеу есебі", ad_solution: "Шешімі", ad_theorems: "Теоремалар (id үтір арқылы)", ad_ttl: "Атауы", ad_statement: "Тұжырым", ad_explain: "Түсіндірме", ad_example: "Мысал", ad_preview: "Алдын ала қарау (ru)", ad_e_req: "Орысша толтыр: {f}", ad_e_id: "ID: 2–40 таңба — латын әріптері, сандар, сызықша", ad_e_big: "Мәтін тым ұзын", ad_e_th: "Мұндай теорема жоқ: {f}", ad_sure: "«{t}» жою керек пе?", ad_problem: "Есеп", ad_theorem: "Теорема", ad_hint: "Формулалар $…$ ішінде (KaTeX). Орысша міндетті, ағылшынша мен қазақша — қалауың бойынша. Сайттағыдай ID бар жазба оны ауыстырады.", ad_broken: "жазбада қате — сайтта көрсетілмейді", ad_edit: "Өзгерту", ad_del: "Жою", ad_cancel: "Болдырмау",
+    ai_title: "AI-көмекші", ai_note2: "AI қателесуі мүмкін — пайымдауды өзің тексер.", ai_hint: "Кеңес", ai_hint2: "Тағы кеңес", ai_check: "Шешімімді тексеру", ai_send: "Тексеруге жіберу", ai_sol_ph: "Шешіміңді жаз. Формулаларды $…$ ішінде жазуға болады", ai_wait: "AI ойланып жатыр…", ai_left: "Бүгін қалған AI сұраулары: {n}", ai_note: "AI қателесуі мүмкін — ресми шешіммен салыстыр. AI есепті «шығарылды» деп белгілемейді.", ai_ask_ph: "Осы теорема туралы AI-дан сұра…", ai_ask: "Сұрау", ai_you: "Сен", ai_err: "AI қолжетімсіз: {e}"
   }
 };
 let lang = (() => { try { const l = localStorage.getItem('km_lang'); return l in LANGS ? l : 'ru'; } catch { return 'ru'; } })();
@@ -413,7 +419,9 @@ function theoremPage(m, id) {
     <div class="block"><h3>${esc(t('statement'))}</h3><div class="stmt">${esc(tx(th.statement))}</div></div>
     <div class="block card"><h3>${esc(t('explanation'))}</h3><div class="sol">${esc(tx(th.explain))}</div></div>
     ${th.example ? `<div class="block card"><h3>${esc(t('example'))}</h3><div class="sol">${esc(tx(th.example))}</div></div>` : ''}
+    ${aiAskHtml()}
     ${rel.length ? `<h2 class="topic">${esc(t('related'))}</h2><div class="list">${rel.map(problemItem).join('')}</div>` : ''}`;
+  aiAskBind(id);
   renderMath(m);
 }
 function problemPage(m, id) {
@@ -429,7 +437,9 @@ function problemPage(m, id) {
     <div class="row block"><button class="btn ghost" id="show">${esc(t('show_sol'))}</button>
       ${hasAns ? '' : `<button class="btn" id="self-ok">${esc(t('self_ok'))}</button><button class="btn ghost" id="self-no">${esc(t('self_no'))}</button>`}<span id="mark" class="mute"></span></div>
     <div class="card block" id="sol" hidden><h3>${esc(t('solution'))}</h3><div class="sol">${esc(tx(p.solution))}</div></div>
-    ${ths.length ? `<div class="block"><h3 class="mute">${esc(t('uses'))}</h3>${ths.map(x => `<a class="tag" href="#theory?id=${encodeURIComponent(x.id)}">${esc(tx(x.title))}</a>`).join('')}</div>` : ''}`;
+    ${ths.length ? `<div class="block"><h3 class="mute">${esc(t('uses'))}</h3>${ths.map(x => `<a class="tag" href="#theory?id=${encodeURIComponent(x.id)}">${esc(tx(x.title))}</a>`).join('')}</div>` : ''}
+    ${aiProblemHtml()}`;
+  aiProblemBind(id);
   const status = () => { const s = mySolves[id]; $('#mark').textContent = s ? t(s.status === 'solved' ? 'marked_ok' : 'marked_no') : ''; };
   status();
   $('#show').onclick = () => { $('#sol').hidden = false; renderMath($('#sol')); };
@@ -446,6 +456,73 @@ function problemPage(m, id) {
   }
   $('#ans')?.addEventListener('keydown', e => { if (e.key === 'Enter') $('#check').click(); });
   renderMath(m);
+}
+
+// ================== AI-помощник (этап 5) ==================
+// Ключа Gemini на странице нет: всё идёт через Edge Function «ai» (вход, лимит, кэш — на сервере).
+async function aiCall(action, body) {
+  const { data, error } = await sb.functions.invoke('ai', { body: { action, lang, ...body } });
+  if (error) { let msg = ''; try { const j = await error.context.json(); msg = j.error || j.message || ''; } catch {} throw new Error(msg || error.message); }
+  return data;
+}
+// Мини-markdown ответа AI: **жирный**, списки «- » и «1. », абзацы. Всё экранируется; формулы потом рисует KaTeX.
+function md(s) {
+  const lines = String(s || '').split('\n'), html = []; let list = null;
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const close = () => { if (list) { html.push(`</${list}>`); list = null; } };
+  for (const raw of lines) {
+    const l = raw.trim(), ul = l.match(/^[-•*]\s+(.*)/), ol = l.match(/^\d+[.)]\s+(.*)/);
+    if (ul || ol) { const k = ul ? 'ul' : 'ol'; if (list !== k) { close(); html.push(`<${k}>`); list = k; } html.push(`<li>${inl((ul || ol)[1])}</li>`); }
+    else { close(); if (l) html.push(`<p>${inl(l)}</p>`); }
+  }
+  close(); return html.join('');
+}
+const aiLeft = d => { const e = $('#ai-left'); if (e && d && d.left != null) e.textContent = t('ai_left', { n: d.left }); };
+function aiProblemHtml() {
+  return `<div class="card block" id="aibox"><h3>${esc(t('ai_title'))}</h3>
+    <div class="row"><button class="btn ghost" id="ai-hint">${esc(t('ai_hint'))}</button><button class="btn ghost" id="ai-chk">${esc(t('ai_check'))}</button></div>
+    <div id="ai-solw" hidden style="margin-top:12px"><textarea id="ai-sol" rows="6" maxlength="5000" placeholder="${esc(t('ai_sol_ph'))}"></textarea>
+      <button class="btn" id="ai-send" style="margin-top:8px">${esc(t('ai_send'))}</button></div>
+    <div id="ai-out" class="aiout" aria-live="polite"></div>
+    <p class="mute" style="font-size:13px;margin-bottom:0"><span id="ai-left"></span> ${esc(t('ai_note'))}</p></div>`;
+}
+function aiProblemBind(pid) {
+  const outEl = $('#ai-out'); let step = 0;
+  const put = (html, cls = '') => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; outEl.append(d); renderMath(d); return d; };
+  const run = async (btn, f) => {
+    btn.disabled = true; const w = put(esc(t('ai_wait')), 'mute');
+    try { await f(w); } catch (e) { w.className = 'no'; w.textContent = t('ai_err', { e: e.message }); }
+    finally { btn.disabled = false; }
+  };
+  $('#ai-hint').onclick = e => run(e.currentTarget, async w => {
+    const d = await aiCall('hint', { problem_id: pid, step: step + 1 });
+    step++; w.className = ''; w.innerHTML = md(d.text); renderMath(w); aiLeft(d);
+    const b = $('#ai-hint'); if (step >= 2) b.hidden = true; else b.textContent = t('ai_hint2');
+  });
+  $('#ai-chk').onclick = () => { $('#ai-solw').hidden = false; $('#ai-sol').focus(); };
+  $('#ai-send').onclick = e => run(e.currentTarget, async w => {
+    const d = await aiCall('check', { problem_id: pid, text: $('#ai-sol').value });
+    w.className = ''; w.innerHTML = md(d.text); renderMath(w); aiLeft(d);
+  });
+}
+function aiAskHtml() {
+  return `<div class="card block" id="aibox"><h3>${esc(t('ai_title'))}</h3><div id="ai-log" class="ailog" aria-live="polite"></div>
+    <div class="ansrow"><input id="ai-q" maxlength="1500" placeholder="${esc(t('ai_ask_ph'))}" autocomplete="off"><button class="btn" id="ai-ask">${esc(t('ai_ask'))}</button></div>
+    <p class="mute" style="font-size:13px;margin-bottom:0"><span id="ai-left"></span> ${esc(t('ai_note2'))}</p></div>`;
+}
+function aiAskBind(thid) {
+  const hist = [], log = $('#ai-log');
+  const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.append(d); renderMath(d); return d; };
+  const send = async () => {
+    const q = $('#ai-q').value.trim(), btn = $('#ai-ask'); if (!q || btn.disabled) return;
+    $('#ai-q').value = ''; add('me', esc(q)); hist.push({ role: 'user', text: q });
+    const w = add('ai mute', esc(t('ai_wait'))); btn.disabled = true;
+    try { const d = await aiCall('ask', { theorem_id: thid, messages: hist.slice(-10) }); hist.push({ role: 'model', text: d.text }); w.className = 'ai'; w.innerHTML = md(d.text); renderMath(w); aiLeft(d); }
+    catch (e) { hist.pop(); w.className = 'ai no'; w.textContent = t('ai_err', { e: e.message }); }
+    finally { btn.disabled = false; }
+  };
+  $('#ai-ask').onclick = send;
+  $('#ai-q').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
 }
 
 // ================== Таймер ==================

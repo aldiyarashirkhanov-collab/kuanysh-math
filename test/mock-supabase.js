@@ -66,6 +66,10 @@
       if (!(n in rpcs)) return { data: null, error: { message: 'no rpc ' + n } };
       try { return { data: typeof rpcs[n] === 'function' ? await rpcs[n](a, db) : rpcs[n], error: null }; }
       catch (e) { return { data: null, error: { message: e.message } }; } },
-    functions: { invoke: async () => ({ data: null, error: { message: 'no functions in mock' } }) }
+    // window.__FN(body) → { data } | { error: 'текст' }; ошибка приходит как FunctionsHttpError с context.json()
+    functions: { invoke: async (n, o) => { calls.push({ fn: n, body: o?.body });
+      if (!window.__FN) return { data: null, error: { message: 'no functions in mock' } };
+      const r = await window.__FN(o?.body || {});
+      return r.error ? { data: null, error: { message: 'Edge Function returned a non-2xx status code', context: { json: async () => ({ error: r.error }) } } } : { data: r.data, error: null }; } }
   }) };
 })();
