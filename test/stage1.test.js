@@ -10,9 +10,9 @@ async function open(b, dev, { seed = '', lang } = {}) {
   const ctx = await b.newContext(dev);
   if (lang) await ctx.addInitScript(l => localStorage.setItem('km_lang', l), lang);
   await ctx.route('**/*', r => { const u = r.request().url();
-    if (u.startsWith('http://km.test/')) return r.fulfill({ body: html, contentType: 'text/html' });
     if (u.includes('supabase-js')) return r.fulfill({ body: seed + mock, contentType: 'text/javascript' });
     if (u.includes('katex')) return r.fulfill({ body: u.endsWith('.css') ? '' : 'window.katex={render(){}};window.renderMathInElement=function(){};', contentType: u.endsWith('.css') ? 'text/css' : 'text/javascript' });
+    if (u.startsWith('http://km.test/')) return r.fulfill({ body: html, contentType: 'text/html' });
     return r.abort(); });
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
   await p.goto('http://km.test/'); await p.waitForTimeout(500);
