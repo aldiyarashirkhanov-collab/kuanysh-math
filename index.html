@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kuanysh-math — олимпиадная теория чисел</title>
-<meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f55d4'/%3E%3Ctext x='20' y='28' font-size='22' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%23fff'%3Ep%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f3f6f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1626" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23f5b700'/%3E%3Ctext x='20' y='28' font-size='22' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%2310223b'%3Ep%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Spectral:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script>
 /* ====== НАСТРОЙКИ: проект Supabase kuanysh-math ====== */
@@ -19,104 +19,157 @@ window.KM_CONFIG = {
 </script>
 <style>
 /*
-IDEA: тетрадь олимпиадника — белый лист в клетку, синие чернила, формулы курсивом (Spectral), текст Golos Text
-LAYOUT: шапка с языком; телефон — нижнее меню, широкий экран — меню слева
+IDEA: олимпиадное табло теории чисел. Цвета флага Казахстана: небесный — действия и ссылки,
+золото — только простые числа и достижения. Заголовки Unbounded (широкий, «табло»), текст Onest, формулы KaTeX.
+LAYOUT: широкий экран — тёмно-синяя рейка меню слева; телефон — нижняя панель из 6 пунктов.
 */
 :root{color-scheme:light dark;
---page:light-dark(#f5f6fb,#0f1220);--card:light-dark(#ffffff,#171b2e);--soft:light-dark(#eef1fa,#20253c);
---ink:light-dark(#151a2d,#e9ecf7);--mute:light-dark(#5d6480,#98a0bd);--line:light-dark(#dfe3f0,#2a3050);
---b:light-dark(#2f55d4,#7d9bff);--on-b:#fff;--grid:light-dark(#e8ecf7,#181d33);
---ok:light-dark(#11865a,#4fd69c);--bad:light-dark(#c9372c,#ff8077);--fire:#ff7a2f;--r:14px}
+--page:light-dark(#f3f6f9,#0b1626);--card:light-dark(#ffffff,#112138);--soft:light-dark(#e8eef5,#18304e);
+--ink:light-dark(#10223b,#e6eef7);--mute:light-dark(#566a85,#9db0c8);--line:light-dark(#d6dee8,#24405f);
+--b:light-dark(#00738a,#4fd0e6);--sky:light-dark(#00afca,#2bb8d1);--on-b:light-dark(#fff,#062033);
+--gold:#f5b700;--gold-ink:light-dark(#8a6400,#ffcf4a);--navy:#10223b;
+--ok:light-dark(#0f7a52,#4fd69c);--bad:light-dark(#c0392b,#ff8a7a);--fire:var(--gold);
+--r:16px;--r-s:10px;--sh:0 1px 0 var(--line),0 8px 24px -16px #10223b40;
+--fd:'Unbounded','Onest',system-ui,sans-serif;--ft:'Onest',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-h1,h2,h3{line-height:1.15;margin:0 0 .45em;font-weight:650}
-h1{font-size:clamp(26px,5vw,38px)}h2{font-size:22px}h3{font-size:17px}
-.serif{font-family:Spectral,Georgia,serif;font-style:italic;font-weight:500}
-a{color:var(--b)}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 var(--ft);font-feature-settings:'tnum' 0}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0 0 .5em;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4.4vw,40px);font-weight:700}h2{font-size:20px}h3{font-size:15px;font-weight:600}
+a{color:var(--b);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 button,input,select,textarea{font:inherit;color:inherit}
-textarea{resize:vertical;line-height:1.45}
-.btn{background:var(--b);color:var(--on-b);border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer}
-.btn:disabled{opacity:.55;cursor:default}.btn.full{width:100%}
-.btn.ghost{background:transparent;color:var(--b);border:1.5px solid var(--line)}
-.btn.sm{padding:6px 12px;font-size:14px}.btn.danger{color:var(--bad)}
-input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--b);outline-offset:1px;border-color:transparent}
-label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+textarea{resize:vertical;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--b);color:var(--on-b);border:0;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:default;filter:none}.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--b);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--b)}
+.btn.sm{padding:6px 13px;font-size:14px}.btn.danger{color:var(--bad)}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--card)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 5px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
 .err{color:var(--bad);min-height:1.4em;margin-top:10px;font-size:15px}
 .mute{color:var(--mute)}
-/* auth */
-.auth{min-height:100dvh;display:grid;place-items:center;padding:20px}
-.auth .box{width:min(420px,100%)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
-.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--b);color:#fff;font:italic 500 22px Spectral,Georgia,serif}
-.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:11px;margin:16px 0 4px}
-.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--mute)}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+/* вход */
+.auth{min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--page)}
+.auth .side{background:var(--navy);color:#e6eef7;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
+.auth .side h1{color:#fff;font-size:clamp(28px,3.6vw,46px);max-width:12ch}
+.auth .side p{color:#9db0c8;max-width:36ch}
+.auth .wall{position:absolute;top:108px;left:48px;right:32px;font:700 15px/2 var(--fd);color:#ffffff1f;word-spacing:9px;pointer-events:none;max-height:calc(100% - 330px);overflow:hidden}
+.auth .wall b{color:var(--gold);font-weight:700}
+.auth .box{align-self:center;justify-self:center;width:min(420px,100% - 40px);margin:24px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--fd);white-space:nowrap;text-decoration:none;color:inherit;letter-spacing:-.02em}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gold);color:var(--navy);font:700 18px var(--fd);font-style:normal}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px;margin:16px 0 4px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #10223b26}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-#lang{width:auto;padding:6px 8px;font-size:14px}
-/* app */
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 18px;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#lang{width:auto;padding:6px 30px 6px 12px;font-size:14px;border-radius:999px}
+/* оболочка */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 22px;background:color-mix(in srgb,var(--page) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .brand{display:none}
 header .who{margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.layout{display:grid;grid-template-columns:210px 1fr;max-width:1100px;margin:0 auto}
-nav{position:sticky;top:58px;align-self:start;display:flex;flex-direction:column;gap:4px;padding:18px 10px}
-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600}
-nav a.on{background:var(--card);color:var(--b);border:1px solid var(--line)}
-nav a span{width:22px;text-align:center;font:italic 500 18px Spectral,Georgia,serif}
-main{padding:22px 18px 90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.streak{display:flex;align-items:center;gap:14px}
-.streak b{font-size:40px;line-height:1;color:var(--fire)}
-.soon{border-style:dashed;text-align:center;padding:40px 18px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.filters select{width:auto}
+.layout{display:grid;grid-template-columns:228px 1fr;min-height:100dvh}
+.rail{background:var(--navy);color:#e6eef7;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:18px 12px;gap:18px}
+.rail .brand{color:#fff;padding:4px 8px}
+.content{min-width:0}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#9db0c8;font-weight:500;position:relative}
+nav a:hover{background:#ffffff0f;color:#fff}
+nav a.on{background:#ffffff14;color:#fff}
+nav a.on::before{content:'';position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
+nav a span{width:22px;text-align:center;font:500 17px var(--fd);color:var(--sky)}
+nav a.on span{color:var(--gold)}
+main{padding:28px 28px 100px;max-width:1040px;margin:0 auto}
+main>h1:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.streak{display:flex;align-items:center;gap:16px}
+.streak b{font:700 52px/1 var(--fd);color:var(--gold-ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.filters select{width:auto;border-radius:999px}
 .list{display:flex;flex-direction:column;gap:8px}
-.item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;text-decoration:none;color:inherit}
-.item .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:none;transition:border-color .12s}
+a.item:hover{border-color:var(--sky)}
+.item .mk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
 .item.solved .mk{background:var(--ok);border-color:var(--ok);color:#fff}.item.failed .mk{border-color:var(--bad)}
 .item .tx{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin:0 6px 4px 0}
-.lv{color:var(--fire);letter-spacing:1px}
-h2.topic{margin:22px 0 10px}
-.block{margin:0 0 14px}.block h3{color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.stmt{font-size:18px;border-left:4px solid var(--b);padding:12px 16px;background:var(--soft);border-radius:0 10px 10px 0}
+.item .ic{width:26px;text-align:center;font:500 20px var(--fd);color:var(--b)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute);margin:0 6px 4px 0;text-decoration:none}
+a.tag:hover{color:var(--b)}
+.tag.hot{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--gold-ink)}.tag.now{background:var(--ok);color:#fff}
+.lv{color:var(--gold-ink);letter-spacing:1px;margin-right:6px}
+h2.topic{margin:30px 0 12px;display:flex;align-items:baseline;gap:10px}h2.topic small{font:500 14px var(--ft);color:var(--mute)}
+.block{margin:0 0 16px}.block h3{color:var(--mute);font-size:13px;margin-bottom:8px}
+.stmt{font-size:18px;padding:16px 20px;background:var(--soft);border-radius:var(--r-s);border-left:4px solid var(--sky)}
 .ansrow{display:flex;gap:8px;margin-top:8px}.ansrow input{flex:1}
 .ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .task-text{font-size:17px;white-space:pre-line}
 .sol{white-space:pre-line}
-.tmb{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--fire);font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tmb.pz{color:var(--mute)}.tmb[hidden]{display:none}
-.tclock{text-align:center;padding:14px 0 18px}.tclock b{display:block;font-size:clamp(44px,12vw,64px);font-variant-numeric:tabular-nums;line-height:1.1}.tclock small{color:var(--mute)}
+.tmb{display:inline-flex;gap:6px;align-items:center;padding:5px 12px;border-radius:999px;background:var(--navy);color:var(--gold);font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmb.pz{color:#9db0c8}.tmb[hidden]{display:none}
+.tclock{text-align:center;padding:18px 0 20px}.tclock b{display:block;font:700 clamp(48px,12vw,80px)/1.05 var(--fd);font-variant-numeric:tabular-nums}.tclock small{color:var(--mute)}
 .tbtns{justify-content:center}
-.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
-.today{list-style:none;padding:0;margin:10px 0 0}.today li{margin:4px 0}.today .yes{color:var(--ok);font-weight:600}.today .not{color:var(--mute)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;max-width:260px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--soft)}
-.cal i.part{background:color-mix(in srgb,var(--fire) 35%,var(--soft))}.cal i.ok{background:var(--fire)}.cal i.now{outline:2px solid var(--b);outline-offset:1px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.today{list-style:none;padding:0;margin:10px 0 0}.today li{margin:5px 0}.today .yes{color:var(--ok);font-weight:600}.today .not{color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;max-width:250px}.cal i{aspect-ratio:1;border-radius:5px;background:var(--soft)}
+.cal i.part{background:color-mix(in srgb,var(--gold) 35%,var(--soft))}.cal i.ok{background:var(--gold)}.cal i.now{outline:2px solid var(--sky);outline-offset:1px}
 .tblw{overflow-x:auto}table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.rt th,.rt td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.rt th{font-size:13px;color:var(--mute);font-weight:600}
-.rt th:nth-child(2),.rt td:nth-child(2){text-align:left;white-space:normal}.rt tr.me td{background:var(--soft);font-weight:700}
-.ov{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:20px}.ov .card{max-width:380px}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:10px;z-index:30;max-width:90vw}
+.rt th,.rt td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.rt th{font-size:13px;color:var(--mute);font-weight:600}
+.rt th:nth-child(2),.rt td:nth-child(2){text-align:left;white-space:normal}.rt tr.me td{background:color-mix(in srgb,var(--gold) 14%,var(--card));font-weight:700}
+.rt tbody tr:nth-child(-n+3) td:first-child{font:700 15px var(--fd);color:var(--gold-ink)}
+.ov{position:fixed;inset:0;background:#0b1626b3;display:grid;place-items:center;z-index:20;padding:20px}.ov .card{max-width:400px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:999px;z-index:30;max-width:90vw;box-shadow:0 10px 30px -10px #0008}
 .mob{display:none!important}
-.cdn{display:flex;gap:28px;flex-wrap:wrap}.cdn span{display:flex;align-items:baseline;gap:8px;color:var(--mute)}.cdn b{font-size:34px;color:var(--ink)}
+.cdn{display:flex;gap:32px;flex-wrap:wrap}.cdn span{display:flex;align-items:baseline;gap:8px;color:var(--mute)}.cdn b{font:700 38px var(--fd);color:var(--ink)}
 .fc h2{font-size:24px;margin:6px 0}
-.tag.hot{background:color-mix(in srgb,var(--fire) 18%,var(--soft));color:var(--fire)}.tag.now{background:var(--ok);color:#fff}
 details summary{cursor:pointer;font-weight:600;color:var(--mute)}
 .ait{flex-wrap:wrap}.ait b{overflow-wrap:anywhere}
-.aiout{margin-top:12px}.aiout>div{padding:12px 14px;border-radius:10px;background:var(--soft);margin-top:8px}.aiout ul,.aiout ol{margin:4px 0;padding-left:22px}.aiout p{margin:0 0 6px}
-.ailog{display:flex;flex-direction:column;gap:8px;margin:10px 0}.ailog .me{align-self:flex-end;background:var(--b);color:var(--on-b);padding:8px 12px;border-radius:12px 12px 2px 12px;max-width:85%}
-.ailog .ai{background:var(--soft);padding:10px 12px;border-radius:12px 12px 12px 2px;max-width:95%}
+.aiout{margin-top:12px}.aiout>div{padding:12px 14px;border-radius:var(--r-s);background:var(--soft);margin-top:8px}.aiout ul,.aiout ol{margin:4px 0;padding-left:22px}.aiout p{margin:0 0 6px}
+.ailog{display:flex;flex-direction:column;gap:8px;margin:10px 0}.ailog .me{align-self:flex-end;background:var(--b);color:var(--on-b);padding:8px 13px;border-radius:14px 14px 3px 14px;max-width:85%}
+.ailog .ai{background:var(--soft);padding:10px 13px;border-radius:14px 14px 14px 3px;max-width:95%}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
-.item .ic{width:24px;text-align:center;font:italic 500 20px Spectral,Georgia,serif;color:var(--b)}
+/* число дня */
+.nx-hero{background:var(--navy);color:#e6eef7;border-radius:22px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+.nx-hero h2{color:#9db0c8;font:500 15px var(--ft);margin:0 0 6px}
+.nx-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nx-in input{width:auto;max-width:100%;flex:0 1 auto;background:transparent;border:0;border-bottom:2px dashed #ffffff40;border-radius:0;color:#fff;font:700 clamp(30px,6vw,54px)/1.1 var(--fd);padding:2px 0;letter-spacing:-.02em;field-sizing:content;min-width:3ch}
+.nx-in input:focus{box-shadow:none;border-bottom-color:var(--gold)}
+.nx-f{font:600 clamp(18px,3vw,26px)/1.5 var(--fd);margin:10px 0 16px;color:#fff;overflow-wrap:anywhere}
+.nx-f .p{color:var(--gold)}.nx-f sup{font-size:.6em}
+.nx-facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#9db0c8}.nx-facts b{color:#fff;font-variant-numeric:tabular-nums}.nx-facts a{color:var(--sky)}
+.nx-prime{display:inline-block;background:var(--gold);color:var(--navy);font:700 13px var(--fd);padding:4px 12px;border-radius:999px;margin-left:4px;vertical-align:middle}
+/* теорема */
+.th-head{margin-bottom:18px}.th-head h1{margin:10px 0 8px}
+.th-sec{margin:0 0 14px}
+.th-sec>h3{font-family:var(--ft);font-size:15px;font-weight:700;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.th-sec>h3 i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--b);font:600 14px var(--fd);font-style:normal}
+.th-sec.warn>h3 i{background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)}
+.th-sec.use>h3 i{background:color-mix(in srgb,var(--gold) 25%,var(--card));color:var(--gold-ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:600 13px/26px var(--fd);text-align:center}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:12px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 6px;scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:500}
+.toc a small{color:var(--mute);margin-left:6px}.toc a:hover{border-color:var(--sky)}
+.thl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.thl .item{flex-direction:column;gap:4px}.thl .item b{font-size:16px}.thl .item .mute{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kicker{display:flex;gap:6px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:900px){.auth{grid-template-columns:1fr}.auth .side{padding:28px 24px 34px}.auth .side h1{font-size:28px}.auth .wall{display:none}}
 @media (max-width:760px){
   nav a.nx{display:none}.mob{display:flex!important}
   .layout{display:block}
-  nav{position:fixed;inset:auto 0 0 0;top:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:6}
-  nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:11px;border:0!important;background:none!important}
-  main{padding:16px 14px 96px}
-  header .brand span{display:none}
-  .rt th,.rt td{padding:8px 5px}.rt th:nth-child(4),.rt td:nth-child(4){display:none}.rt td:nth-child(2) .mute{display:block}
+  .rail{position:static;height:auto;padding:0;background:none}.rail>.brand{display:none}
+  header .brand{display:flex}header .brand span{display:none}
+  nav{position:fixed;inset:auto 0 0 0;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--navy);z-index:6}
+  nav a{flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;background:none!important;flex:1;text-align:center}
+  nav a.on::before{left:30%;right:30%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
+  main{padding:18px 16px 100px}
+  .nx-hero{padding:20px;border-radius:18px}
+  .rt th,.rt td{padding:9px 5px}.rt th:nth-child(4),.rt td:nth-child(4){display:none}.rt td:nth-child(2) .mute{display:block}
 }
 </style>
 </head>
@@ -145,7 +198,7 @@ const I18N = {
     nav_home: 'Главная', nav_theory: 'Теория', nav_tasks: 'Задачи', nav_rating: 'Рейтинг', nav_profile: 'Профиль',
     hello: 'Привет, {name}!', streak: 'Стрик', days: 'дней подряд',
     streak_rule: 'День засчитывается, если решена хотя бы 1 задача и таймер показал 60 минут.',
-    soon: 'Скоро здесь появится этот раздел.', soon_theory: 'Около 40 теорем теории чисел с объяснениями и примерами.',
+    soon: 'Скоро здесь появится этот раздел.', soon_theory: 'Больше 80 теорем: идея, доказательство по шагам, пример и типичные ошибки.',
     soon_tasks: 'Задачи с matol.ru и daryn.kz по темам и классам 7–11.', soon_rating: 'Очки за задачи и часы занятий.',
     logout: 'Выйти', save: 'Сохранить', saved: 'Сохранено', admin: 'Админ', language: 'Язык', error: 'Ошибка',
     all_topics: 'Все темы', up_to_grade: 'до {n} класса', load_err: 'Не удалось загрузить материалы. Проверь интернет и обнови страницу.',
@@ -163,7 +216,8 @@ const I18N = {
     rt_week: 'Неделя', rt_month: 'Месяц', rt_all: 'Всё время', rt_name: 'Участник', rt_solved: 'Задачи', rt_hours: 'Часы', rt_points: 'Очки',
     rt_streak: 'Стрик', rt_empty: 'За этот период пока никто не набрал очков.', rt_rule: 'Задача — 10 × сложность, час таймера — 10 очков.',
     nav_cards: "Карточки", nav_olymp: "Олимпиады", nav_admin: "Админка", nav_more: "Ещё", cd_due: "к повторению", cd_new: "новых", cd_start: "Начать", cd_show: "Показать формулировку", cd_yes: "Вспомнил", cd_no: "Не вспомнил", cd_done: "На сегодня всё! Следующие карточки — завтра.", cd_empty: "Сейчас карточек нет — загляни завтра.", cd_hint: "Карточки по теоремам до твоего класса. «Вспомнил» — карточка вернётся через 1, 3, 7, 16 или 35 дней; «Не вспомнил» — повторишь её ещё раз сегодня. Новых — до 10 в день. Очков за карточки нет.", cd_left: "осталось {n}", cd_q: "Вспомни формулировку, потом проверь себя.", cd_open: "Открыть теорему", ol_add: "+ Добавить", ol_past: "Прошедшие ({n})", ol_in: "через {n} дн.", ol_now: "идёт сейчас", ol_reg: "регистрация до {d}", ol_reg_closed: "регистрация закрыта", ol_empty: "Ближайших олимпиад пока нет.", ol_title: "Название", ol_start: "Начало", ol_end: "Окончание (если дней несколько)", ol_regd: "Регистрация до", ol_url: "Ссылка (https://…)", ol_note: "Заметка", ol_del: "Удалить", ol_cancel: "Отмена", ol_edit: "Изменить", ol_e_title: "Напиши название (до 120 символов)", ol_e_start: "Укажи дату начала", ol_e_end: "Окончание не может быть раньше начала", ol_e_reg: "Регистрация должна закончиться не позже начала", ol_e_url: "Ссылка должна начинаться с https://", ol_e_note: "Заметка — до 300 символов", ol_sure: "Удалить «{t}»?", ol_hint: "Сроки олимпиад добавляют админы. Даты — по времени Алматы.", ad_new_p: "+ Задача", ad_new_t: "+ Теорема", ad_list: "Добавлено через админку", ad_empty: "Пока ничего не добавлено.", ad_id: "ID (латиница, цифры, дефис; пусто — создастся сам)", ad_topic: "Тема", ad_level: "Сложность (1–3)", ad_source: "Источник", ad_url: "Ссылка на источник (https://…)", ad_text: "Условие", ad_answer: "Ответ — число; несколько верных через |; пусто — задача на доказательство", ad_solution: "Решение", ad_theorems: "Теоремы (id через запятую)", ad_ttl: "Название", ad_statement: "Формулировка", ad_explain: "Объяснение", ad_example: "Пример", ad_preview: "Предпросмотр (ru)", ad_e_req: "Заполни по-русски: {f}", ad_e_id: "ID: 2–40 символов — латиница, цифры, дефис", ad_e_big: "Слишком длинный текст", ad_e_th: "Нет такой теоремы: {f}", ad_sure: "Удалить «{t}»?", ad_problem: "Задача", ad_theorem: "Теорема", ad_hint: "Формулы — в $…$ (KaTeX). Русский обязателен, английский и казахский — по желанию. Запись с тем же ID, что уже есть на сайте, заменит её.", ad_broken: "ошибка в записи — на сайте не показывается", ad_edit: "Изменить", ad_del: "Удалить", ad_cancel: "Отмена",
-    ai_title: "AI-помощник", ai_note2: "AI может ошибаться — проверяй рассуждения сам.", ai_hint: "Подсказка", ai_hint2: "Ещё подсказка", ai_check: "Проверить моё решение", ai_send: "Отправить на проверку", ai_sol_ph: "Напиши своё решение. Формулы можно в $…$", ai_wait: "AI думает…", ai_left: "Осталось AI-запросов сегодня: {n}", ai_note: "AI может ошибаться — сверяйся с официальным решением. Отметку «решено» AI не ставит.", ai_ask_ph: "Спроси AI про эту теорему…", ai_ask: "Спросить", ai_you: "Ты", ai_err: "AI недоступен: {e}"
+    ai_title: "AI-помощник", ai_note2: "AI может ошибаться — проверяй рассуждения сам.", ai_hint: "Подсказка", ai_hint2: "Ещё подсказка", ai_check: "Проверить моё решение", ai_send: "Отправить на проверку", ai_sol_ph: "Напиши своё решение. Формулы можно в $…$", ai_wait: "AI думает…", ai_left: "Осталось AI-запросов сегодня: {n}", ai_note: "AI может ошибаться — сверяйся с официальным решением. Отметку «решено» AI не ставит.", ai_ask_ph: "Спроси AI про эту теорему…", ai_ask: "Спросить", ai_you: "Ты", ai_err: "AI недоступен: {e}",
+    auth_h1: "Теория чисел — каждый день", th_idea: "Идея", th_proof: "Доказательство", th_mistake: "Типичная ошибка", th_uses: "Когда применять", th_ru_only: "(на русском)", th_count: "{n}", nx_title: "Число дня", nx_hint: "Введи любое число до 10¹⁵", nx_prime: "простое", nx_digits: "сумма цифр", nx_big: "Введи целое число от 2 до 10¹⁵", home_next: "Следующая задача", ad_proof: "Доказательство (шаги — с новой строки)", ad_mistake: "Типичная ошибка", ad_uses: "Когда применять"
   },
   en: {
     tagline: 'Olympiad number theory: theorems, problems, streak',
@@ -175,7 +229,7 @@ const I18N = {
     nav_home: 'Home', nav_theory: 'Theory', nav_tasks: 'Problems', nav_rating: 'Rating', nav_profile: 'Profile',
     hello: 'Hi, {name}!', streak: 'Streak', days: 'days in a row',
     streak_rule: 'A day counts if you solve at least 1 problem and the timer shows 60 minutes.',
-    soon: 'This section is coming soon.', soon_theory: 'About 40 number theory theorems with explanations and examples.',
+    soon: 'This section is coming soon.', soon_theory: 'Over 80 theorems: the idea, a step-by-step proof, an example and common mistakes.',
     soon_tasks: 'Problems from matol.ru and daryn.kz by topic and grade 7–11.', soon_rating: 'Points for problems and study hours.',
     logout: 'Log out', save: 'Save', saved: 'Saved', admin: 'Admin', language: 'Language', error: 'Error',
     all_topics: 'All topics', up_to_grade: 'up to grade {n}', load_err: 'Could not load the materials. Check your connection and reload.',
@@ -193,7 +247,8 @@ const I18N = {
     rt_week: 'Week', rt_month: 'Month', rt_all: 'All time', rt_name: 'Student', rt_solved: 'Problems', rt_hours: 'Hours', rt_points: 'Points',
     rt_streak: 'Streak', rt_empty: 'Nobody has points for this period yet.', rt_rule: 'Problem — 10 × difficulty, timer hour — 10 points.',
     nav_cards: "Cards", nav_olymp: "Olympiads", nav_admin: "Admin panel", nav_more: "More", cd_due: "to review", cd_new: "new", cd_start: "Start", cd_show: "Show the statement", cd_yes: "Remembered", cd_no: "Didn't remember", cd_done: "All done for today! Next cards tomorrow.", cd_empty: "No cards right now — come back tomorrow.", cd_hint: "Cards for theorems up to your grade. “Remembered” brings a card back in 1, 3, 7, 16 or 35 days; “Didn’t remember” repeats it again today. Up to 10 new cards a day. Cards give no points.", cd_left: "{n} left", cd_q: "Recall the statement, then check yourself.", cd_open: "Open the theorem", ol_add: "+ Add", ol_past: "Past ({n})", ol_in: "in {n} days", ol_now: "happening now", ol_reg: "registration until {d}", ol_reg_closed: "registration closed", ol_empty: "No upcoming olympiads yet.", ol_title: "Title", ol_start: "Start", ol_end: "End (if several days)", ol_regd: "Registration until", ol_url: "Link (https://…)", ol_note: "Note", ol_del: "Delete", ol_cancel: "Cancel", ol_edit: "Edit", ol_e_title: "Enter a title (up to 120 characters)", ol_e_start: "Set the start date", ol_e_end: "The end cannot be before the start", ol_e_reg: "Registration must close no later than the start", ol_e_url: "The link must start with https://", ol_e_note: "Note — up to 300 characters", ol_sure: "Delete “{t}”?", ol_hint: "Admins add olympiad dates. Dates are in Almaty time.", ad_new_p: "+ Problem", ad_new_t: "+ Theorem", ad_list: "Added via the admin panel", ad_empty: "Nothing added yet.", ad_id: "ID (Latin letters, digits, hyphen; empty — generated)", ad_topic: "Topic", ad_level: "Difficulty (1–3)", ad_source: "Source", ad_url: "Source link (https://…)", ad_text: "Problem statement", ad_answer: "Answer — a number; several correct ones separated by |; empty — a proof problem", ad_solution: "Solution", ad_theorems: "Theorems (ids separated by commas)", ad_ttl: "Title", ad_statement: "Statement", ad_explain: "Explanation", ad_example: "Example", ad_preview: "Preview (ru)", ad_e_req: "Fill in Russian: {f}", ad_e_id: "ID: 2–40 characters — Latin letters, digits, hyphen", ad_e_big: "The text is too long", ad_e_th: "No such theorem: {f}", ad_sure: "Delete “{t}”?", ad_problem: "Problem", ad_theorem: "Theorem", ad_hint: "Formulas go in $…$ (KaTeX). Russian is required, English and Kazakh are optional. An item with the same ID as one on the site replaces it.", ad_broken: "broken record — not shown on the site", ad_edit: "Edit", ad_del: "Delete", ad_cancel: "Cancel",
-    ai_title: "AI helper", ai_note2: "AI can be wrong — check the reasoning yourself.", ai_hint: "Hint", ai_hint2: "Another hint", ai_check: "Check my solution", ai_send: "Send for checking", ai_sol_ph: "Write your solution. Formulas can go in $…$", ai_wait: "AI is thinking…", ai_left: "AI requests left today: {n}", ai_note: "AI can be wrong — compare with the official solution. AI does not mark problems as solved.", ai_ask_ph: "Ask AI about this theorem…", ai_ask: "Ask", ai_you: "You", ai_err: "AI is unavailable: {e}"
+    ai_title: "AI helper", ai_note2: "AI can be wrong — check the reasoning yourself.", ai_hint: "Hint", ai_hint2: "Another hint", ai_check: "Check my solution", ai_send: "Send for checking", ai_sol_ph: "Write your solution. Formulas can go in $…$", ai_wait: "AI is thinking…", ai_left: "AI requests left today: {n}", ai_note: "AI can be wrong — compare with the official solution. AI does not mark problems as solved.", ai_ask_ph: "Ask AI about this theorem…", ai_ask: "Ask", ai_you: "You", ai_err: "AI is unavailable: {e}",
+    auth_h1: "Number theory, every day", th_idea: "Idea", th_proof: "Proof", th_mistake: "Common mistake", th_uses: "When to use it", th_ru_only: "(in Russian)", th_count: "{n}", nx_title: "Number of the day", nx_hint: "Type any number up to 10¹⁵", nx_prime: "prime", nx_digits: "digit sum", nx_big: "Enter a whole number from 2 to 10¹⁵", home_next: "Next problem", ad_proof: "Proof (one step per line)", ad_mistake: "Common mistake", ad_uses: "When to use it"
   },
   kk: {
     tagline: 'Олимпиадалық сандар теориясы: теоремалар, есептер, стрик',
@@ -205,7 +260,7 @@ const I18N = {
     nav_home: 'Басты бет', nav_theory: 'Теория', nav_tasks: 'Есептер', nav_rating: 'Рейтинг', nav_profile: 'Профиль',
     hello: 'Сәлем, {name}!', streak: 'Стрик', days: 'күн қатарынан',
     streak_rule: 'Кемінде 1 есеп шығарылып, таймер 60 минут көрсетсе, күн есептеледі.',
-    soon: 'Бұл бөлім жақында ашылады.', soon_theory: 'Сандар теориясының 40-қа жуық теоремасы түсіндірмелерімен және мысалдарымен.',
+    soon: 'Бұл бөлім жақында ашылады.', soon_theory: '80-нен астам теорема: идея, қадамдап дәлелдеу, мысал және жиі қателер.',
     soon_tasks: 'matol.ru және daryn.kz есептері тақырыптар мен 7–11 сыныптар бойынша.', soon_rating: 'Есептер мен сабақ сағаттары үшін ұпайлар.',
     logout: 'Шығу', save: 'Сақтау', saved: 'Сақталды', admin: 'Админ', language: 'Тіл', error: 'Қате',
     all_topics: 'Барлық тақырып', up_to_grade: '{n}-сыныпқа дейін', load_err: 'Материалдар жүктелмеді. Интернетті тексеріп, бетті жаңарт.',
@@ -223,7 +278,8 @@ const I18N = {
     rt_week: 'Апта', rt_month: 'Ай', rt_all: 'Барлық уақыт', rt_name: 'Қатысушы', rt_solved: 'Есептер', rt_hours: 'Сағат', rt_points: 'Ұпай',
     rt_streak: 'Стрик', rt_empty: 'Бұл кезеңде әзірге ешкім ұпай жинамады.', rt_rule: 'Есеп — 10 × күрделілік, таймер сағаты — 10 ұпай.',
     nav_cards: "Карточкалар", nav_olymp: "Олимпиадалар", nav_admin: "Админ панелі", nav_more: "Тағы", cd_due: "қайталау", cd_new: "жаңа", cd_start: "Бастау", cd_show: "Тұжырымды көрсету", cd_yes: "Есімде", cd_no: "Есімде жоқ", cd_done: "Бүгінге бітті! Келесі карточкалар — ертең.", cd_empty: "Қазір карточка жоқ — ертең кел.", cd_hint: "Сыныбыңа дейінгі теоремалар бойынша карточкалар. «Есімде» — карточка 1, 3, 7, 16 не 35 күннен кейін қайтады; «Есімде жоқ» — оны бүгін тағы қайталайсың. Күніне 10-ға дейін жаңа карточка. Карточкалар үшін ұпай берілмейді.", cd_left: "{n} қалды", cd_q: "Тұжырымды есіңе түсір, сосын өзіңді тексер.", cd_open: "Теореманы ашу", ol_add: "+ Қосу", ol_past: "Өткендер ({n})", ol_in: "{n} күннен кейін", ol_now: "қазір өтіп жатыр", ol_reg: "тіркелу: {d} дейін", ol_reg_closed: "тіркелу жабылды", ol_empty: "Жақын арада олимпиада жоқ.", ol_title: "Атауы", ol_start: "Басталуы", ol_end: "Аяқталуы (бірнеше күн болса)", ol_regd: "Тіркелудің соңғы күні", ol_url: "Сілтеме (https://…)", ol_note: "Ескертпе", ol_del: "Жою", ol_cancel: "Болдырмау", ol_edit: "Өзгерту", ol_e_title: "Атауын жаз (120 таңбаға дейін)", ol_e_start: "Басталу күнін көрсет", ol_e_end: "Аяқталуы басталуынан ерте болмайды", ol_e_reg: "Тіркелу басталудан кешікпей жабылуы керек", ol_e_url: "Сілтеме https:// деп басталуы керек", ol_e_note: "Ескертпе — 300 таңбаға дейін", ol_sure: "«{t}» жою керек пе?", ol_hint: "Олимпиада мерзімдерін админдер қосады. Күндер — Алматы уақытымен.", ad_new_p: "+ Есеп", ad_new_t: "+ Теорема", ad_list: "Админ панелі арқылы қосылғандар", ad_empty: "Әзірге ештеңе қосылмаған.", ad_id: "ID (латын әріптері, сандар, сызықша; бос болса — өзі жасалады)", ad_topic: "Тақырып", ad_level: "Күрделілігі (1–3)", ad_source: "Дереккөз", ad_url: "Дереккөз сілтемесі (https://…)", ad_text: "Есептің шарты", ad_answer: "Жауабы — сан; бірнеше дұрыс жауап | арқылы; бос — дәлелдеу есебі", ad_solution: "Шешімі", ad_theorems: "Теоремалар (id үтір арқылы)", ad_ttl: "Атауы", ad_statement: "Тұжырым", ad_explain: "Түсіндірме", ad_example: "Мысал", ad_preview: "Алдын ала қарау (ru)", ad_e_req: "Орысша толтыр: {f}", ad_e_id: "ID: 2–40 таңба — латын әріптері, сандар, сызықша", ad_e_big: "Мәтін тым ұзын", ad_e_th: "Мұндай теорема жоқ: {f}", ad_sure: "«{t}» жою керек пе?", ad_problem: "Есеп", ad_theorem: "Теорема", ad_hint: "Формулалар $…$ ішінде (KaTeX). Орысша міндетті, ағылшынша мен қазақша — қалауың бойынша. Сайттағыдай ID бар жазба оны ауыстырады.", ad_broken: "жазбада қате — сайтта көрсетілмейді", ad_edit: "Өзгерту", ad_del: "Жою", ad_cancel: "Болдырмау",
-    ai_title: "AI-көмекші", ai_note2: "AI қателесуі мүмкін — пайымдауды өзің тексер.", ai_hint: "Кеңес", ai_hint2: "Тағы кеңес", ai_check: "Шешімімді тексеру", ai_send: "Тексеруге жіберу", ai_sol_ph: "Шешіміңді жаз. Формулаларды $…$ ішінде жазуға болады", ai_wait: "AI ойланып жатыр…", ai_left: "Бүгін қалған AI сұраулары: {n}", ai_note: "AI қателесуі мүмкін — ресми шешіммен салыстыр. AI есепті «шығарылды» деп белгілемейді.", ai_ask_ph: "Осы теорема туралы AI-дан сұра…", ai_ask: "Сұрау", ai_you: "Сен", ai_err: "AI қолжетімсіз: {e}"
+    ai_title: "AI-көмекші", ai_note2: "AI қателесуі мүмкін — пайымдауды өзің тексер.", ai_hint: "Кеңес", ai_hint2: "Тағы кеңес", ai_check: "Шешімімді тексеру", ai_send: "Тексеруге жіберу", ai_sol_ph: "Шешіміңді жаз. Формулаларды $…$ ішінде жазуға болады", ai_wait: "AI ойланып жатыр…", ai_left: "Бүгін қалған AI сұраулары: {n}", ai_note: "AI қателесуі мүмкін — ресми шешіммен салыстыр. AI есепті «шығарылды» деп белгілемейді.", ai_ask_ph: "Осы теорема туралы AI-дан сұра…", ai_ask: "Сұрау", ai_you: "Сен", ai_err: "AI қолжетімсіз: {e}",
+    auth_h1: "Сандар теориясы — күн сайын", th_idea: "Идея", th_proof: "Дәлелдеу", th_mistake: "Жиі кездесетін қате", th_uses: "Қашан қолдану керек", th_ru_only: "(орысша)", th_count: "{n}", nx_title: "Күн саны", nx_hint: "10¹⁵-ке дейінгі кез келген санды енгіз", nx_prime: "жай сан", nx_digits: "цифрлар қосындысы", nx_big: "2-ден 10¹⁵-ке дейінгі бүтін сан енгіз", home_next: "Келесі есеп", ad_proof: "Дәлелдеу (әр қадам жаңа жолдан)", ad_mistake: "Жиі кездесетін қате", ad_uses: "Қашан қолдану керек"
   }
 };
 let lang = (() => { try { const l = localStorage.getItem('km_lang'); return l in LANGS ? l : 'ru'; } catch { return 'ru'; } })();
@@ -249,9 +305,10 @@ function renderMath(el) {
 let authMode = 'login';
 function authView(mode = 'login') {
   authMode = mode; const reg = mode === 'reg';
-  $('#app').innerHTML = `<div class="auth"><div class="box card">
-    <div class="top"><span class="brand"><i>p</i>kuanysh-math</span>${langSelect()}</div>
-    <p class="mute" style="margin:6px 0 0">${esc(t('tagline'))}</p>
+  const wall = Array.from({ length: 150 }, (_, i) => i + 2).map(n => isPrime(n) ? `<b>${n}</b>` : n).join(' ');
+  $('#app').innerHTML = `<div class="auth"><div class="side"><span class="brand"><i>p</i>kuanysh-math</span>
+    <div><h1>${esc(t('auth_h1'))}</h1><p>${esc(t('tagline'))}</p></div><div class="wall" aria-hidden="true">${wall}</div></div>
+    <div class="box"><div class="top"><h2 style="margin:0">${esc(reg ? t('register') : t('login'))}</h2>${langSelect()}</div>
     <div class="seg"><button type="button" data-m="login" class="${reg ? '' : 'on'}">${esc(t('login'))}</button><button type="button" data-m="reg" class="${reg ? 'on' : ''}">${esc(t('register'))}</button></div>
     <form id="af" novalidate>
       <label for="u">${esc(t('username'))}</label><input id="u" autocapitalize="none" autocomplete="username" spellcheck="false">
@@ -292,11 +349,12 @@ function authView(mode = 'login') {
 // nx — на телефоне прячется в «Ещё»; mob — только на телефоне
 const TABS = [['home', 'π'], ['theory', '∑'], ['tasks', 'ℤ'], ['cards', '◫', 'nx'], ['timer', 'τ'], ['rating', '★'], ['olymp', '⚑', 'nx'], ['profile', '◎', 'nx'], ['admin', '⚙', 'nx'], ['more', '⋯', 'mob']];
 const MORE = ['cards', 'olymp', 'profile', 'admin'];
+const navHtml = tab => TABS.filter(([k]) => k !== 'admin' || me.is_admin).map(([k, ic, c = '']) => `<a href="#${k}" class="${c}${k === tab || (k === 'more' && MORE.includes(tab)) ? ' on' : ''}"${k === tab ? ' aria-current="page"' : ''}><span>${ic}</span>${esc(t('nav_' + k))}</a>`).join('');
 function shell(tab, html) {
-  $('#app').innerHTML = `<header><a class="brand" href="#home" aria-label="kuanysh-math"><i>p</i><span>kuanysh-math</span></a>
+  $('#app').innerHTML = `<div class="layout"><aside class="rail"><a class="brand" href="#home"><i>p</i><span>kuanysh-math</span></a><nav>${navHtml(tab)}</nav></aside>
+    <div class="content"><header><a class="brand" href="#home" aria-label="kuanysh-math"><i>p</i><span>kuanysh-math</span></a>
     <span class="who">${esc(me.display_name)}${me.is_admin ? ` · <span class="mute">${esc(t('admin'))}</span>` : ''}</span><a id="tmb" class="tmb" href="#timer" hidden>τ <span></span></a>${langSelect()}</header>
-    <div class="layout"><nav>${TABS.filter(([k]) => k !== 'admin' || me.is_admin).map(([k, ic, c = '']) => `<a href="#${k}" class="${c}${k === tab || (k === 'more' && MORE.includes(tab)) ? ' on' : ''}"><span>${ic}</span>${esc(t('nav_' + k))}</a>`).join('')}</nav>
-    <main data-view="${tab}">${html}</main></div>`;
+    <main data-view="${tab}">${html}</main></div></div>`;
   bindLang(); tmTick();
   const m = $('main'); renderMath(m); return m;
 }
@@ -399,26 +457,34 @@ async function contentView(tab) {
   const fit = x => x.grade <= f.grade && (!f.topic || x.topic === f.topic);
   let body = '';
   if (tab === 'theory') {
-    for (const tp of CONTENT.topics) {
-      const th = CONTENT.theorems.filter(x => x.topic === tp.id && fit(x));
-      if (th.length) body += `<h2 class="topic">${esc(tx(tp.title))}</h2><div class="list">${th.map(x => `<a class="card item" href="#theory?id=${encodeURIComponent(x.id)}"><span style="flex:1"><b>${esc(tx(x.title))}</b><br><span class="tag">${esc(t('grade_n', { n: x.grade }))}</span><span class="mute">${esc(tx(x.statement))}</span></span></a>`).join('')}</div>`;
-    }
+    const groups = CONTENT.topics.map(tp => [tp, CONTENT.theorems.filter(x => x.topic === tp.id && fit(x))]).filter(([, th]) => th.length);
+    if (groups.length > 1) body += `<div class="toc">${groups.map(([tp, th]) => `<a href="#theory" data-jump="tp-${tp.id}">${esc(tx(tp.title))}<small>${th.length}</small></a>`).join('')}</div>`;
+    for (const [tp, th] of groups)
+      body += `<h2 class="topic" id="tp-${tp.id}">${esc(tx(tp.title))}<small>${esc(t('th_count', { n: th.length }))}</small></h2><div class="thl">${th.map(x => `<a class="card item" href="#theory?id=${encodeURIComponent(x.id)}"><span class="kicker"><span class="tag">${esc(t('grade_n', { n: x.grade }))}</span></span><b>${esc(tx(x.title))}</b><span class="mute">${esc(tx(x.statement))}</span></a>`).join('')}</div>`;
   } else {
     const ps = CONTENT.problems.filter(fit), done = ps.filter(p => mySolves[p.id]?.status === 'solved').length;
     body = ps.length ? `<p class="mute">${esc(t('solved_n', { n: done, m: ps.length }))}</p><div class="list">${ps.map(problemItem).join('')}</div>` : '';
   }
   m.innerHTML = `<h1>${esc(t('nav_' + tab))}</h1>${filtersHtml(f)}${body || `<p class="mute">${esc(t('none'))}</p>`}`;
   bindFilters(f); renderMath(m);
+  $$('[data-jump]', m).forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 }
 function theoremPage(m, id) {
   const th = CONTENT.theorems.find(x => x.id === id);
   if (!th) { m.innerHTML = `<p>${esc(t('not_found'))}</p>`; return; }
   const rel = CONTENT.problems.filter(p => (p.theorems || []).includes(id));
-  m.innerHTML = `<a href="#theory">← ${esc(t('back'))}</a><h1 style="margin-top:10px">${esc(tx(th.title))}</h1>
-    <p><span class="tag">${esc(topicName(th.topic))}</span><span class="tag">${esc(t('grade_n', { n: th.grade }))}</span></p>
-    <div class="block"><h3>${esc(t('statement'))}</h3><div class="stmt">${esc(tx(th.statement))}</div></div>
-    <div class="block card"><h3>${esc(t('explanation'))}</h3><div class="sol">${esc(tx(th.explain))}</div></div>
-    ${th.example ? `<div class="block card"><h3>${esc(t('example'))}</h3><div class="sol">${esc(tx(th.example))}</div></div>` : ''}
+  const sec = (ic, title, body, cls = '') => body ? `<section class="card th-sec ${cls}"><h3><i>${ic}</i>${esc(title)}</h3>${body}</section>` : '';
+  const para = o => tx(o) ? `<div class="sol">${esc(tx(o))}</div>` : '';
+  const ruNote = o => o && typeof o === 'object' && lang !== 'ru' && !o[lang] ? ` <span class="mute" style="font-weight:400">${esc(t('th_ru_only'))}</span>` : '';
+  const steps = tx(th.proof).split('\n').map(x => x.trim().replace(/^\d+[.)]\s*/, '')).filter(Boolean);
+  m.innerHTML = `<a href="#theory">← ${esc(t('back'))}</a>
+    <div class="th-head"><h1>${esc(tx(th.title))}</h1><div class="kicker"><span class="tag">${esc(topicName(th.topic))}</span><span class="tag">${esc(t('grade_n', { n: th.grade }))}</span></div></div>
+    <div class="block"><div class="stmt">${esc(tx(th.statement))}</div></div>
+    ${sec('i', t('th_idea'), para(th.explain))}
+    ${steps.length ? `<section class="card th-sec"><h3><i>∴</i>${esc(t('th_proof'))}${ruNote(th.proof)}</h3><ol class="steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>` : ''}
+    ${sec('e', t('example'), para(th.example))}
+    ${th.mistake ? sec('!', t('th_mistake') , para(th.mistake), 'warn').replace('</h3>', ruNote(th.mistake) + '</h3>') : ''}
+    ${th.uses ? sec('★', t('th_uses'), para(th.uses), 'use').replace('</h3>', ruNote(th.uses) + '</h3>') : ''}
     ${aiAskHtml()}
     ${rel.length ? `<h2 class="topic">${esc(t('related'))}</h2><div class="list">${rel.map(problemItem).join('')}</div>` : ''}`;
   aiAskBind(id);
@@ -632,18 +698,61 @@ function calHtml(st) {
 }
 async function homeView() {
   const m = shell('home', `<h1>${esc(t('hello', { name: me.display_name }))}</h1>
+    ${numberHero()}
     <div class="grid">
       <div class="card" id="hstreak"><h3>${esc(t('streak'))}</h3><div class="streak"><b>…</b><span>${esc(t('days'))}</span></div><p class="mute" style="margin-bottom:0">${esc(t('streak_rule'))}</p></div>
       <div class="card" id="htoday"></div>
-      <a class="card" href="#tasks" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_tasks'))}</h3><p class="mute">${esc(t('soon_tasks'))}</p></a>
-      <a class="card" href="#theory" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_theory'))}</h3><p class="mute">${esc(t('soon_theory'))}</p></a>
+      <a class="card" id="hnext" href="#tasks" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_tasks'))}</h3><p class="mute" style="margin-bottom:0">${esc(t('soon_tasks'))}</p></a>
+      <a class="card" href="#theory" style="text-decoration:none;color:inherit"><h3>${esc(t('nav_theory'))}</h3><p class="mute" style="margin-bottom:0">${esc(t('soon_theory'))}</p></a>
     </div>`);
+  bindNumberHero(m); nextProblemTile();
   const st = await softStats();
   if (!st || !$('#hstreak')) { const b = $('.streak b'); if (b) b.textContent = '0'; return m; }
   $('#hstreak').innerHTML = `<h3>${esc(t('streak'))}</h3><div class="streak"><b>${st.streak}</b><span>${esc(t('days'))}<br><small class="mute">${esc(t('st_best', { n: st.best }))}</small></span></div>
     ${calHtml(st)}<p class="mute" style="margin-bottom:0;font-size:14px">${esc(t('streak_rule'))}</p>`;
   $('#htoday').innerHTML = todayHtml(st) + `<p style="margin-bottom:0"><a href="#timer">${esc(t('nav_timer'))} →</a></p>`;
   return m;
+}
+
+// ================== Число дня (главная) ==================
+// Разложение на простые пробным делением (до 10^15 — меньше 3·10^7 шагов), τ, σ, φ, сумма цифр, остатки.
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+function factorize(n) { const f = []; for (let p = 2; p * p <= n; p += p === 2 ? 1 : 2) if (n % p === 0) { let e = 0; while (n % p === 0) { n /= p; e++; } f.push([p, e]); } if (n > 1) f.push([n, 1]); return f; }
+function numberFacts(n) {
+  const f = factorize(n), B = BigInt;
+  const tau = f.reduce((a, [, e]) => a * (e + 1), 1);
+  const sigma = f.reduce((a, [p, e]) => a * ((B(p) ** B(e + 1) - 1n) / (B(p) - 1n)), 1n);
+  const phi = f.reduce((a, [p]) => a / p * (p - 1), n);
+  return { f, tau, sigma: String(sigma), phi, digits: [...String(n)].reduce((a, d) => a + +d, 0) };
+}
+function numberHtml(n) {
+  if (!Number.isSafeInteger(n) || n < 2 || n > 1e15) return `<p class="nx-facts">${esc(t('nx_big'))}</p>`;
+  const x = numberFacts(n), prime = x.f.length === 1 && x.f[0][1] === 1;
+  const fmt = v => Number(v).toLocaleString('ru-RU').replace(/,/g, ' ');
+  return `<div class="nx-f">${prime ? `${n}<span class="nx-prime">${esc(t('nx_prime'))}</span>` : `= ${x.f.map(([p, e]) => `<span class="p">${p}</span>${e > 1 ? `<sup>${e}</sup>` : ''}`).join(' · ')}`}</div>
+    <div class="nx-facts"><span><a href="#theory?id=tau">τ(n)</a> = <b>${x.tau}</b></span><span><a href="#theory?id=sigma">σ(n)</a> = <b>${fmt(x.sigma)}</b></span>
+    <span><a href="#theory?id=phi">φ(n)</a> = <b>${fmt(x.phi)}</b></span><span>${esc(t('nx_digits'))} <b>${x.digits}</b></span>
+    <span>n mod 3, 4, 8, 9: <b>${[3, 4, 8, 9].map(k => n % k).join(', ')}</b></span></div>`;
+}
+const almatyNum = () => Number(new Date().toLocaleDateString('sv', { timeZone: 'Asia/Almaty' }).replace(/-/g, ''));
+function numberHero() {
+  const n = almatyNum();
+  return `<section class="nx-hero" aria-live="polite"><h2>${esc(t('nx_title'))}</h2>
+    <div class="nx-in"><input id="nxn" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="${esc(t('nx_hint'))}" title="${esc(t('nx_hint'))}" value="${n}"></div>
+    <div id="nxo">${numberHtml(n)}</div></section>`;
+}
+function bindNumberHero(m) {
+  const i = $('#nxn', m); if (!i) return;
+  i.addEventListener('input', () => { const v = i.value.replace(/\D/g, '').slice(0, 16); if (v !== i.value) i.value = v; $('#nxo').innerHTML = v ? numberHtml(Number(v)) : ''; });
+}
+async function nextProblemTile() {
+  try { await Promise.all([loadContent(), loadSolves()]); } catch { return; }
+  const box = $('#hnext'); if (!box) return;
+  const p = CONTENT.problems.find(x => x.grade <= (me.grade || 11) && !mySolves[x.id]);
+  if (!p) return;
+  box.href = '#tasks?id=' + encodeURIComponent(p.id);
+  box.innerHTML = `<h3>${esc(t('home_next'))}</h3><p style="margin:0 0 6px"><span class="tag">${esc(topicName(p.topic))}</span>${lvl(p.level)}</p><p class="mute" style="margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(tx(p.text))}</p>`;
+  renderMath(box);
 }
 
 // ================== Рейтинг ==================
@@ -781,7 +890,7 @@ function moreView() {
     .map(([k, ic]) => `<a class="card item" href="#${k}"><span class="ic">${ic}</span><b>${esc(t('nav_' + k))}</b></a>`).join('')}</div>`);
 }
 const L3 = ['ru', 'en', 'kk'];
-const AD_FIELDS = { problem: [['text', 'ad_text', 4], ['solution', 'ad_solution', 6]], theorem: [['title', 'ad_ttl', 0], ['statement', 'ad_statement', 3], ['explain', 'ad_explain', 6], ['example', 'ad_example', 3]] };
+const AD_FIELDS = { problem: [['text', 'ad_text', 4], ['solution', 'ad_solution', 6]], theorem: [['title', 'ad_ttl', 0], ['statement', 'ad_statement', 3], ['explain', 'ad_explain', 6], ['example', 'ad_example', 3], ['proof', 'ad_proof', 6], ['mistake', 'ad_mistake', 3], ['uses', 'ad_uses', 3]] };
 async function adminView(form) {
   const m = shell('admin', `<h1>${esc(t('nav_admin'))}</h1><p class="mute">…</p>`);
   let rows;
