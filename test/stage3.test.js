@@ -104,7 +104,7 @@ const TK = 'km_timer:u1', QK = 'km_tq:u1';
   p = await open(b, phone, { hash: '#home' });
   ok((await p.textContent('.streak b')).trim() === '4', 'home: стрик из my_stats');
   let txt = await p.textContent('main');
-  ok(txt.includes('35 / 60') && txt.includes('7'), 'home: минуты сегодня и лучший стрик');
+  ok(txt.includes('35 из 60') && txt.includes('7'), 'home: минуты сегодня и лучший стрик');
   ok(await p.locator('.cal .ok').count() === 2, 'home: календарь — 2 засчитанных дня');
   await p.screenshot({ path: path.join(out, 's3-home-phone.png') });
 
